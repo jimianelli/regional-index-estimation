@@ -38,6 +38,13 @@ For a reading-package check, the second command requires only Python's standard
 library. GitHub Pages serves `main:/docs`. Commits should contain a complete
 validated publication bundle.
 
+After deployment, verify the public files against the release hashes (requires
+`curl`):
+
+```sh
+python3 scripts/verify_live.py --base https://jimianelli.github.io/regional-index-estimation/
+```
+
 Publication evidence is in `publication/`: source hashes, clean-render outcome,
 model diagnostic review, static link and credential scan, and release hashes.
 Interactive browser observations and accessibility limits are recorded separately.

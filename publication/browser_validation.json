@@ -1,0 +1,19 @@
+{
+  "verified_date": "2026-12-11",
+  "content_commit": "cfb065baecd78a2aa19db2cbcf530e5b88d7255e",
+  "base_url": "https://jimianelli.github.io/regional-index-estimation/",
+  "checks": {
+    "management_report_loaded": true,
+    "figure_6_lightbox_opened_and_closed": true,
+    "technical_reports_navigation_opened_index": true,
+    "full_30_simulation_report_link_opened": true,
+    "shared_navigation_returned_to_management_report": true,
+    "browser_console_error_entries": 0
+  },
+  "observed_titles": [
+    "When regional biomass changes",
+    "Supporting technical reports",
+    "Robust regional biomass estimation"
+  ],
+  "scope": "Desktop browser checks of the published report, figure expansion and supporting-report navigation. Formal accessibility conformance and screen-reader testing remain separate tasks."
+}

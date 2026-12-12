@@ -1,0 +1,1255 @@
+{
+  "passed": true,
+  "base_url": "https://jimianelli.github.io/regional-index-estimation/",
+  "verified_date": "2026-12-11",
+  "files_checked": 207,
+  "deployment_control_files_excluded": [
+    "docs/.nojekyll"
+  ],
+  "html_pages_checked": 27,
+  "bytes_checked": 91806714,
+  "results": [
+    {
+      "file": "docs/R/compute_intervals.R",
+      "http_status": 200,
+      "bytes": 7830,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/R/make_figure.R",
+      "http_status": 200,
+      "bytes": 4288,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/R/run_simulation.R",
+      "http_status": 200,
+      "bytes": 10230,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/R/verify_outputs.R",
+      "http_status": 200,
+      "bytes": 8934,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/README.html",
+      "http_status": 200,
+      "bytes": 1903841,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/README.md",
+      "http_status": 200,
+      "bytes": 5670,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/README.qmd",
+      "http_status": 200,
+      "bytes": 5776,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/config.R",
+      "http_status": 200,
+      "bytes": 676,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/index.html",
+      "http_status": 200,
+      "bytes": 1897031,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/index.qmd",
+      "http_status": 200,
+      "bytes": 1524,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/R/make_figures.R",
+      "http_status": 200,
+      "bytes": 11453,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/README.html",
+      "http_status": 200,
+      "bytes": 1902950,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/README.md",
+      "http_status": 200,
+      "bytes": 4544,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/README.qmd",
+      "http_status": 200,
+      "bytes": 4650,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/figure_validation.csv",
+      "http_status": 200,
+      "bytes": 210,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/longnose_accuracy.png",
+      "http_status": 200,
+      "bytes": 244213,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/longnose_example.png",
+      "http_status": 200,
+      "bytes": 352913,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/operating_patterns.png",
+      "http_status": 200,
+      "bytes": 193342,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/sablefish_accuracy.png",
+      "http_status": 200,
+      "bytes": 234224,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/sablefish_example.png",
+      "http_status": 200,
+      "bytes": 350776,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/stable_region_changes.png",
+      "http_status": 200,
+      "bytes": 162979,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/figures/total_accuracy.png",
+      "http_status": 200,
+      "bytes": 166626,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/provenance/longnose_source_verification.json",
+      "http_status": 200,
+      "bytes": 1797,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/provenance/prior_files_sha256.csv",
+      "http_status": 200,
+      "bytes": 107375,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/provenance/report_validation.json",
+      "http_status": 200,
+      "bytes": 344,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/provenance/validation.html",
+      "http_status": 200,
+      "bytes": 1901786,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/provenance/validation.md",
+      "http_status": 200,
+      "bytes": 5385,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/provenance/validation.qmd",
+      "http_status": 200,
+      "bytes": 5491,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/references.bib",
+      "http_status": 200,
+      "bytes": 6718,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/report.html",
+      "http_status": 200,
+      "bytes": 4327536,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/report.qmd",
+      "http_status": 200,
+      "bytes": 53429,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/sources/index.html",
+      "http_status": 200,
+      "bytes": 1897631,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/management_report/sources/index.qmd",
+      "http_status": 200,
+      "bytes": 2036,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/output/figures/replicate_01_comparison.pdf",
+      "http_status": 200,
+      "bytes": 17433,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/output/figures/replicate_01_comparison.png",
+      "http_status": 200,
+      "bytes": 258161,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/output/replicate_01_intervals90.csv",
+      "http_status": 200,
+      "bytes": 16806,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/report.html",
+      "http_status": 200,
+      "bytes": 2441079,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/report.qmd",
+      "http_status": 200,
+      "bytes": 23841,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/R/make_figures.R",
+      "http_status": 200,
+      "bytes": 10339,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/R/run_simulation.R",
+      "http_status": 200,
+      "bytes": 12225,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/R/summarize_results.R",
+      "http_status": 200,
+      "bytes": 7141,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/README.html",
+      "http_status": 200,
+      "bytes": 1906404,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/README.md",
+      "http_status": 200,
+      "bytes": 6727,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/README.qmd",
+      "http_status": 200,
+      "bytes": 6833,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/appendix_covariance/correlated_rema_rtmb.R",
+      "http_status": 200,
+      "bytes": 4389,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/appendix_covariance/output/independent_validation.txt",
+      "http_status": 200,
+      "bytes": 3683,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/appendix_covariance/output/joint_interval_validation.txt",
+      "http_status": 200,
+      "bytes": 1282,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/appendix_covariance/output/joint_total_intervals90.csv",
+      "http_status": 200,
+      "bytes": 17903,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/config.R",
+      "http_status": 200,
+      "bytes": 949,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/endpoint_changes.csv",
+      "http_status": 200,
+      "bytes": 1525,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/figures/depletion_estimation_comparison.pdf",
+      "http_status": 200,
+      "bytes": 24899,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/figures/depletion_estimation_comparison.png",
+      "http_status": 200,
+      "bytes": 405347,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/figures/depletion_performance.pdf",
+      "http_status": 200,
+      "bytes": 8564,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/figures/depletion_performance.png",
+      "http_status": 200,
+      "bytes": 273142,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/fit_diagnostics.csv",
+      "http_status": 200,
+      "bytes": 1154,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/regional_overall_performance.csv",
+      "http_status": 200,
+      "bytes": 368,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/regional_performance.csv",
+      "http_status": 200,
+      "bytes": 1771,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/replicate_01_intervals90.csv",
+      "http_status": 200,
+      "bytes": 17901,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/scenario_validation.txt",
+      "http_status": 200,
+      "bytes": 4044,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/output/total_performance.csv",
+      "http_status": 200,
+      "bytes": 748,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/provenance/native_scenario_design.html",
+      "http_status": 200,
+      "bytes": 1898762,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/provenance/native_scenario_design.md",
+      "http_status": 200,
+      "bytes": 3157,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/provenance/native_scenario_design.qmd",
+      "http_status": 200,
+      "bytes": 3263,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/provenance/prior_scenario_hashes.csv",
+      "http_status": 200,
+      "bytes": 12326,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/provenance/sessionInfo.txt",
+      "http_status": 200,
+      "bytes": 1183,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/references.bib",
+      "http_status": 200,
+      "bytes": 3515,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/report.html",
+      "http_status": 200,
+      "bytes": 3000734,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/fishing_depletion_west_high_central_mid_east_zero/report.qmd",
+      "http_status": 200,
+      "bytes": 25074,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/index.html",
+      "http_status": 200,
+      "bytes": 1904859,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/index.qmd",
+      "http_status": 200,
+      "bytes": 6501,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/README.html",
+      "http_status": 200,
+      "bytes": 1907384,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/README.md",
+      "http_status": 200,
+      "bytes": 7871,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/README.qmd",
+      "http_status": 200,
+      "bytes": 7977,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/data/source_longnose.csv",
+      "http_status": 200,
+      "bytes": 4283,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/data/source_longnose_raw.txt",
+      "http_status": 200,
+      "bytes": 2818,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/data/source_longnose_table.png",
+      "http_status": 200,
+      "bytes": 646315,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/provenance/design.html",
+      "http_status": 200,
+      "bytes": 1900332,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/provenance/design.md",
+      "http_status": 200,
+      "bytes": 4736,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/provenance/design.qmd",
+      "http_status": 200,
+      "bytes": 4842,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/provenance/management_report_before_longnose.zip",
+      "http_status": 200,
+      "bytes": 5361420,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/validation/independent_review.html",
+      "http_status": 200,
+      "bytes": 1896582,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/validation/independent_review.md",
+      "http_status": 200,
+      "bytes": 1097,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/longnose_skate_irregular/validation/independent_review.qmd",
+      "http_status": 200,
+      "bytes": 1203,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/R/make_figures.R",
+      "http_status": 200,
+      "bytes": 10368,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/R/run_simulation.R",
+      "http_status": 200,
+      "bytes": 13764,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/R/summarize_results.R",
+      "http_status": 200,
+      "bytes": 7341,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/README.html",
+      "http_status": 200,
+      "bytes": 1908388,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/README.md",
+      "http_status": 200,
+      "bytes": 8140,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/README.qmd",
+      "http_status": 200,
+      "bytes": 8246,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/appendix_covariance/correlated_rema_rtmb.R",
+      "http_status": 200,
+      "bytes": 4389,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/appendix_covariance/output/independent_validation.txt",
+      "http_status": 200,
+      "bytes": 3588,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/appendix_covariance/output/joint_interval_validation.txt",
+      "http_status": 200,
+      "bytes": 1475,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/appendix_covariance/output/joint_total_intervals90.csv",
+      "http_status": 200,
+      "bytes": 23177,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/config.R",
+      "http_status": 200,
+      "bytes": 1591,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/endpoint_changes.csv",
+      "http_status": 200,
+      "bytes": 1513,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/figures/growth_estimation_comparison.pdf",
+      "http_status": 200,
+      "bytes": 24885,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/figures/growth_estimation_comparison.png",
+      "http_status": 200,
+      "bytes": 397540,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/figures/growth_performance.pdf",
+      "http_status": 200,
+      "bytes": 8532,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/figures/growth_performance.png",
+      "http_status": 200,
+      "bytes": 296644,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/fit_diagnostics.csv",
+      "http_status": 200,
+      "bytes": 1154,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/regional_overall_performance.csv",
+      "http_status": 200,
+      "bytes": 370,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/regional_performance.csv",
+      "http_status": 200,
+      "bytes": 1757,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/replicate_01_intervals90.csv",
+      "http_status": 200,
+      "bytes": 17923,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/scenario_validation.txt",
+      "http_status": 200,
+      "bytes": 4165,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/output/total_performance.csv",
+      "http_status": 200,
+      "bytes": 749,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/provenance/native_scenario_design.html",
+      "http_status": 200,
+      "bytes": 1900319,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/provenance/native_scenario_design.md",
+      "http_status": 200,
+      "bytes": 4626,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/provenance/native_scenario_design.qmd",
+      "http_status": 200,
+      "bytes": 4732,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/provenance/prior_scenario_hashes.csv",
+      "http_status": 200,
+      "bytes": 22286,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/provenance/sessionInfo.txt",
+      "http_status": 200,
+      "bytes": 1183,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/references.bib",
+      "http_status": 200,
+      "bytes": 3515,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/report.html",
+      "http_status": 200,
+      "bytes": 3023754,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/recruitment_growth_west_constant_central_east_increasing/report.qmd",
+      "http_status": 200,
+      "bytes": 27370,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/R/conditional_intervals.R",
+      "http_status": 200,
+      "bytes": 12308,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/R/correlated_rema_rtmb.R",
+      "http_status": 200,
+      "bytes": 4389,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/R/fit_covariance.R",
+      "http_status": 200,
+      "bytes": 13705,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/R/fit_native.R",
+      "http_status": 200,
+      "bytes": 16434,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/R/summarize_regional_comparisons.R",
+      "http_status": 200,
+      "bytes": 4381,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/R/summarize_results.R",
+      "http_status": 200,
+      "bytes": 9184,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/README.html",
+      "http_status": 200,
+      "bytes": 1907342,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/README.md",
+      "http_status": 200,
+      "bytes": 8019,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/README.qmd",
+      "http_status": 200,
+      "bytes": 8125,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/config.R",
+      "http_status": 200,
+      "bytes": 1046,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/conditional_interval_validation.csv",
+      "http_status": 200,
+      "bytes": 1921,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/covariance_diagnostics.csv",
+      "http_status": 200,
+      "bytes": 51041,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/covariance_module_validation.csv",
+      "http_status": 200,
+      "bytes": 2958,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/covariance_starts.csv",
+      "http_status": 200,
+      "bytes": 188763,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/data_validation.txt",
+      "http_status": 200,
+      "bytes": 486,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/endpoint_summary.csv",
+      "http_status": 200,
+      "bytes": 5604,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/figures/figure_validation.csv",
+      "http_status": 200,
+      "bytes": 177,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/figures/paired_performance.png",
+      "http_status": 200,
+      "bytes": 186121,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/figures/replicated_robustness.png",
+      "http_status": 200,
+      "bytes": 247711,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/figures/stable_region_changes.png",
+      "http_status": 200,
+      "bytes": 306532,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/native_diagnostics.csv",
+      "http_status": 200,
+      "bytes": 243343,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/native_module_validation.csv",
+      "http_status": 200,
+      "bytes": 1149,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/paired_differences.csv",
+      "http_status": 200,
+      "bytes": 5996,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/paired_regional_differences.csv",
+      "http_status": 200,
+      "bytes": 1677,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/regional_annual.csv",
+      "http_status": 200,
+      "bytes": 2575063,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/regional_summary.csv",
+      "http_status": 200,
+      "bytes": 6408,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/replicate_total.csv",
+      "http_status": 200,
+      "bytes": 51465,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/report_validation.json",
+      "http_status": 200,
+      "bytes": 1414,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/robustness_bootstrap.rds",
+      "http_status": 200,
+      "bytes": 360130,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/robustness_paired.csv",
+      "http_status": 200,
+      "bytes": 501,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/robustness_summary.csv",
+      "http_status": 200,
+      "bytes": 543,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/summary_validation.csv",
+      "http_status": 200,
+      "bytes": 1681,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/total_annual.csv",
+      "http_status": 200,
+      "bytes": 4352673,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/total_intervals.csv",
+      "http_status": 200,
+      "bytes": 3481126,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/output/total_summary.csv",
+      "http_status": 200,
+      "bytes": 12334,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/provenance/design.html",
+      "http_status": 200,
+      "bytes": 1899254,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/provenance/design.md",
+      "http_status": 200,
+      "bytes": 3790,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/provenance/design.qmd",
+      "http_status": 200,
+      "bytes": 3896,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/provenance/prior_file_preservation.json",
+      "http_status": 200,
+      "bytes": 1133,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/references.bib",
+      "http_status": 200,
+      "bytes": 3515,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/report.html",
+      "http_status": 200,
+      "bytes": 3102058,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/replicated_30/report.qmd",
+      "http_status": 200,
+      "bytes": 28379,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/robustness/references.bib",
+      "http_status": 200,
+      "bytes": 3515,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/robustness/report.html",
+      "http_status": 200,
+      "bytes": 2414637,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/robustness/report.qmd",
+      "http_status": 200,
+      "bytes": 16571,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/README.html",
+      "http_status": 200,
+      "bytes": 1904829,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/README.md",
+      "http_status": 200,
+      "bytes": 5811,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/README.qmd",
+      "http_status": 200,
+      "bytes": 5917,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/carry_forward_inputs.csv",
+      "http_status": 200,
+      "bytes": 79941,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/simulated_observations.csv",
+      "http_status": 200,
+      "bytes": 203910,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/source_faa/source_manifest.json",
+      "http_status": 200,
+      "bytes": 4826,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/source_sablefish.csv",
+      "http_status": 200,
+      "bytes": 9093,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/source_spatial/README.html",
+      "http_status": 200,
+      "bytes": 1901191,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/source_spatial/README.md",
+      "http_status": 200,
+      "bytes": 4764,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/source_spatial/README.qmd",
+      "http_status": 200,
+      "bytes": 4870,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/data/survey_calendar.csv",
+      "http_status": 200,
+      "bytes": 4546,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/provenance/management_report_before_sablefish.zip",
+      "http_status": 200,
+      "bytes": 8334192,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/validation/figure_checks.csv",
+      "http_status": 200,
+      "bytes": 724,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/sablefish_ai_ebs_goa/validation/review_results.json",
+      "http_status": 200,
+      "bytes": 11150,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/R/compute_intervals.R",
+      "http_status": 200,
+      "bytes": 8072,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/R/make_figure.R",
+      "http_status": 200,
+      "bytes": 5455,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/R/run_simulation.R",
+      "http_status": 200,
+      "bytes": 11660,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/README.html",
+      "http_status": 200,
+      "bytes": 1901394,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/README.md",
+      "http_status": 200,
+      "bytes": 3559,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/README.qmd",
+      "http_status": 200,
+      "bytes": 3665,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/appendix.qmd",
+      "http_status": 200,
+      "bytes": 26175,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/correlated_rema_rtmb.R",
+      "http_status": 200,
+      "bytes": 4389,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/fit_example.R",
+      "http_status": 200,
+      "bytes": 6754,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/make_movement_figure.R",
+      "http_status": 200,
+      "bytes": 7735,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/correlated_rema_fit.rds",
+      "http_status": 200,
+      "bytes": 10721,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/covariance_comparison.pdf",
+      "http_status": 200,
+      "bytes": 9397,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/covariance_comparison.png",
+      "http_status": 200,
+      "bytes": 248561,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/fit_diagnostics.txt",
+      "http_status": 200,
+      "bytes": 887,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/independent_validation.txt",
+      "http_status": 200,
+      "bytes": 3841,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/joint_interval_validation.txt",
+      "http_status": 200,
+      "bytes": 1274,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/movement_recovery_comparison.pdf",
+      "http_status": 200,
+      "bytes": 22065,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/movement_recovery_comparison.png",
+      "http_status": 200,
+      "bytes": 359248,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/movement_recovery_metrics.csv",
+      "http_status": 200,
+      "bytes": 539,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/optimizer_starts.csv",
+      "http_status": 200,
+      "bytes": 423,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/total_estimates.csv",
+      "http_status": 200,
+      "bytes": 5044,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/validate_covariance.R",
+      "http_status": 200,
+      "bytes": 11271,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/config.R",
+      "http_status": 200,
+      "bytes": 926,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/output/figures/redistribution_01_comparison.pdf",
+      "http_status": 200,
+      "bytes": 18492,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/output/figures/redistribution_01_comparison.png",
+      "http_status": 200,
+      "bytes": 301739,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/output/replicate_01_intervals90.csv",
+      "http_status": 200,
+      "bytes": 17161,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/output/scenario_validation.txt",
+      "http_status": 200,
+      "bytes": 3684,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/references.bib",
+      "http_status": 200,
+      "bytes": 3515,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/report.html",
+      "http_status": 200,
+      "bytes": 3355259,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/scenarios/west_to_east_50pct_2000_2010/report.qmd",
+      "http_status": 200,
+      "bytes": 19870,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/study-outline.html",
+      "http_status": 200,
+      "bytes": 1901581,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/study-outline.md",
+      "http_status": 200,
+      "bytes": 4381,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/study-outline.qmd",
+      "http_status": 200,
+      "bytes": 4487,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/technical-reports.html",
+      "http_status": 200,
+      "bytes": 1898501,
+      "sha256_match": true
+    },
+    {
+      "file": "docs/technical-reports.qmd",
+      "http_status": 200,
+      "bytes": 2143,
+      "sha256_match": true
+    }
+  ]
+}
