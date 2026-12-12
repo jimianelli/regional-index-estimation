@@ -1,0 +1,17 @@
+List of 16
+ $ selected_start                    : chr "isotropic"
+ $ nll                               : num 56.5
+ $ convergence                       : int 0
+ $ message                           : chr "relative convergence (4)"
+ $ max_abs_gradient                  : num 4e-05
+ $ max_abs_projected_gradient        : num 4e-05
+ $ process_eigenvalues               : num [1:3] 1.77e-02 5.94e-17 5.06e-19
+ $ cholesky_diagonal                 : num [1:3] 0.111 0 0
+ $ hessian_eigenvalues               : num [1:6] 4863 4684 3442 1387 1032 ...
+ $ hessian_positive_definite         : logi TRUE
+ $ numerical_process_rank            : int 1
+ $ mean_relative_error_pct           : num -2.69
+ $ rmse                              : num 0.0951
+ $ RTMB_version                      : chr "1.9"
+ $ diagonal_native_log_mean_max_error: num 7.77e-16
+ $ diagonal_native_nll_difference    : num -1.43e-08

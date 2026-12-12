@@ -1,0 +1,54 @@
+PASS: saved scenario inputs, four native fits, and conditional intervals validated.
+No additional data generation, fitting, or native point-estimate changes.
+141 area observations, 47 yearly sums, one realization, four paired native REMA fits.
+Truth: total 3 every year; western 1 to .5, central 1, eastern 1 to 1.5.
+Exactly ten annual linear transitions during 2000-2010; endpoints held outside period.
+Exact reuse of baseline replicate-1 normal deviates by year/area; mean-unbiased lognormal generation.
+Known generating sum variance .27 to .315; sum CV .173205080757 to .187082869339.
+Known generating SE and observation-times-CV reporting SE are separately retained.
+Conditional Gaussian means/variances independently verified in cosine precision basis.
+Saved positive fitted process SDs retained; no substitution of true zero process variance.
+A: independent sum-lognormal equal-tail quantiles; B: exponentiated Gaussian equal-tail quantiles.
+Maximum absolute 80-node CDF probability error at method-A interval endpoints: 1.55864210427e-12
+All 61 protected prior-file hashes unchanged; 5 explicitly authorized document/validation revisions and Finder metadata excluded; original 66-file manifest retained.
+One-realization truth containment is not repeated-simulation coverage; intervals exclude process-variance estimation uncertainty.
+                   method        mean_error mean_relative_error_pct
+   A: fit areas, then sum -0.08660051154185         -2.886683718062
+ B: sum surveys, then fit -0.00778063289848         -0.259354429949
+ minimum_estimate minimum_year maximum_estimate maximum_year  estimate2000
+    2.72724724653         2008    3.13622844914         1987 2.84617934549
+    2.99221936383         2003    2.99221937165         1983 2.99221936425
+  estimate2010   change2000to2010 change2000to2010_pct terminal_estimate
+ 2.82424498891 -2.19343565763e-02   -7.70659677897e-01     2.98046716380
+ 2.99221936562  1.37323974414e-09    4.58936888492e-08     2.99221936739
+ terminal_lower90 terminal_upper90 years_containing_truth denominator_years
+    2.64643717974    3.40081614020                     43                47
+    2.86757843624    3.12227788766                     47                47
+         excluded_years
+ 2004, 2006, 2007, 2008
+                       
+   series        process_sd independent_gaussian_mean_max_error
+  central 1.00478217836e-05                   1.04083408559e-16
+ combined 2.95009833046e-06                   5.32907051820e-15
+  eastern 6.94644978450e-02                   7.21644966006e-16
+  western 1.04504808332e-01                   1.22124532709e-15
+ independent_gaussian_variance_max_error native_conditional_se_ratio_min
+                       7.80625564190e-18                  0.999999968231
+                       4.22838847269e-18                  1.000000074475
+                       6.93889390391e-17                  1.000026395961
+                       5.55111512313e-17                  1.000034063071
+ native_conditional_se_ratio_max
+                  0.999999968299
+                  1.000000074492
+                  1.122218580935
+                  1.099385551604
+   series convergence  max_abs_gradient sdreport_pdHess        process_sd
+  western           0 8.92074386393e-09            TRUE 1.04504808332e-01
+  central           1 5.50859212433e-07           FALSE 1.00478217836e-05
+  eastern           0 9.07803288253e-10            TRUE 6.94644978450e-02
+ combined           0 3.01377724033e-07            TRUE 2.95009833046e-06
+                            status
+                       regular fit
+                 numerical concern
+                       regular fit
+ near-zero / weak process variance

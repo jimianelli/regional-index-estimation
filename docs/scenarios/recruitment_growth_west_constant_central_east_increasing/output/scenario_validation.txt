@@ -1,0 +1,59 @@
+PASS: saved scenario inputs, four native fits, and conditional intervals validated.
+No additional data generation, fitting, or native point-estimate changes.
+141 area observations, 47 yearly sums, one realization, four paired native REMA fits.
+Truth: total 3 before the rate change and 9.52515509273 in 2026; zero movement.
+Net growth g: western zero, central log(2)/20, eastern log(2)/10; 26 intervals after the 2000 survey.
+Baseline F=r=log(2)/10. Changed F=f0-g/2 and r=f0+g/2 split net growth equally between reduced fishing and increased recruitment.
+Integrated recruitment and catches verified recursively; initial biomass plus cumulative recruitment minus catch equals biomass.
+Exact reuse of baseline replicate-1 normal deviates by year/area; mean-unbiased lognormal generation.
+Known generating sum variance range 0.27 to 3.94390922634; sum CV range 0.173205080757 to 0.208492962114.
+Known generating SE and observation-times-CV reporting SE are separately retained.
+Conditional Gaussian means/variances independently verified in cosine precision basis.
+Saved positive fitted process SDs retained; no substitution of true zero process variance.
+A: independent sum-lognormal equal-tail quantiles; B: exponentiated Gaussian equal-tail quantiles.
+Maximum absolute 80-node CDF probability error at method-A interval endpoints: 1.34581235045e-12
+All 194 protected prior-study numerical/source hashes unchanged; 13 editorial paths and 12 validation-maintenance paths excluded.
+Truth containment describes this realization; repeated simulations are required to estimate coverage. Intervals condition on fitted process variance.
+                   method        mean_error mean_relative_error_pct
+   A: fit areas, then sum -0.11345859386372        -2.5226207773941
+ B: sum surveys, then fit -0.00507510415668        -0.0340484927677
+           rmse minimum_estimate minimum_year maximum_estimate maximum_year
+ 0.201982991602    2.73694310722         1998    9.07880345148         2026
+ 0.208014468349    2.62675856728         1998    9.18392801717         2026
+  estimate2000  estimate2010 change2000to2010 change2000to2010_pct
+ 2.90693385649 4.54611080689     1.6391769504        56.3885190145
+ 2.95057600855 4.64702764955     1.6964516410        57.4956088603
+ terminal_truth terminal_estimate terminal_lower90 terminal_upper90
+  9.52515509273     9.07880345148    7.47174632626    11.2598634860
+  9.52515509273     9.18392801717    7.50058188861    11.2450653932
+ increase2000to2026 true_increase2000to2026 years_containing_truth
+      6.17186959500           6.52515509273                     47
+      6.23335200862           6.52515509273                     47
+ denominator_years excluded_years
+                47               
+                47               
+   series        process_sd independent_gaussian_mean_max_error
+  central 8.36943590660e-02                   7.77156117238e-16
+ combined 9.25045333091e-02                   5.10702591328e-15
+  eastern 1.49114445368e-01                   5.32907051820e-15
+  western 6.96762774514e-06                   1.31838984174e-16
+ independent_gaussian_variance_max_error native_conditional_se_ratio_min
+                       5.89805981832e-17                   1.00000017314
+                       3.64291929955e-17                   1.00002868537
+                       6.93889390391e-17                   1.00002016262
+                       6.50521303491e-18                   1.00000012645
+ native_conditional_se_ratio_max
+                   1.10491646929
+                   1.05695331917
+                   1.05469257077
+                   1.00000012645
+   series convergence  max_abs_gradient sdreport_pdHess        process_sd
+  western           0 1.02037582060e-07            TRUE 6.96762774514e-06
+  central           0 2.59284754103e-10            TRUE 8.36943590660e-02
+  eastern           0 6.66761585150e-11            TRUE 1.49114445368e-01
+ combined           0 1.38375697512e-08            TRUE 9.25045333091e-02
+                            status
+ near-zero / weak process variance
+                       regular fit
+                       regular fit
+                       regular fit

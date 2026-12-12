@@ -1,0 +1,6 @@
+# Published artifacts and archived manuscript sources retain their source bytes.
+docs/** -whitespace
+*.png binary
+*.pdf binary
+*.zip binary
+*.rds binary

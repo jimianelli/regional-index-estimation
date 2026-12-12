@@ -1,0 +1,198 @@
+---
+title: "Testing assumptions for region-specific indices"
+subtitle: "Scenario 1 · Baseline for testing robustness to unknown biomass patterns"
+date: "2026-09-18"
+language:
+  title-block-published: "Run date"
+format:
+  html:
+    embed-resources: true
+    lightbox: true
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    code-fold: true
+    fig-width: 12.5
+    fig-height: 8.5
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+source("config.R")
+r <- readRDS("output/results.rds")
+d <- r$diagnostics
+m <- r$metrics
+obs <- read.csv("data/area_observations.csv")
+combo <- read.csv("data/combined_observations.csv")
+interval_summary <- read.csv("output/replicate_01_intervals90_summary.csv")
+fmt <- function(x, digits = 3) formatC(x, digits = digits, format = "f")
+mean_error <- aggregate(mean_relative_error_pct ~ method, m, mean)
+```
+
+[Estimation robustness across scenarios](scenarios/robustness/report.html) · [All four operating scenarios](scenarios/index.html) · [Redistribution](scenarios/west_to_east_50pct_2000_2010/report.html) · [Fishing depletion](scenarios/fishing_depletion_west_high_central_mid_east_zero/report.html) · [Recruitment and reduced-fishing growth](scenarios/recruitment_growth_west_constant_central_east_increasing/report.html)
+
+## Replicated evidence: 30 realizations per pattern {#sec-replicated-evidence}
+
+The current comparison uses **30 independent survey-error realizations for each of the four operating patterns**, with A, B and C fitted to every realization, including the constant-biomass baseline. Methods share observations within a realization, and scenarios share the same multiplicative error draws. The [replicated study](scenarios/replicated_30/report.html) supplies the current comparative conclusions; the figures and original numerical tables below retain the first illustrative realization, together with the original five baseline fits.
+
+```{r}
+rep30_total <- subset(read.csv("scenarios/replicated_30/output/total_summary.csv"),scenario_id==1)
+rep30_regional <- subset(read.csv("scenarios/replicated_30/output/regional_summary.csv"),scenario_id==1)
+rep30_value <- function(method_id,metric_name,column="mean") {
+  rep30_total[rep30_total$method==method_id & rep30_total$metric==metric_name,column]
+}
+rep30_regional_value <- function(method_id,metric_name) {
+  rep30_regional$mean[rep30_regional$method==method_id & rep30_regional$metric==metric_name]
+}
+rep30_score <- subset(rep30_total,metric=="rmspe_pct")
+rep30_best <- rep30_score$method[which.min(rep30_score$mean)]
+```
+
+```{r}
+#| label: tbl-replicated-evidence
+#| tbl-cap: "Thirty-realization results for this operating pattern. Total percentage RMSE is calculated over 1980–2026 within each realization and then averaged. Monte Carlo intervals describe precision of the estimated mean across realizations. Coverage averages pointwise 90% conditional-band coverage over years within each realization; the independent unit is the realization."
+knitr::kable(data.frame(
+  Method=c("A: independent regional fits","B: summed-survey fit","C: covariance fit"),
+  `Mean total percentage RMSE`=sprintf("%.2f",vapply(c("A","B","C"),rep30_value,numeric(1),metric_name="rmspe_pct")),
+  `95% Monte Carlo interval`=vapply(c("A","B","C"),function(m) sprintf("%.2f–%.2f",rep30_value(m,"rmspe_pct","lower"),rep30_value(m,"rmspe_pct","upper")),character(1)),
+  `Mean terminal error (%)`=sprintf("%.2f",vapply(c("A","B","C"),rep30_value,numeric(1),metric_name="terminal_error_pct")),
+  `Conditional coverage (%)`=sprintf("%.1f",100*vapply(c("A","B","C"),rep30_value,numeric(1),metric_name="coverage")),
+  check.names=FALSE),row.names=FALSE)
+```
+
+Method **`r rep30_best`** has the lowest mean total percentage RMSE for this pattern (@tbl-replicated-evidence). The [paired method comparisons](scenarios/replicated_30/report.html) quantify uncertainty in the differences and compare adverse performance across all four truths. Regional percentage RMSE averages **`r sprintf("%.2f",rep30_regional_value("A","regional_rmspe_pct"))`% for A** and **`r sprintf("%.2f",rep30_regional_value("C","regional_rmspe_pct"))`% for C**; B estimates the total alone. These complementary measures keep regional reconstruction separate from total accuracy.
+
+**The replicated baseline favors fitting the summed survey for total biomass.** B has mean total percentage RMSE 2.91%, compared with 4.82% for A and 5.11% for C. The paired A-minus-B difference is 1.90 percentage points (95% Monte Carlo interval 1.45–2.36). Conditional 90% coverage is 91.7% for B, versus 60.1% for A and 61.5% for C. Thus the first figure's complete truth containment is a feature of that illustration; repeated simulations reveal substantial undercoverage for the regional estimators under constant truth. The retained centering convention and oracle aggregate CV are part of this comparison.
+
+The replicated analysis retains the original likelihood and applies an exact Gaussian numerical rescue when native calculations become inaccurate near zero process variance. Original optimizer flags remain available. Conditional bands hold fitted process parameters fixed, so the empirical coverage above measures the performance of that conditional procedure. Conclusions apply to these four fixed truths, regional CV 0.30 and the stated observation conventions. Broader biological and survey conditions remain future tests.
+
+## Research objective and role of the baseline
+
+The central research objective is to **identify estimation assumptions that give reliable regional and total biomass estimates when the true biological pattern is unknown**. Robustness means maintaining useful accuracy and uncertainty across plausible patterns, including cases where a method's assumptions fit the data-generating process poorly. The study evaluates four operating hypotheses: constant regional biomass; west-to-east redistribution with constant total biomass; region-specific fishing depletion with a declining total; and regional growth under reduced fishing and increased recruitment, with Western biomass constant and Central and Eastern biomass increasing. The operating hypothesis determines true biomass. The estimation method determines how shared survey observations reconstruct that truth.
+
+The [cross-scenario robustness comparison](scenarios/robustness/report.html) brings the estimation choices together: fit regions independently, aggregate observations before fitting, or estimate regional process covariance jointly. The completed 30-realization comparison estimates performance and its Monte Carlo uncertainty within all four patterns. Varying change severity, survey CV and mixed biological processes will test how far these findings generalize. Identifying the cause of a biomass change is a separate inference requiring process information.
+
+The original illustration below retains the five-replicate constant-biomass baseline and its A and B fits. The replicated study adds C to the baseline and compares all three methods using 30 realizations in every scenario. The original changing-biomass figures continue to display baseline replicate 1's survey errors. Regional trajectories and total biomass reveal reconstruction errors; attributing those changes to movement, fishing or recruitment requires additional process information.
+
+## What the original five-replicate baseline shows
+
+Five paired replicates and **20 native REMA fits** are complete: 15 area fits and five fits to summed surveys. In this constant-biomass demonstration, fitting areas then summing produced a mean signed total-biomass error of **`r fmt(mean_error$mean_relative_error_pct[1],2)`%**; summing surveys then fitting produced **`r fmt(mean_error$mean_relative_error_pct[2],2)`%**. These are averages over the 47 annual errors within each of five replicates, with equal weight per replicate.
+
+**Interpretation depends on the observation convention.** The simulated surveys have arithmetic mean equal to true biomass. Native REMA centers its observations on log biomass and reports the exponentiated fitted log state. That mismatch can produce lower estimates and a difference between the two applications even without movement. Five replicates provide an initial demonstration, not a precise estimate of bias, coverage, or comparative performance.
+
+Eighteen fits approached zero process variance. Four returned optimizer flags, and ten had non-positive-definite Hessians; these groups overlap. Their point estimates are retained and independently checked. @fig-replicate shows **90% pointwise bands conditional on fitted process variance**, calculated with an exact Gaussian state smoother to avoid the problematic variance-parameter Hessian. Both bands contain the true total 3 throughout the displayed replicate. These bands omit process-variance estimation uncertainty; this one-run containment is not a repeated-simulation coverage estimate.
+
+![Replicate 1 was selected before simulation. Dashed lines show truth: 1 per area and 3 in total. Shaded 90% pointwise bands and dotted bounds condition on each fitted process variance. Both contain total 3 in all 47 displayed years. Only this replicate is plotted; all five retain their original numerical summaries.](output/figures/replicate_01_comparison.png){#fig-replicate fig-alt="Replicate 1 surveys with true area biomass 1, and paired total-biomass estimates with 90 percent conditional bands. Orange fit-area-then-sum estimate 2.933 has bounds approximately 2.817 to 3.056; blue sum-survey-then-fit estimate 3.014 has bounds 2.893 to 3.141. Both bands enclose true total 3. Process-variance estimation uncertainty is excluded."}
+
+### The requested 90% bounds
+
+```{r}
+#| label: tbl-intervals
+#| tbl-cap: "Replicate 1 conditional bounds. Annual endpoints differ by less than 0.000001; the table shows 2026."
+knitr::kable(data.frame(
+  Application = c("A: fit areas, then sum", "B: sum surveys, then fit"),
+  Estimate = round(interval_summary$terminal_estimate, 4),
+  `Lower 90%` = round(interval_summary$terminal_lower90, 4),
+  `Upper 90%` = round(interval_summary$terminal_upper90, 4),
+  `Years containing 3` = paste0(interval_summary$years_enclosing_truth, "/", interval_summary$years_displayed),
+  check.names = FALSE))
+```
+
+The calculation holds **each saved fitted process SD fixed**; it introduces no positive floor, zero substitution, refit, or new simulation. The exact linear-Gaussian smoother retains REMA's initial log-state prior and observation CV convention. Its conditional log-state distribution is Gaussian. For **B**, the bounds exponentiate its 5th and 95th percentiles. For **A**, we take the 5th and 95th percentiles of the **sum of three independent conditional lognormal states**, integrating numerically with 60-node Gaussian quadrature. We do not add area interval endpoints. The native point curves remain unchanged; the nonlinear summed-state distribution need not be centered exactly on their sum of exponentiated log modes.
+
+These are conditional model-based state-uncertainty bands (empirical Bayes at the fitted variance), supplied as the requested confidence bounds. They are pointwise, exclude uncertainty in estimated process variance, and retain the arithmetic-mean/log-center mismatch described below. The 47 annual containment checks belong to one strongly correlated trajectory and are not 47 independent coverage trials. All yearly endpoints and containment flags are saved in [replicate_01_intervals90.csv](output/replicate_01_intervals90.csv).
+
+**REMA does provide uncertainty estimates.** Its native TMB `sdreport` state SEs include an adjustment for fixed-parameter estimation uncertainty; that adjustment is compromised by the process-variance boundary and non-positive-definite fixed-effect Hessians. The displayed uncertainty instead comes from the **same fitted REMA Gaussian state model**, conditional on its saved process SD and native prior. The saved native and exact conditional log-state SEs agree within $1.3\times10^{-7}$ in relative terms for this replicate, but the conditional calculation avoids the failed fixed-effect Hessian and does not claim to include variance-estimation uncertainty. A 40-versus-60-node quadrature check changes A's bounds by less than $1.4\times10^{-15}$; independent adaptive integration confirms their tail probabilities. Independent covariance conditioning also reproduces the smoother's state variances within $3.4\times10^{-16}$. These checks support the conditional calculation while retaining the stated limitations.
+
+## Design and paired results
+
+The **operating scenario** has annual years 1980–2026, three areas (western, central, eastern), constant true biomass 1 in each area and total 3. Units are **relative biomass**, with Alaska pollock as the species label; this is not a calibrated assessment. There is no true biomass change, process noise, movement or redistribution. Each survey estimates biomass within its own area. All years are observed.
+
+Each replicate supplies the same generated data to two **estimation applications**:
+
+- **A — fit areas, then sum:** fit three independent REMA models, each using an area's complete 47-year series; sum estimated biomasses by year.
+- **B — sum surveys, then fit:** sum the three observations within each year, propagate their known generating variances, then fit one REMA model to that total series.
+
+The seed is **20260918**, with R's Mersenne-Twister generator, Inversion normal generator and Rejection sample method. For each independent area-year-replicate draw,
+
+$$Y_{art}=B_{art}\exp(\sigma Z_{art}-\sigma^2/2),\qquad
+Z_{art}\sim N(0,1),\quad \sigma=\sqrt{\log(1+0.30^2)}.$$
+
+Thus $E[Y_{art}]=B_{art}=1$ and the theoretical observation CV is 0.30. Realized sample CVs need not equal 0.30. The saved data contain **705 area observations** (5 × 47 × 3), **235 combined observations**, **940 fitted series-year estimates**, and **470 paired total-biomass estimates**.
+
+```{r}
+#| label: tbl-comparison
+#| tbl-cap: "All five replicates. Errors and RMSE compare native estimates with true total 3. Annual errors are correlated within a replicate."
+tab <- m[order(m$replicate, m$method), ]
+tab$method <- ifelse(grepl("^A", tab$method), "A: fit → sum", "B: sum → fit")
+show <- data.frame(Replicate = tab$replicate, Application = tab$method,
+  `Mean total` = round(tab$mean_estimate, 4),
+  `Mean error (%)` = round(tab$mean_relative_error_pct, 2),
+  RMSE = round(tab$rmse, 4),
+  `2026 total` = round(tab$terminal_estimate, 4),
+  `2026 error (%)` = round(tab$terminal_error_pct, 2), check.names = FALSE)
+knitr::kable(show)
+```
+
+Mean error is the average of $(\widehat B_t-3)$, and percentage error divides by 3 and multiplies by 100. RMSE is $\sqrt{47^{-1}\sum_t(\widehat B_t-3)^2}$. The first four replicate estimates are effectively constant because their fitted process variances approach zero; replicate 5 has small estimated temporal variation in the central-area and combined fits.
+
+## Uncertainty and REMA conventions
+
+### Known generating variance versus reported SE
+
+Independent surveys imply
+
+$$\operatorname{Var}\left(\sum_a Y_{art}\right)
+=\sum_a (0.30 B_{art})^2=0.27,$$
+
+so the generating SD of the total survey is $\sqrt{0.27}=0.519615$, its mean is 3, and its generating CV is $0.30/\sqrt{3}=0.173205$ (17.32%). These known generating moments are propagated before forming REMA's CV input. **The input CV is 0.30 for each area and 0.173205 for the sum, fixed across years.** This is an idealized known-precision baseline; it does not estimate uncertainty from realized surveys.
+
+REMA accepts observed biomass and CV, then converts CV to log SD using $\sqrt{\log(1+\mathrm{CV}^2)}$. It does not accept the generating arithmetic SD directly. The saved `generating_se` and `generating_variance` columns therefore differ from `rema_implied_reporting_se = observation × rema_cv`. In particular, we do not divide the fixed total SD by each realized total observation and label that quantity the generating CV.
+
+A different convention would define area reported SE as $0.30Y_a$ and propagate those reported variances to get $0.30\sqrt{\sum_aY_a^2}/\sum_aY_a$. That is a data-dependent CV and was **not fitted in this first test**. The sum of three lognormal variables is not exactly lognormal; the combined REMA likelihood uses the known first two arithmetic moments to define a lognormal approximation.
+
+### Native log centering and biomass output
+
+The installed package is **rema `r as.character(packageVersion("rema"))`**, with **TMB `r as.character(packageVersion("TMB"))`**, running under **`r R.version.string`**. The official [REMA equations](https://afsc-assessments.github.io/rema/articles/rema_equations.html) and inspected implementation use a Gaussian likelihood for log observations centered directly on the latent log state. The package's `tidy_rema()` reports `exp(log_pred)` and log-Wald intervals. We extracted the same exponentiated log-state point estimate; no arithmetic-mean correction was applied.
+
+For the simulated area surveys, $E[\log Y]=\log B-\tfrac12\log(1.09)$. Consequently, the population log-center reference on the biomass scale is $1/\sqrt{1.09}=0.957826$ per area, or **2.873479** for their sum. A moment-matched combined-lognormal reference is $3/\sqrt{1.03}=\mathbf{2.955988}$. These are analytical log-centering references, **not fitted results or exact finite-sample expected estimates**; the combined reference additionally approximates a sum of lognormals. They explain why native REMA can differ from the arithmetic truth without movement.
+
+No native mean-centering switch was found in `prepare_rema_input()` or the inspected likelihood. Optional extra CV changes dispersion, not log centering. TMB's optional `sdreport(bias.correct=TRUE)` would address nonlinear estimation bias and is not an observation-likelihood mean correction; native `fit_rema()` does not request it. The package defaults include fixed extra CV $10^{-7}$ and a very diffuse initial log-state prior $N(10,1000^2)$ in the inspected C++ implementation. Those native details are retained, including when the process-error penalty is set to `none`; neither is an added stabilizing prior for this study. Their numerical effects are negligible here and were included in the independent numerical check.
+
+For application A, the original raw saved delta variances of the total equal the sum of the three independent fitted area delta variances. Raw log-total SE is $\sqrt{\sum_a\widehat B_a^2s_{\log B_a}^2}/\sum_a\widehat B_a$. Those original columns and application B's native log-state SE remain available with their diagnostic flags. The revised figure instead uses the conditional 90% intervals described above, including nonlinear sum quantiles for A. Neither the native nor conditional state uncertainty is the generating survey variance, and the replicated study now evaluates the conditional procedure against arithmetic true biomass across 30 independent realizations.
+
+## Diagnostics and reproducibility
+
+All models use the actual installed `rema::prepare_rema_input()` and `rema::fit_rema()`: one survey, one stratum, no CPUE, full annual series, no process-error penalty, starting process SD 0.10, default `nlminb` optimization limits (1,000 iterations/evaluations), `n.newton=0`, and native TMB `sdreport`. No retry, altered likelihood, substitute fit, extra replicate or additional fitted scenario was used.
+
+Our screen checks optimizer status, absolute marginal gradients, a numerical Hessian in log-process-SD space, TMB `pdHess`, finite state uncertainty, and estimated process SD. The near-boundary threshold is $10^{-4}$ process SD; a Hessian eigenvalue below $10^{-6}$ also flags weak curvature. These thresholds diagnose this demonstration and are not formal model-validity criteria.
+
+- **`r sum(d$convergence==0)`/20** optimizer returns were zero; **`r sum(d$convergence!=0)`/20** reported false convergence.
+- All 20 marginal absolute gradients were below $10^{-4}$; the maximum was **`r format(max(d$max_abs_gradient),scientific=TRUE,digits=3)`**.
+- **`r sum(!d$sdreport_pdHess)`/20** TMB Hessians were not positive definite, including some models with optimizer return zero.
+- **`r sum(d$near_boundary)`/20** process SDs were below $10^{-4}$.
+- Only **`r sum(d$uncertainty_regular)`/20** individual fits passed the regular-inference screen: replicate 5 central and combined. Application A retains boundary fits in every replicate.
+
+The same marginal REMA objective was evaluated at seven process SDs from $10^{-5}$ to 0.30 as a boundary diagnostic. These evaluations are recorded separately and do not replace any fitted estimate. Among the 18 boundary fits, evaluating at SD $10^{-4}$ increased negative log likelihood by only about $3.3\times10^{-6}$ to $5.0\times10^{-5}$ relative to the optimizer output. There is almost no information about an interior process variance in those series.
+
+An independent exact Gaussian state-space calculation at each saved REMA process SD reproduced all 20 fitted log-state modes to **$6.7\times10^{-16}$** and marginal objectives to **$3.2\times10^{-6}$**. The 18 boundary biomass trajectories differ from their analytical zero-process limit by at most **$6.1\times10^{-8}$ relative biomass units**. This verifies stable point estimates despite nonregular process-variance inference; it does not clear the convergence or uncertainty flags. The native point estimates remain in every figure and table. Exact Gaussian conditional variances now supply the explicitly qualified bands for displayed replicate 1.
+
+```{r}
+#| label: tbl-diagnostics
+#| tbl-cap: "Every requested fit. Boundary means process SD < 0.0001. Optimizer and Hessian flags overlap."
+diagtab <- data.frame(Replicate = d$replicate, Series = d$series,
+  `Process SD` = formatC(d$process_sd, format="e", digits=2),
+  `Max |gradient|` = formatC(d$max_abs_gradient, format="e", digits=1),
+  `Optimizer code` = d$convergence, `PD Hessian` = d$sdreport_pdHess,
+  Boundary = d$near_boundary, check.names=FALSE)
+knitr::kable(diagtab)
+```
+
+All outputs reside in `RSI/testing_assumptions_region_specific_indices/`. The [editable configuration](config.R), [simulation and fitting source](R/run_simulation.R), [conditional-interval source](R/compute_intervals.R), [figure source](R/make_figure.R), [verification source](R/verify_outputs.R), [study outline](study-outline.md), and [reproduction instructions](README.md) preserve this first-run design. Data, numeric model records, warnings, profile values, session information and installed-package hashes are saved alongside the report. The [PNG](output/figures/replicate_01_comparison.png) and [vector PDF](output/figures/replicate_01_comparison.pdf) are exportable.
+
+Source references: [REMA package documentation](https://afsc-assessments.github.io/rema/), [input configuration](https://afsc-assessments.github.io/rema/reference/prepare_rema_input.html), and [official source repository](https://github.com/afsc-assessments/rema). The installed R function bodies and source audit are preserved under `provenance/`. The package was inspected and used as installed; no repository was created and nothing was published.
+
+The [four-scenario comparison](scenarios/index.html) extends this baseline to redistribution, fishing depletion, and growth from reduced fishing and increased recruitment. The baseline identifies observation-scale and near-zero-process-variance effects that also matter when interpreting those changing-biomass cases. The [robustness comparison](scenarios/robustness/report.html) uses 30 paired realizations per hypothesis to estimate total and regional error, conditional interval coverage and the uncertainty of differences between methods. Different change severities, survey CVs and mixed biological processes are the next tests of how broadly these findings apply.

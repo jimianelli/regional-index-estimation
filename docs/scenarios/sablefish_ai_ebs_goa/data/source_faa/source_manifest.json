@@ -1,0 +1,162 @@
+{
+  "retrieved": "2026-09-21",
+  "commit": "53b7a353fcb618a87e2a31cba93e2ff64e5fab5c",
+  "citation": "Goethel, D., and M. Cheng. 2026. Appendix 3C: Development of a Fleets-as-Areas (FAA) Stock Assessment Model for Alaska Sablefish. June 2026 Sablefish Center for Independent Experts (CIE) Review.",
+  "files": [
+    {
+      "file": "26.2b_FAA_3Flt_LLS_Only_input_list.RDS",
+      "bytes": 110718,
+      "sha256": "922de99300850161b0599d2bbaea7b477a10c67bbc0b4f5ea88f61050922909f",
+      "url": "https://raw.githubusercontent.com/dgoethel-noaa/2026_Sablefish_CIE/53b7a353fcb618a87e2a31cba93e2ff64e5fab5c/Model%20Runs/_Final_Mods/26.2_FAA/26.2b_FAA_3Flt_LLS_Only_input_list.RDS"
+    },
+    {
+      "file": "26.2b_FAA_3Flt_LLS_Only_model_results.RDS",
+      "bytes": 2434040,
+      "sha256": "cd435cb4a9a511ed0c60736b81cf61aa0a6828c8314684f7407fdd57fe3da0a6",
+      "url": "https://raw.githubusercontent.com/dgoethel-noaa/2026_Sablefish_CIE/53b7a353fcb618a87e2a31cba93e2ff64e5fab5c/Model%20Runs/_Final_Mods/26.2_FAA/26.2b_FAA_3Flt_LLS_Only_model_results.RDS"
+    },
+    {
+      "file": "SPoRC_FAA_3LLS_1LLF.rds",
+      "bytes": 99294,
+      "sha256": "80967a0cab04cb6349709efca66b593a2b91c8408487cb7dbb2b9fc94a64a82f",
+      "url": "https://raw.githubusercontent.com/dgoethel-noaa/2026_Sablefish_CIE/53b7a353fcb618a87e2a31cba93e2ff64e5fab5c/Model%20Runs/_Final_Mods/26.2_FAA/SPoRC_FAA_3LLS_1LLF.rds"
+    },
+    {
+      "file": "26.2b_FAA_3Flt_LLS_Only.R",
+      "bytes": 190539,
+      "sha256": "ea1f8eb5117b10839b1aa425944cf2939d83caef965e3d829f567fdf5b9f42e7",
+      "url": "https://raw.githubusercontent.com/dgoethel-noaa/2026_Sablefish_CIE/53b7a353fcb618a87e2a31cba93e2ff64e5fab5c/Model%20Runs/_Final_Mods/26.2_FAA/26.2b_FAA_3Flt_LLS_Only.R"
+    }
+  ],
+  "calendar_years": [
+    1960,
+    2025
+  ],
+  "regional_csv_years": [
+    1990,
+    2025
+  ],
+  "survey_fleet_mapping": {
+    "1": "BS (Bering Sea; source label)",
+    "2": "AI (Aleutian Islands excluding Western AI in source model)",
+    "3": "GOA (Gulf of Alaska)"
+  },
+  "units": "Relative population numbers (RPNs), 1000s of fish; not biomass",
+  "raw_data_options": {
+    "do_spatial": 1,
+    "drop_WAI_LLS": 1,
+    "drop_LLS_extrap": 1,
+    "do_LLS_carry": 0,
+    "do_carry_FAA": 0,
+    "whale_dep_static": 1,
+    "do_cont_SE": 0
+  },
+  "uncertainty": "ObsSrvIdx_SE is log-scale standard error; script passes raw values multiplied by 1.5 to the assessment. csv cv_raw = sqrt(expm1(log_se_raw^2)). Wt_SrvIdx = 1.",
+  "survey_years": {
+    "BS": [
+      1997,
+      1999,
+      2001,
+      2003,
+      2005,
+      2007,
+      2009,
+      2011,
+      2013,
+      2015,
+      2017,
+      2019,
+      2021,
+      2023
+    ],
+    "AI": [
+      1996,
+      1998,
+      2000,
+      2002,
+      2004,
+      2006,
+      2008,
+      2010,
+      2012,
+      2014,
+      2016,
+      2018,
+      2020,
+      2022
+    ],
+    "GOA": [
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2025
+    ]
+  },
+  "2024_gap": "All three observed indices and SEs are missing, and UseSrvIdx=0. Appendix 3C p11 explicitly states there was no survey in 2024; it does not state a cause in the checked passage.",
+  "predictions": "Annual rep$PredSrvIdx[1,year,fleet] are from a one-population FAA assessment with fleet-specific catchability and selectivity; they are fitted index trajectories rather than estimated regional biomass.",
+  "source_final_diagnostics": {
+    "optimizer_convergence_code": 1,
+    "optimizer_message": "false convergence (8)",
+    "final_sdreport_pdHess": true,
+    "final_sdreport_max_abs_gradient": 7.641357e-10,
+    "interpretation": "Saved final gradient agrees with Table 3C.4; source script requests 3 Newton iterations. Do not interpret optimizer message alone as invalid final fit."
+  },
+  "pdf_locators": {
+    "title_citation": "p1",
+    "repo_links": "p2 and p12",
+    "survey_design_and_carryover": "p3",
+    "2024_no_survey": "p11",
+    "catchability_and_gradient": "Table 3C.4, p16",
+    "variance_weighting": "Table 3C.5, p17",
+    "regional_rpn": "Figure 3C.1, p18",
+    "fit_observed_predicted": "Figure 3C.7, p24"
+  },
+  "derived_files": [
+    {
+      "file": "faa_regional_index_1990_2025.csv",
+      "sha256": "7c39993d103c6a86b070705c5b9417cd6160cfee4688afdaa58d697b0dc3378b",
+      "rows": 108,
+      "columns": [
+        "year",
+        "area",
+        "observed",
+        "log_se_raw",
+        "log_se_fit",
+        "cv_raw",
+        "predicted",
+        "used"
+      ]
+    }
+  ]
+}

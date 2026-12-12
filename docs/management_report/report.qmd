@@ -1,0 +1,392 @@
+---
+title: "When regional biomass changes"
+subtitle: "Reliable estimation to inform biologically-informed recommended distributions"
+date: "2026-09-21"
+lang: en
+bibliography: references.bib
+link-citations: true
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    lightbox: true
+    code-fold: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+result_path <- "../scenarios/replicated_30/output"
+total <- read.csv(file.path(result_path,"total_summary.csv"))
+regional <- read.csv(file.path(result_path,"regional_summary.csv"))
+robust <- read.csv(file.path(result_path,"robustness_summary.csv"))
+endpoints <- read.csv(file.path(result_path,"endpoint_summary.csv"))
+stopifnot(all(total$n==30L),all(regional$n==30L))
+labels <- c("Stable biomass","Redistribution","Local depletion","Regional growth")
+method_names <- c(A="Separate regions",B="Combined survey",C="Linked regions (covariance)")
+fmt <- function(x,digits=1) formatC(x,format="f",digits=digits)
+value <- function(s,m,metric,column="mean",data=total) {
+  x <- data[data$scenario_id==s & data$method==m & data$metric==metric,column]
+  stopifnot(length(x)==1L,is.finite(x));x
+}
+reg <- function(s,m,metric) value(s,m,metric,data=regional)
+recovery <- function(m,region) {
+  x <- endpoints[endpoints$scenario_id==2 & endpoints$method==m & endpoints$area==region,
+    "recovered_change_pct"]
+  stopifnot(length(x)==1L);x
+}
+skate_path <- "../scenarios/longnose_skate_irregular"
+skate <- read.csv(file.path(skate_path,"output/performance_summary.csv"))
+skate_paired <- read.csv(file.path(skate_path,"output/paired_comparisons.csv"))
+skate_changes <- read.csv(file.path(skate_path,"output/endpoint_changes.csv"))
+stopifnot(all(skate$n==30L))
+sv <- function(m,area="total",period="history",metric="rmspe_pct") {
+  x <- skate$mean[skate$method==m & skate$area==area & skate$period==period & skate$metric==metric]
+  stopifnot(length(x)==1L,is.finite(x));x
+}
+skate_change <- function(m) mean(skate_changes$estimated_change_pct[
+  skate_changes$method==m & skate_changes$area=="western"])
+sable_path <- "../scenarios/sablefish_ai_ebs_goa"
+sable <- read.csv(file.path(sable_path,"output/performance_summary.csv"))
+sable_pairs <- read.csv(file.path(sable_path,"output/paired_comparisons.csv"))
+sable_diagnostics <- read.csv(file.path(sable_path,"output/covariance_diagnostics.csv"))
+stopifnot(all(sable$n==30L),all(sable_diagnostics$valid_fit))
+sab <- function(m,area="total",period="history",metric="rmspe_pct") {
+  x <- sable$mean[sable$method==m & sable$area==area & sable$period==period & sable$metric==metric]
+  stopifnot(length(x)==1L,is.finite(x));x
+}
+sab_pair <- function(column,period="history",contrast="C minus A") {
+  x <- sable_pairs[sable_pairs$area=="total" & sable_pairs$period==period &
+    sable_pairs$metric=="rmspe_pct" & sable_pairs$contrast==contrast,column]
+  stopifnot(length(x)==1L,is.finite(x));x
+}
+```
+
+*Working paper for discussion. This report brings together the completed simulation results for a fisheries management audience. The [technical reports and earlier illustrations](#sec-supporting-reports) remain available in their original locations.*
+
+## Summary for managers
+
+**The research question is which estimation assumptions remain reliable when the true pattern of regional biomass change is uncertain.** Fish may move among regions, decline locally under fishing, or increase through recruitment and reduced fishing. Those processes have different implications for interpreting survey trends and managing fishing pressure.
+
+We first compared three ways of using regional survey estimates under four known biological patterns, repeating each test with 30 simulated survey histories. Combining surveys before estimating total biomass gave the smallest error averaged across those four tests. Linking regional changes through an estimated covariance improved reconstruction of changing regional biomass, while also producing larger apparent changes in regions that were truly stable. Every method underestimated final biomass when the total was growing.
+
+An additional **Longnose skate case study** uses the supplied regional predictions as test trajectories and generates surveys only in the 16 observed years during 1990–2025. Across 30 simulated histories, linked regions reduced historical total error from **`r fmt(sv("A"))`% to `r fmt(sv("C"))`%** compared with separate fits. Yet the linked model recovered less of the pronounced Western decline. This reinforces the central finding: **a more accurate total can coexist with a less faithful regional trend**.
+
+A second case, **sablefish in AI, EBS and GOA**, tests surveys that occur in different years. Here, separate fits gave smaller historical total-index errors than linked fits (**`r fmt(sab("A"))`% versus `r fmt(sab("C"))`%**). Linking regions transferred a continuing GOA increase into AI and EBS after their last surveys, while those reference trajectories declined. The quantity is a survey index in numbers, with biomass conversion requiring further assumptions.
+
+The evidence supports **evaluating total accuracy, regional accuracy and uncertainty separately**. The preferred assumption changes with the biological pattern and survey calendar. Combining fresh, comparable surveys remains a useful benchmark for the total. For the North Pacific Fishery Management Council's biologically-informed recommended distributions (BRDs), the skate case adds an initial check of regional shares. The next step is to expand that check and evaluate the biological effects of alternative harvest distributions. The combined survey supplies a total; the separate and linked approaches also supply regional estimates. The results guide model development and review, while the consequences of departures from BRDs require further testing.
+
+## Why the distinction matters
+
+A falling Western survey and a rising Eastern survey could indicate redistribution, different fishing pressure, different recruitment, or several processes acting together. A nearly constant total can coexist with substantial regional changes. Conversely, a growing total can coexist with a region that stays constant.
+
+For managers, two questions therefore deserve separate attention: **how much biomass is present overall, and what is happening within each region?** Fisheries assessments have long recognized the importance of matching spatial assumptions to the population, available data and management question [@punt2019spatial; @goethel2023spatial].
+
+This study uses known biological patterns to ask whether estimation methods recover both the total and the regional changes. The simulated causes are known by construction. Survey-based reconstruction alone leaves movement, recruitment and fishing as competing explanations for changes observed in a real stock.
+
+## Council context: biologically-informed recommended distributions
+
+On **October 7, 2025**, the North Pacific Fishery Management Council supported renaming subarea ABC apportionments **biologically-informed recommended distributions (BRDs)**. The motion retained biological information as the basis for advice from the Scientific and Statistical Committee (SSC), while the Council's spatial recommendations for total allowable catch (TAC) could also consider socioeconomic factors. The stated intent was for TAC distributions generally to follow BRDs, with Plan Team and SSC advice sought when departures were anticipated [@npfmc2025motion].
+
+The staff presentation described BRDs as a precautionary starting point for spatial harvest recommendations, addressing uncertainty about population structure and localized depletion. It distinguished the stock or stock-complex **acceptable biological catch (ABC)**, serving as the **annual catch limit (ACL)**, from regional BRDs. The sum of subarea TACs for the stock or stock complex must remain at or below its ABC. A regional BRD provides biological advice about distribution, rather than a separate regional ACL [@cleaver2025spatial, slides 2, 5–6].
+
+The Council asked whether retaining a previous year's BRDs or making small changes to current recommendations could have biological effects. Its October newsletter identified selected Gulf of Alaska rockfish and skates, Bering Sea and Aleutian Islands rockfish and Atka mackerel, and sablefish in the Bering Sea and Aleutian Islands for advice. This provides the management motivation for the study; the simulated regions represent general test cases rather than assessments of those stocks [@npfmc2025newsletter].
+
+**The source documents describe a dated process.** Although the October material anticipated advice in December 2025, the December SSC report deferred consideration of BRDs to the **2026 assessment cycle** because of the lapse in federal appropriations. That follow-up records the change in timing; it establishes neither a later decision nor an adopted degree of flexibility [@npfmc2025decemberssc, p. 2].
+
+### From biomass estimates to harvest distributions
+
+The supplied example Plan Team/SSC table separates stock-level OFL and ABC recommendations from subarea BRDs. OFL means overfishing limit. For example, its Pacific ocean perch block places the BSAI ABC on the stock row and the Bering Sea and Aleutian subarea values in a separate BRD column. The document is explicitly an **example**, with placeholder years; its figures illustrate the table structure rather than adopted harvest specifications [@npfmc2025example].
+
+| Quantity | Question it addresses | Role in this research |
+|---|---|---|
+| **Total and regional biomass** | How much fish biomass is present, and where? | Evaluated directly in the completed simulations. |
+| **Regional biomass shares** | What fraction of the total is in each region? | An initial check uses the skate-based trajectories; broader tests are a next step. |
+| **BRDs** | What spatial harvest distribution is biologically recommended? | Requires the approved apportionment method and stock-specific biological evidence. |
+| **TACs and resulting catches** | What harvest is recommended and subsequently taken in each area? | Requires a test of management procedures and their biological outcomes. |
+
+: How the simulation connects to BRDs and management decisions. The Council motion, staff presentation and example table distinguish these roles; the research stages shown here identify completed work and proposed extensions. {#tbl-brd-link}
+
+@tbl-brd-link identifies the steps between biomass accuracy and advice about BRD flexibility. Even a stable region can lose share when another region grows. For example, Western biomass stays at one in the growth test, while total biomass rises from three to about 9.5; the West's true share therefore falls from roughly one-third to one-tenth. **A change in regional share and a change in regional biomass answer different biological questions.** The [skate case](#sec-longnose) begins to evaluate share estimates. Applying an agreed apportionment rule and evaluating its biological consequences remain subsequent steps.
+
+## What we tested
+
+### Four contrasting biological patterns
+
+The tests follow three regions—West, Central and East—from 1980 to 2026. Each starts with the same biomass. The changes begin after the 2000 survey (@fig-patterns).
+
+| Test | What happens in the simulation | Main question for estimation |
+|---|---|---|
+| **Stable biomass** | Every region stays constant. | Does survey noise create an apparent biological change? |
+| **Redistribution** | Half of initial Western biomass moves to East during 2000–2010. Central biomass and the total stay constant. | Can a method recover opposite regional changes while preserving the total? |
+| **Local depletion** | Fishing is highest in West, intermediate in Central and zero in East. Biomass declines in West and Central, while East stays stable. Movement is zero. | Can the method detect depletion while keeping the stable region stable? |
+| **Regional growth** | West stays constant. Reduced fishing and increased recruitment raise biomass in Central and East. Movement is zero. | Can the method track a growing total and preserve the stable Western estimate? |
+
+: The four test patterns represent alternative explanations for regional survey trends. The growth scenario describes recruitment as biomass entering the regional population. {#tbl-patterns}
+
+![Regional biomass under the four known biological patterns. Values are relative to each region's initial biomass of one. Line patterns and symbols distinguish West, Central and East. Panel scales accommodate the different amounts of change; annotations describe the total across regions.](figures/operating_patterns.png){#fig-patterns fig-alt="Four panels show constant regional biomass, opposite Western and Eastern changes with constant Central biomass, declining West and Central with stable East, and growing Central and East with stable West. Labels identify whether total biomass remains constant, declines or increases."}
+
+@fig-patterns shows why the methods face different challenges. In redistribution, a large regional change cancels when regions are added. In depletion and growth, the total changes as well. @tbl-patterns identifies the unchanged region that provides a check for misleading local trends.
+
+### Three ways to use the same surveys
+
+All three approaches use REMA, a statistical framework that smooths survey biomass estimates through time, or an extension of that framework [@sullivan2022rema]. Smoothing uses information from nearby years to help separate persistent changes from survey noise.
+
+| Approach | What it does | Information it provides |
+|---|---|---|
+| **Separate regions** | Estimates each regional history independently, then adds the estimates. | Each region and the total. |
+| **Combined survey** | Adds the regional survey biomass estimates each year, then estimates one history. | The total. |
+| **Linked regions (covariance)** | Estimates regional histories together, learning whether their annual changes tend to occur together or in opposite directions. | Each region and the total. |
+
+: The three estimation approaches. The technical reports call them A, B and C, respectively. {#tbl-methods}
+
+The link in the third approach is called **covariance**: a statistical description of how changes vary together. It allows observations from one region to influence another region's estimated history. Such a relationship can help describe redistribution or common growth, but identifying its biological cause requires other evidence.
+
+Every approach in @tbl-methods receives the same observations within a test. For the original four patterns, we generated 30 independent sets of survey errors and reused each set across the patterns. Regional survey error had a standard deviation equal to 30% of true biomass. The surveys were designed to be correct on average in biomass units, with independent errors among years and regions. The methods received surveys and their uncertainty; the underlying fishing, recruitment and movement histories were withheld. The skate and sablefish cases use their own survey schedules, regional scales and year-specific precision, described below. The sablefish total comparator also requires an explicit carry-forward assumption.
+
+### How performance was judged
+
+We checked the accuracy of the total, the accuracy of regional changes, apparent change in stable regions, and the reliability of uncertainty bands. The main **percentage error score** expresses yearly errors relative to the true biomass, gives larger misses more weight, and averages the resulting scores over 30 simulated histories. Its technical name is root mean squared percentage error.
+
+For each simulated history, the calculation squares yearly percentage errors, averages them across years, and takes the square root. We then average the 30 scores. A score of 5% indicates smaller errors than a score of 8%, while individual years can have larger errors. Comparisons use errors from methods fitted to the same survey history. Ranges around mean scores describe how precisely 30 simulations establish average performance. They are separate from uncertainty bands around estimated biomass [@morris2019simulation].
+
+## What the results show
+
+### Combining surveys performed best for the total on average
+
+The combined survey had the smallest error when the true total stayed constant, both with stable regional biomass and with redistribution (@fig-total-accuracy). During depletion and growth, its performance was similar to fitting regions separately.
+
+![Accuracy of estimated total biomass in the four tests. Points show mean percentage error scores from 30 simulations; smaller scores indicate greater accuracy. Horizontal ranges are 95% Monte Carlo intervals, showing uncertainty in each average score due to the finite number of simulations.](figures/total_accuracy.png){#fig-total-accuracy fig-alt="Mean total-biomass error scores compare three approaches across four patterns. The combined survey is clearly more accurate when total biomass stays constant. Separate regions and combined surveys have similar errors during depletion and growth. Shapes and labels distinguish the approaches."}
+
+```{r}
+#| label: tbl-total
+#| tbl-cap: "Mean percentage error score for total biomass. Smaller values indicate greater accuracy. The final row gives each of the four test patterns equal weight."
+score <- function(s,m) fmt(value(s,m,"rmspe_pct"),2)
+d <- data.frame(Pattern=labels,
+ A=vapply(1:4,score,character(1),m="A"),
+ B=vapply(1:4,score,character(1),m="B"),
+ C=vapply(1:4,score,character(1),m="C"))
+d <- rbind(d,data.frame(Pattern="Equal-weight average",
+ A=fmt(robust$average_score[robust$method=="A"],2),
+ B=fmt(robust$average_score[robust$method=="B"],2),
+ C=fmt(robust$average_score[robust$method=="C"],2)))
+knitr::kable(d,row.names=FALSE,col.names=c("Test","Separate regions","Combined survey","Linked regions"))
+```
+
+The equal-weight average was **`r fmt(robust$average_score[robust$method=="B"],2)`% for the combined survey**, **`r fmt(robust$average_score[robust$method=="A"],2)`% for separate regions**, and **`r fmt(robust$average_score[robust$method=="C"],2)`% for linked regions** (@tbl-total). This weighting summarizes the experiment; it assigns equal importance to the four patterns rather than estimating their likelihood in a real fishery.
+
+The most difficult pattern for total estimation was growth. Separate regions and the combined survey had similar performance in that test, and 30 simulations leave their ranking uncertain. Thus the combined survey has a clear average advantage here, while the two approaches show similar performance in the most difficult tested pattern. The retained survey assumptions also contribute to the ranking, as explained below.
+
+### Linking regions improved reconstruction of change, with a cost in stable regions
+
+Linking regions reduced average regional error in all three changing patterns. The improvements were modest: about a quarter to four-tenths of a percentage point. During redistribution, it also reduced the total error score from **`r fmt(value(2,"A","rmspe_pct"),2)`% to `r fmt(value(2,"C","rmspe_pct"),2)`%**.
+
+Recovery of the imposed Eastern gain improved from **`r fmt(recovery("A","eastern"),0)`% to `r fmt(recovery("C","eastern"),0)`%**. Recovery of the Western loss changed little, from **`r fmt(recovery("A","western"),0)`% to `r fmt(recovery("C","western"),0)`%**. The linked approach therefore helped reconstruct part of the known redistribution while still understating the full Eastern increase.
+
+The cost becomes clear when examining regions that should remain constant (@fig-stable-changes). During depletion, the average size of the apparent change in the stable East was **`r fmt(reg(3,"A","stable_mean_abs_change_pct"))`% with separate regional fits** and **`r fmt(reg(3,"C","stable_mean_abs_change_pct"))`% with linked fits**. During growth, the corresponding values for the stable West were **`r fmt(reg(4,"A","stable_mean_abs_change_pct"))`% and `r fmt(reg(4,"C","stable_mean_abs_change_pct"))`%**.
+
+![Apparent change in regions whose true biomass stayed constant. Points show the average size of the estimated endpoint change, counting increases and decreases by their absolute size. Values are percentages of initial biomass; zero is ideal. Ranges describe uncertainty in the average from 30 simulations.](figures/stable_region_changes.png){#fig-stable-changes fig-alt="The linked-region approach creates larger average absolute changes in truly stable regions in every test. The largest contrasts occur in the stable East during depletion, about 11 percent versus 4 percent, and the stable West during growth, about 9 percent versus 3 percent. The stable-biomass test averages all three regions; other tests use the single unchanged region."}
+
+These errors go in both directions across simulations. Their average signed change stays close to zero; the concern is greater variation in the inferred local change. @fig-stable-changes summarizes 2000–2010 for redistribution and 2000–2026 for the other patterns. Its stable-biomass row averages all three unchanged regions, while the other rows examine one unchanged region each.
+
+For management interpretation, this is an important tradeoff: a model can improve regional accuracy overall while becoming less dependable for detecting whether a particular region has changed. The current linked model lets all regional relationships be estimated freely. More restrained links or relationships supported by biological evidence deserve testing.
+
+### All three approaches underestimated final biomass during growth
+
+By 2026 in the growth test, estimated total biomass was too low by an average of **`r fmt(-value(4,"A","terminal_error_pct"))`% for separate regions**, **`r fmt(-value(4,"B","terminal_error_pct"))`% for the combined survey**, and **`r fmt(-value(4,"C","terminal_error_pct"))`% for linked regions**.
+
+Every approach smooths annual changes without explicitly representing sustained growth. That shared assumption, together with the survey-centering convention described below, offers a plausible explanation for the shortfall. A model that represents persistent trends or biological production is a clear next comparison.
+
+### Uncertainty bands need improvement
+
+A band described as having 90% coverage should contain true biomass about 90% of the time across repeated datasets for a given year. We assessed this by averaging the proportion of years covered within each of the 30 simulations.
+
+During redistribution, the average was **`r fmt(100*value(2,"C","coverage"))`% for linked regions**, **`r fmt(100*value(2,"A","coverage"))`% for separate regions**, and **`r fmt(100*value(2,"B","coverage"))`% for the combined survey**. The linked model's improvement in average point estimates relative to separate regional fits therefore came with bands that missed truth frequently.
+
+The bands treat the estimated pattern of year-to-year variability and regional relationships as known. Accounting for uncertainty in those fitted quantities is a priority. The poor coverage also calls for checking survey centering and other shared assumptions. A narrower band provides useful precision only when its stated coverage is credible.
+
+## Longnose skate: unequal regions and irregular surveys {#sec-longnose}
+
+### A test based on the supplied index history
+
+The Longnose skate example uses **Table 18-6 of Cronin-Fine (2026)**, which reports AFSC bottom trawl survey biomass estimates and REMA predictions in **tonnes (t)** for the Western, Central and Eastern Gulf of Alaska [@croninfine2026skates]. It adds a more uneven and realistic survey setting, with observations for **16 years during 1990–2025**, separated by gaps of two to four years. All three regions were surveyed in the same years. Western survey CVs range from 0.31 to 0.72, compared with 0.09–0.29 in Central and 0.15–0.27 in East. A CV expresses sampling standard deviation relative to the index; the larger Western values mean substantially less precise observations.
+
+We used the table's annual **predicted indices as fixed test trajectories** and generated 30 new survey histories around them. Each simulated observation uses the CV reported for that region and survey year. Years with blank Observed columns remain unsurveyed. The supplied observations establish the schedule and precision; the simulated observations are new random draws. The table's predicted 95% bounds are retained as source information, separate from the simulation's observation errors and fitted uncertainty bands.
+
+This is a test shaped by the skate data. The supplied predictions are model estimates, and their actual biological accuracy remains uncertain. The assessment describes using regional REMA proportions with a separately fitted Gulf-wide REMA total to estimate regional biomass for BRDs. Our test uses the resulting reported trajectories to compare estimation assumptions. The source is the **September 2026 assessment circulated for peer review**. The [full assessment](https://drive.google.com/file/d/1xF0wwPH9QOCBplQA2VrFb6wNGKh-PxZ0/view), [source image](../scenarios/longnose_skate_irregular/data/source_longnose_table.png) and [transcribed table](../scenarios/longnose_skate_irregular/data/source_longnose.csv) are available for checking; Table 18-6 is on PDF page 18.
+
+The Central region contributes roughly three-quarters of the predicted total near the end of the series. West contributes about 2%. From 2019 to 2025, the supplied Western prediction falls **61%**, while the total rises **3%**. This contrast tests whether a method can preserve a strong local decline while estimating a nearly stable total.
+
+![One simulated Longnose skate survey history and its fitted regional and total biomass indices, in tonnes. Black reference curves are the predictions from Cronin-Fine (2026), Table 18-6, used to generate data. Points appear only in the 16 survey years. Colored line patterns distinguish fitted methods; the shaded period marks 2026–2028. This is replicate 1, selected in advance as an illustration. Each panel has its own vertical scale.](figures/longnose_example.png){#fig-longnose-example fig-alt="Four panels show Western, Central, Eastern and total Longnose skate biomass indices in tonnes. Simulated survey points occur only in listed survey years. Separate and linked regional estimates bridge gaps around the supplied reference trajectories; the combined approach appears in the total panel. The Western index is much smaller and declines sharply late in the record. A shaded final period identifies three years without new observations."}
+
+@fig-longnose-example illustrates how the methods bridge survey gaps. The models allow annual changes to accumulate through every elapsed year, while survey information enters only when an observation exists. Historical estimates use the entire survey record, including later observations. All three methods receive the same simulated data. Thus their differences reflect estimation choices under this shared survey design.
+
+### Better recovery of the total can still miss a local decline
+
+The linked approach had the smallest average historical total error in this case: **`r fmt(sv("C"),2)`%**, compared with **`r fmt(sv("B"),2)`%** for the combined survey and **`r fmt(sv("A"),2)`%** for separate regions (@tbl-longnose-total). Its improvement over separate regions was about 0.90 percentage points; a paired 95% Monte Carlo interval spans 0.21–1.59 points. Its advantage over the combined survey was smaller, and the 30 histories leave that ranking uncertain.
+
+```{r}
+#| label: tbl-longnose-total
+#| tbl-cap: "Longnose skate total-index error scores from 30 simulated histories. Smaller values indicate greater accuracy. Historical rows overlap: the full history contains both surveyed and unsurveyed years. The final row tests flat carry-forward predictions beyond the last survey."
+periods <- c("history","survey","gap","forecast")
+d <- data.frame(Period=c("All historical years, 1990–2025","Survey years","Historical gap years","Carry-forward years, 2026–2028"),
+  Years=c(36,16,20,3))
+for(m in c("A","B","C")) d[[m]] <- vapply(periods,function(g)fmt(sv(m,period=g),2),character(1))
+knitr::kable(d,row.names=FALSE,col.names=c("Years evaluated","Number of years","Separate regions (%)","Combined survey (%)","Linked regions (%)"))
+```
+
+Errors in historical gaps were smaller on average than errors in survey years (@tbl-longnose-total). Gap estimates benefit from observations on both sides, and the fixed generating curves are already smoothed predictions. This result therefore describes reconstruction of these particular curves; the experiment changes regional scales, precision and trajectories as well as survey frequency.
+
+![Longnose skate index accuracy over 30 simulated histories, separately for the historical record and the three carry-forward years. Points show mean percentage error scores and horizontal ranges show 95% Monte Carlo intervals. Symbols distinguish methods. Regional panels compare separate and linked fits; the combined survey estimates only the total.](figures/longnose_accuracy.png){#fig-longnose-accuracy fig-alt="Accuracy panels compare the total and each region for 1990–2025 and 2026–2028. Historical total and Central estimates improve with linked regions. Western historical errors remain around 30 percent, much larger than errors in Central, East or the total. Carry-forward performance provides no consistent advantage for the linked approach."}
+
+@fig-longnose-accuracy shows the importance of evaluating each region. Western historical errors remained around **30%**, even though total errors were around 8–9%. Central accuracy improved with linked fits; the average Western and Eastern improvements were less clearly established across the 30 histories.
+
+The late Western decline is a stronger warning. Against a supplied decline of 61% during 2019–2025, separate fits estimated an average decline of **`r fmt(-skate_change("A"),0)`%**, while linked fits estimated **`r fmt(-skate_change("C"),0)`%**. These percentages average the endpoint change within each replicate. **Linking regions improved total reconstruction while smoothing away more of this local decline.** That tradeoff matters when local depletion is a management concern, although the supplied index changes alone leave their biological causes unresolved.
+
+### Regional shares and years beyond the last survey
+
+An initial check of regional shares compares each regional estimate divided by its estimated total with the corresponding share of the fixed test trajectory (@tbl-longnose-regional). Errors in shares are expressed in percentage points. For example, an estimate of 3% against a reference share of 2% has an error of one percentage point.
+
+```{r}
+#| label: tbl-longnose-regional
+#| tbl-cap: "Historical Longnose skate regional-index and regional-share error scores, 1990–2025. Each entry is the mean of 30 replicate scores. Percentage errors measure regional index accuracy; percentage-point errors measure share accuracy."
+areas <- c("western","central","eastern")
+d <- data.frame(Region=c("Western","Central","Eastern"))
+for(m in c("A","C")) d[[paste0(m,"_index")]] <- vapply(areas,function(a)fmt(sv(m,area=a),2),character(1))
+for(m in c("A","C")) d[[paste0(m,"_share")]] <- vapply(areas,function(a)fmt(sv(m,area=a,metric="share_rmse_pp"),2),character(1))
+knitr::kable(d,row.names=FALSE,col.names=c("Region","Separate: index (%)","Linked: index (%)","Separate: share (points)","Linked: share (points)"))
+```
+
+@tbl-longnose-regional shows small average share-error reductions for Central and East and a small increase for West. A small absolute share error can coexist with a large proportional error in a small region. These share calculations establish an estimation benchmark; translating them into BRDs requires a specified apportionment rule and stock-specific evidence.
+
+The source predictions remain constant during 2026–2028, and every fitted model carries its final point prediction forward. Consequently, each method's three annual point errors repeat its 2025 endpoint error. Separate fits had the smallest average error in this **flat carry-forward test** (@tbl-longnose-total), while paired comparisons leave the forecast ranking uncertain. Model uncertainty widens with time, and all three methods' nominal 90% total intervals contained the fixed reference total in every forecast year of these 30 histories. This favorable coverage applies to the flat reference trajectory; future biological changes require a different test.
+
+Over the historical record, the same 90% total intervals contained the reference total **`r fmt(sv("A",metric="coverage_pct"))`%**, **`r fmt(sv("B",metric="coverage_pct"))`%** and **`r fmt(sv("C",metric="coverage_pct"))`%** of the time for separate, combined and linked fits, respectively. These are conditional intervals that hold estimated process parameters fixed. **Twenty-eight of the 30 linked fits estimated a covariance matrix with fewer than three independent directions of annual change.** Numerical checks passed, but this boundary behavior reinforces the need to account for uncertainty in the estimated regional relationships.
+
+Finally, the skate comparison retains the earlier difference between arithmetic-mean simulation and log-centered fitting. At Western CVs, the implied median-to-mean shift ranges from roughly **4.5% to 18.8% downward**; this is a reference effect, rather than a prediction of fitted bias. A comparison with matching centering conventions remains essential. The case supports testing regional trends and shares alongside the total, with particular attention to small, imprecisely surveyed regions.
+
+## Sablefish: regions surveyed in different years {#sec-sablefish}
+
+### A test of the information available between surveys
+
+The sablefish example uses the **three-region spatial model** in Cheng and Goethel's 2026 review appendix for AI, EBS and GOA [@cheng2026spatial]. The measured quantity is **relative population number (RPN), in thousands**, an index of the fish represented by the longline survey. Regional RPN sums describe the combined index; converting them to biomass or BRDs requires information about fish size, selectivity and availability. The source labels EBS as **BS**; [NOAA describes its coverage](https://www.fisheries.noaa.gov/resource/document/survey-protocol-alaska-sablefish-longline-survey) as the eastern Bering Sea upper continental slope.
+
+We extracted the exact annual predictions and survey inputs from the authors' archived model files. These predictions define one fixed test history, including years without surveys. They come from an exploratory spatial assessment with additional population information; their biological accuracy remains uncertain. The experiment asks how well simpler index estimators recover this particular history when given only simulated surveys and their precision.
+
+| Region | Observed years retained in the simulation | Number of observations | Latest observation available in 2025 |
+|---|---|---:|---:|
+| AI | Even years, 1996–2022 | 14 | 2022 |
+| EBS (BS in source) | Odd years, 1997–2023 | 14 | 2023 |
+| GOA | Every year, 1996–2023; also 2025 | 29 | 2025 |
+
+: The actual regional survey calendar used in each of 30 sablefish simulations. Every region has a gap in 2024. The fitting grid begins in 1996; performance is scored from 1997, once each region has been observed. {#tbl-sablefish-calendar}
+
+@tbl-sablefish-calendar shows why adding surveys requires care: **the three regions are never all observed in the same year**. The companion fleets-as-areas (FAA) appendix describes a revised rotation beginning in 2025, with GOA surveyed in odd years and AI and BS in even years [@goethel2026faa, pp. 3, 11]. The available record captures its first year; this test covers the historical schedule through 2025.
+
+We generated **30 paired histories**, each with 57 regional observations, using the original design-based precision. Separate and linked fits keep regional gaps missing and allow annual process changes to accumulate. For a practical total-index comparator, **carry-forward total** adds each region's latest simulated observation and smooths the resulting sum. It starts in 1997 and receives an input only when at least one region has a fresh survey; 2024 remains missing. This uniform carry-forward rule is an adapted benchmark, distinct from the historical GOA-growth extrapolation described in the FAA appendix.
+
+The source assessment multiplied survey log-scale standard errors by 1.5 when fitting its population model. This simulation uses the original survey errors. It consistently retains the spatial model's western-AI contribution; the companion FAA model uses a different AI footprint. Both documents inform the example, while all generating values come from the three-region spatial model.
+
+![One simulated sablefish survey history and estimated regional and combined relative population numbers (RPN, thousands). Black curves show the spatial-model predictions used as the fixed reference. Survey points appear only when that region was sampled. Colored line patterns distinguish the estimators; the carry-forward total appears only in the combined panel. Replicate 1 was selected in advance. Each panel has its own vertical scale.](figures/sablefish_example.png){#fig-sablefish-example fig-alt="Four panels show AI, EBS, GOA and combined sablefish relative population numbers. AI and EBS reference indices fall after their last surveys while GOA continues rising. Separate fits hold unsurveyed terminal regions approximately flat; linked fits transfer the GOA increase into them. Survey points reveal the staggered calendar and the gap in 2024."}
+
+### Linking regions can carry the wrong trend into a survey gap
+
+@fig-sablefish-example illustrates a demanding feature of the reference history: **AI and EBS decline after their last observations, while GOA continues to rise**. Separate fits carry their most recent regional estimates forward. The linked model learns positive relationships during earlier shared growth and carries more of the GOA increase into the unsurveyed regions. In this example, that association points in the opposite direction to their reference changes.
+
+```{r}
+#| label: tbl-sablefish-total
+#| tbl-cap: "Sablefish combined-index error scores from 30 simulations. Lower scores indicate greater accuracy. The 2025 score is the mean absolute percentage error for that single year. Earlier periods use root mean squared percentage error within each history."
+period_labels <- c(history="1997–2025",recent="2015–2025",terminal="2025 only")
+z <- data.frame(Period=unname(period_labels),check.names=FALSE)
+for(m in c("A","B","C")) z[[c(A="Separate regions",B="Carry-forward total",C="Linked regions")[[m]]]] <-
+  vapply(names(period_labels),function(p) fmt(sab(m,period=p),2),character(1))
+knitr::kable(z,align=c("l","r","r","r"))
+```
+
+Across all 30 simulations, separate regions had the smallest historical mean total-index error: **`r fmt(sab("A"),2)`%**, compared with **`r fmt(sab("B"),2)`%** for carry-forward totals and **`r fmt(sab("C"),2)`%** for linked regions (@tbl-sablefish-total). The linked approach increased error over separate fits by **`r fmt(sab_pair("mean"),2)` percentage points**, with a paired 95% Monte Carlo interval of **`r fmt(sab_pair("lower"),2)`–`r fmt(sab_pair("upper"),2)` points**. This reverses the historical total ranking in the skate example.
+
+![Sablefish index accuracy over 30 simulations, comparing the historical period and the final year. Points show mean percentage error scores; ranges show 95% Monte Carlo intervals. Regional panels compare separate and linked fits. The carry-forward method supplies only a combined total. Horizontal scales differ between historical and final-year columns.](figures/sablefish_accuracy.png){#fig-sablefish-accuracy fig-alt="Historical and final-year accuracy panels compare the combined sablefish index and AI, EBS and GOA separately. Linked estimates have larger combined errors, driven by AI and EBS, especially in the final year. GOA errors remain much smaller. Shapes distinguish methods, and intervals describe Monte Carlo uncertainty."}
+
+@fig-sablefish-accuracy locates the problem in the unsurveyed regions. In 2025, the linked fit's average signed errors were **`r fmt(sab("C","AI","terminal","bias_pct"),0)`% for AI** and **`r fmt(sab("C","EBS","terminal","bias_pct"),0)`% for EBS**, compared with **`r fmt(sab("A","AI","terminal","bias_pct"),0)`%** and **`r fmt(sab("A","EBS","terminal","bias_pct"),0)`%** under separate fits. Both methods miss part of the decline. The linked approach magnifies that miss, while the observed GOA series remains much better estimated.
+
+Conditional 90% total-index intervals covered the reference in **`r fmt(sab("A",metric="coverage_pct"))`%** of historical years for separate fits and **`r fmt(sab("C",metric="coverage_pct"))`%** for linked fits. In 2025 alone, coverage fell to **18 of 30 histories** for separate fits and **1 of 30** for linked fits. These intervals hold estimated process parameters fixed. **`r sum(sable_diagnostics$process_rank<3)` of the 30 linked fits** estimated fewer than three independent directions of annual change, reinforcing the need to account for uncertainty in regional relationships. Carry-forward totals reuse observations, creating dependence between successive errors; their comparison here is restricted to point accuracy.
+
+**REMA and its extensions omit changes in regional age structure.** They represent each region with a single index trajectory. Differences in recruitment, survival and age-dependent movement can change regional age composition and actual abundance trends. As cohorts enter the ages sampled most effectively by the survey, the index can also change differently from total numbers or biomass. Accurate recovery of an RPN trajectory therefore leaves uncertainty about the underlying abundance trend. Regional age-composition data and age-structured models are needed to evaluate these effects [@cheng2026spatial].
+
+**The management lesson is that a relationship learned during shared growth can mislead when regional trends diverge during survey gaps.** Covariance supports a useful competing estimation assumption, and this case demonstrates a condition under which separate regional fits are more robust. The experiment evaluates survey-index reconstruction, while movement rates, biomass distributions and harvest consequences require additional biological modelling.
+
+## What this means for fisheries management
+
+The results support four priorities for reviewing regional estimates.
+
+**Review the total and each region together.** A credible total is useful for stockwide interpretation; regional estimates are needed to examine local depletion and spatial fishing pressure. Agreement in the total can conceal opposing errors among regions.
+
+**Treat shared regional patterns as evidence to investigate.** Linking regions can improve reconstruction, but a fitted statistical association carries limited information about its cause. Catch histories, recruitment information, survey availability and movement observations can help distinguish biological explanations.
+
+**Check how old each regional observation is.** The sablefish case shows how a current survey in one region can influence estimates for regions last sampled several years earlier. Test divergence during those gaps and make each component's survey year visible.
+
+**Require credible uncertainty as well as accurate average estimates.** This study found useful point-estimate improvements alongside poor interval coverage. Both properties matter when an estimate will inform a management decision.
+
+@tbl-implications summarizes how these findings can guide the next stage of model review.
+
+| Management question | Evidence from this study | Implication for further evaluation |
+|---|---|---|
+| How much biomass is present overall? | The combined survey has the smallest error averaged across the original four patterns; linked fits have the smallest historical mean in the skate case. | Use the combined fit as a total-biomass benchmark while checking uncertainty, survey scaling and the regional results. |
+| How well do estimates bridge different survey years? | Separate fits perform better than linked fits for the sablefish reference history; carry-forward totals also inherit older regional observations. | Test divergent regional trends and track the age of each survey component. |
+| Where is biomass changing? | Linked fits improve some regional histories, create larger apparent changes in stable regions, and understate more of the late Western skate decline. | Check every region and test limits on how strongly regions influence one another. |
+| Are opposite trends evidence of movement? | Known redistribution is recovered only partly; the model estimates net biomass changes. | Compare movement with depletion and recruitment explanations using additional information. |
+| How much confidence should be placed in an estimate? | Some nominal 90% bands contain truth much less often. | Improve and test uncertainty calculations before relying on band width. |
+| Would a different method improve catch or allocation decisions? | The simulations compare biomass estimation under prescribed histories. | Extend the work to annual assessment updates and explicit management procedures. |
+
+: Management implications are priorities for evaluation. The study has evaluated estimation performance; catch limits, allocations and management outcomes remain a subsequent test. {#tbl-implications}
+
+## Conditions that limit the conclusions
+
+**The four original biological histories are deliberately simple.** We repeated survey errors 30 times for each fixed history. The skate and sablefish cases introduce unequal regional scales, variable precision and different survey calendars, using fixed, model-based trajectories. A broader robustness test needs different movement rates and timing, recruitment variation, fishing patterns and survey conditions. Both stock-based cases are reported separately from the equal-weight average of the original four patterns.
+
+**Regional observations are assumed to share a common scale.** Adding regional biomass estimates has a defined meaning when they measure distinct regions on that scale. The skate source reports all three regional survey indices as biomass in tonnes, supporting their use as additive quantities in this simulation. The sablefish test instead evaluates relative numbers on the source's shared survey scale. Its index totals and regional proportions have a different interpretation from biomass and biomass shares. Operational conversion requires appropriate biological assumptions and uncertainty estimates.
+
+**Survey uncertainty is unusually well known in this experiment.** Every regional survey has known precision. For the biomass tests, combined-survey precision uses the generating biomass. For sablefish, it uses the generating index and original CV at each carried observation's survey date; those components can refer to different years. Operational uncertainty estimates can be less accurate, and shared survey errors can affect both the total and the regional comparison.
+
+**The observations and fitted models use different centering conventions.** Simulated surveys are correct on average in their original units. The fitted models center errors after taking logarithms. At the 30% CV used in the original four patterns, that difference produces a reference downward shift of about 4.2% for regional biomass. The shift varies with survey CV in the skate case and is largest in West. Combining surveys reduces relative noise, so the shift is smaller for the combined fit. Part of its advantage can therefore arise from this convention. A comparison using matching conventions is essential before attributing the ranking solely to regional assumptions.
+
+**Historical estimates use later observations from the same series.** This retrospective reconstruction differs from the information available when each survey first arrives. The skate case adds a three-year forecast against a flat reference trajectory. The sablefish test includes terminal gaps for AI and EBS through 2025, conditioned on the observed GOA series; it leaves the later survey rotation for a future test. Repeated annual updates, forecasts under changing biomass and managers' catch or allocation responses remain future tests.
+
+These conditions define the current evidence. They support a focused conclusion: **fresh, comparable surveys provide a useful total benchmark; the robustness of regional linkage depends on trend changes, survey timing and credible uncertainty.**
+
+## Priorities for the next stage
+
+The next comparisons should first align survey-centering conventions, then test alternative strengths and forms of regional linkage. They should include persistent trends, realistic survey uncertainty, and intervals that account for estimated model parameters. The sablefish case motivates a full test of alternating survey schedules, including regional reversals and the error dependence created by carrying old observations forward. Expanding the biological patterns will show how well each choice handles conditions beyond these examples.
+
+A BRD-focused extension should expand the skate case's initial comparison of regional shares across a wider range of biological patterns, then carry uncertainty into an explicitly specified apportionment rule. It should compare updated BRDs, carrying forward the previous distribution, and specified departures from the current distribution. The size and duration of departures would be experimental choices, subject to stock-specific review.
+
+That management-strategy test should mimic the information available at each annual assessment, apply the resulting regional fishing pressures, and measure stockwide and local outcomes over time. It would address the Council's question about the biological effects of alternative distributions. The current biomass-estimation results establish the starting evidence. A biologically acceptable departure would need to be established through that additional evaluation.
+
+These steps connect the research objective—**finding the most robust estimation assumptions when the true pattern is unknown**—to the decisions those estimates are intended to support.
+
+## Technical reports and reproducibility {#sec-supporting-reports}
+
+The current findings come from the completed four-pattern, 30-simulation comparison and two additional cases with 30 histories each: Longnose skate and sablefish. Earlier scenario reports retain the original illustrations and detailed explanations. All prior reports, data and model outputs are preserved. Snapshots of the management report before the [skate addition](../scenarios/longnose_skate_irregular/provenance/management_report_before_longnose.zip) and the [sablefish addition](../scenarios/sablefish_ai_ebs_goa/provenance/management_report_before_sablefish.zip) are retained.
+
+| Supporting report | What it contains |
+|---|---|
+| [Sablefish reproduction guide](../scenarios/sablefish_ai_ebs_goa/README.md) | Exact source model files, staggered surveys, 30 paired histories, carry-forward comparison and numerical checks. |
+| [Longnose skate reproduction guide](../scenarios/longnose_skate_irregular/README.md) | Supplied table, irregular survey simulation, 30 paired histories, regional shares, forecasts and numerical checks. |
+| [Full repeated-simulation report](../scenarios/replicated_30/report.html) | All four patterns, 30 simulations each, equations, paired comparisons, interval checks and diagnostics. |
+| [Concise robustness comparison](../scenarios/robustness/report.html) | Performance across the four patterns and its uncertainty. |
+| [Scenario overview](../scenarios/index.html) | Navigation among the existing reports. |
+| [Stable-biomass report](../report.html) | The original baseline illustration and technical context. |
+| [Redistribution report and covariance appendix](../scenarios/west_to_east_50pct_2000_2010/report.html) | Movement example, covariance equations and readable RTMB implementation. |
+| [Fishing-depletion report](../scenarios/fishing_depletion_west_high_central_mid_east_zero/report.html) | Local depletion with stable East. |
+| [Regional-growth report](../scenarios/recruitment_growth_west_constant_central_east_increasing/report.html) | Growth in Central and East with stable West. |
+
+The original repeated experiment completed 600 model fits and 16,920 conditional interval calculations. The skate case adds 120 separate/combined component fits, 30 joint covariance fits and 3,510 conditional total intervals. The sablefish case adds 120 separate/combined component fits, 30 joint covariance fits and 1,800 conditional A/C total intervals. Numerical checks and independent recomputation of the performance summaries passed. The [technical reproduction guide](../scenarios/replicated_30/README.md) records the original methods and checks. This synthesis reads saved results from all three experiments; its [source and rendering guide](README.md) describes the report and figure files.
+
+## References
+
+::: {#refs}
+:::

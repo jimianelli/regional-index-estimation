@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "prior_numerical_checked": 524,
+  "prior_files_checked": 797,
+  "prior_files_changed": 0,
+  "figures": 7,
+  "tables": 10,
+  "cited_sources": 12,
+  "lightboxes": 7,
+  "checked_local_links": 70,
+  "embedded_figures_match": true,
+  "all_figures_referenced": true,
+  "unresolved_cross_references": 0,
+  "render_warnings": 0
+}

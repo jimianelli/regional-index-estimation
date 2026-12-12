@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "html_pages": 27,
+  "unchanged_linked_downloads": 148,
+  "original_reports_with_verified_text_scripts_images": 8,
+  "checked_local_links": 801,
+  "checked_html_anchors": 408,
+  "images_with_checked_alternatives": 19,
+  "pages_with_shared_navigation": 27,
+  "management_figures": 7,
+  "management_tables": 10,
+  "management_cited_sources": 12,
+  "management_lightboxes": 7,
+  "embedded_management_figures_match": true,
+  "text_files_scanned": 194,
+  "archive_text_members_scanned": 36,
+  "credential_or_local_path_findings": [],
+  "allowed_small_rds_downloads": [
+    "scenarios/replicated_30/output/robustness_bootstrap.rds",
+    "scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/correlated_rema_fit.rds"
+  ],
+  "files_over_20MB": [],
+  "source_files_preserved": 1152,
+  "clean_management_render": true,
+  "model_fits_rerun": 0,
+  "errors": [],
+  "manual_accessibility_scope": "Browser navigation and figure expansion require a separate live check; screen-reader testing remains pending."
+}

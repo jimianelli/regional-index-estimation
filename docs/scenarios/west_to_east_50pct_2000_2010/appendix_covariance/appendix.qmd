@@ -1,0 +1,212 @@
+
+## Appendix A. Estimating covariance among regional process deviations {#sec-covariance-appendix}
+
+This extension fits the regional series **jointly**, estimating a covariance matrix for annual changes in log biomass. The covariance enters the likelihood and changes the regional state estimates; the resulting state covariances also enter uncertainty in their sum. It extends the random-walk structure used in REMA [@sullivan2022rema], documented in the package's [model equations](https://afsc-assessments.github.io/rema/articles/rema_equations.html). The accompanying implementation is a separate, exploratory **RTMB model** [@kristensen2026rtmb], evaluated here with the same saved 141 regional observations. The native A and B results above remain the reference comparison. The same covariance formulation is used in the companion [fishing-depletion](../fishing_depletion_west_high_central_mid_east_zero/report.html) and [regional-growth](../recruitment_growth_west_constant_central_east_increasing/report.html) scenarios. The research question is whether estimating covariance gives reliable biomass reconstruction across unknown true patterns, compared with independent regional fitting or survey aggregation. The [cross-scenario robustness comparison](../robustness/report.html) evaluates that sensitivity. Each application estimates shared net changes from the surveys. Attribution to movement, fishing or recruitment requires additional process information; here those causes are prescribed by the operating scenarios.
+
+```{r}
+joint_fit <- readRDS("appendix_covariance/output/correlated_rema_fit.rds")
+joint_d <- joint_fit$diagnostics
+joint_total <- joint_fit$totals
+joint_last <- tail(joint_total, 1)
+```
+
+### A.1 State and observation models
+
+Let $B_{i,t}>0$ denote biomass in region $i$ and year $t$, and let $\mathbf{x}_t=(\log B_{W,t},\log B_{C,t},\log B_{E,t})^\top$. For the annual observations used here,
+
+$$
+\mathbf{x}_1\sim N_3(10\,\mathbf{1},10^6\mathbf{I}),\qquad
+\mathbf{x}_t=\mathbf{x}_{t-1}+\boldsymbol\eta_t,\quad
+\boldsymbol\eta_t\stackrel{\mathrm{ind}}{\sim}N_3(\mathbf{0},\mathbf{Q}),\quad t=2,\ldots,T.
+$$ {#eq-joint-state}
+
+The proper, broad initial distribution matches the native fits. The common process covariance is
+
+$$
+\mathbf{Q}=\mathbf{D}\boldsymbol\Omega\mathbf{D}
+=\begin{pmatrix}
+\sigma_W^2 & \rho_{WC}\sigma_W\sigma_C & \rho_{WE}\sigma_W\sigma_E\\
+\rho_{WC}\sigma_W\sigma_C & \sigma_C^2 & \rho_{CE}\sigma_C\sigma_E\\
+\rho_{WE}\sigma_W\sigma_E & \rho_{CE}\sigma_C\sigma_E & \sigma_E^2
+\end{pmatrix},\qquad \mathbf{D}=\operatorname{diag}(\sigma_W,\sigma_C,\sigma_E).
+$$ {#eq-process-q}
+
+Here $\sigma_i$ is the process SD of an **annual log-biomass increment**, and $\rho_{ij}$ is the correlation between simultaneous process increments. Correlations of raw survey levels and observation errors describe separate quantities. For example, negative $\rho_{WE}$ allows opposing western and eastern changes while leaving their arithmetic magnitudes and $\sum_i B_{i,t}$ unconstrained. The covariance remains constant throughout the series, including before, during, and after the prescribed redistribution. Positive or negative covariance can also arise when regions respond differently to fishing or recruitment. The constant covariance and zero expected increment are properties of the estimation model; the operating scenarios can impose directional trends.
+
+For survey estimates $I_{i,t}$, define $\mathbf{z}_t=\log\mathbf{I}_t$ componentwise. Retaining native log centering and fixed extra CV $\tau=10^{-7}$,
+
+$$
+\mathbf{z}_t=\mathbf{x}_t+\boldsymbol\epsilon_t,\qquad
+\boldsymbol\epsilon_t\stackrel{\mathrm{ind}}{\sim}N_3(\mathbf{0},\mathbf{R}_t),\qquad
+\mathbf{R}_t=\operatorname{diag}_{i}\!\left[\log\{1+(\mathrm{CV}_{i,t}+\tau)^2\}\right].
+$$ {#eq-joint-observation}
+
+Observation errors are independent across regions and years and independent of process deviations. All regional CVs are 0.30 here. **Only $\mathbf{Q}$ is estimated; $\mathbf{R}_t$ remains known and diagonal.** Estimating both unrestricted matrices would require separate consideration of identifiability and information about the survey design. This appendix retains the existing simulation-versus-fit centering mismatch: an arithmetic-mean-unbiased lognormal survey has log mean $\mathbf{x}_t-\tfrac12\operatorname{diag}(\mathbf{R}_t)$, whereas the fitted observation model centers log observations on $\mathbf{x}_t$.
+
+### A.2 Joint estimation of the covariance
+
+The six free covariance parameters are represented by a lower-triangular factor,
+
+$$
+\mathbf{Q}=\mathbf{L}\mathbf{L}^{\top},\qquad
+\mathbf{L}=\begin{pmatrix}
+d_W&0&0\\
+\ell_{CW}&d_C&0\\
+\ell_{EW}&\ell_{EC}&d_E
+\end{pmatrix},\quad d_W,d_C,d_E\geq0.
+$$ {#eq-covariance-factor}
+
+The three $\ell$ entries are unrestricted. This guarantees a positive-semidefinite $\mathbf{Q}$ and permits zero-variance or reduced-rank boundary estimates. The diagonal entries of $\mathbf{L}$ are factor parameters; the regional process SDs are $\sqrt{Q_{ii}}$. When both SDs are positive, $\rho_{ij}=Q_{ij}/\sqrt{Q_{ii}Q_{jj}}$. A correlation is undefined if either variance is zero.
+
+We estimate $\mathbf{L}$ by minimizing the **marginal** negative log likelihood, integrating over the latent log states. Because the model is Gaussian on the log scale, the integral is exact and can be evaluated with the Kalman filter [@kalman1960filtering]. With filtered mean $\mathbf{m}_{t-1}$ and covariance $\mathbf{C}_{t-1}$, the prediction and innovation equations are
+
+$$
+\begin{aligned}
+\mathbf{a}_t&=\mathbf{m}_{t-1}, & \mathbf{P}_t&=\mathbf{C}_{t-1}+\mathbf{Q}, &&t\geq2,\\
+\mathbf{a}_1&=10\,\mathbf{1}, & \mathbf{P}_1&=10^6\mathbf{I},\\
+\mathbf{e}_t&=\mathbf{z}_t-\mathbf{a}_t, & \mathbf{F}_t&=\mathbf{P}_t+\mathbf{R}_t.
+\end{aligned}
+$$ {#eq-filter-prediction}
+
+$$
+\widehat{\mathbf{L}}=\underset{d_i\geq0,\,\ell_{ij}\in\mathbb{R}}{\arg\min}\;
+\frac12\sum_{t=1}^{T}\left[3\log(2\pi)+\log|\mathbf{F}_t|
++\mathbf{e}_t^\top\mathbf{F}_t^{-1}\mathbf{e}_t\right].
+$$ {#eq-joint-likelihood}
+
+After each innovation, the filter updates
+
+$$
+\begin{aligned}
+\mathbf{K}_t&=\mathbf{P}_t\mathbf{F}_t^{-1},\\
+\mathbf{m}_t&=\mathbf{a}_t+\mathbf{K}_t\mathbf{e}_t,\\
+\mathbf{C}_t&=(\mathbf{I}-\mathbf{K}_t)\mathbf{P}_t(\mathbf{I}-\mathbf{K}_t)^\top
++\mathbf{K}_t\mathbf{R}_t\mathbf{K}_t^\top.
+\end{aligned}
+$$ {#eq-filter-update}
+
+The last line of @eq-filter-update computes the covariance remaining in the regional log-biomass estimates after incorporating that year's surveys. Its first term carries forward prediction uncertainty after applying the gain; the second accounts for survey error entering the updated estimate. This expression is called the **Joseph form of the Kalman covariance update**. With the gain defined above, it is algebraically equivalent to the simpler expression $\mathbf{C}_t=(\mathbf{I}-\mathbf{K}_t)\mathbf{P}_t$. Adding the two positive-semidefinite covariance contributions reduces sensitivity to computer roundoff and helps retain a valid covariance matrix [@lyster1997]. This is useful here because the initial prior uncertainty is very large relative to survey error. Both forms implement the same Kalman filter.
+
+Off-diagonal entries of the gain $\mathbf{K}_t$ allow information from one region to affect another region's estimate. Thus covariance affects both state estimation and the final variance calculation. Positive observation variances keep $\mathbf{F}_t$ invertible even when $\mathbf{Q}$ is singular.
+
+### A.3 State covariance and uncertainty in total biomass
+
+At $\widehat{\mathbf{Q}}$, the Rauch–Tung–Striebel backward smoother [@rauch1965smoothing] gives
+$\mathbf{x}_t\mid\mathbf{z}_{1:T},\widehat{\mathbf{Q}}\sim N_3(\boldsymbol\mu_t,\mathbf{V}_t)$.
+Starting with $\boldsymbol\mu_T=\mathbf{m}_T$ and $\mathbf{V}_T=\mathbf{C}_T$, for $t=T-1,\ldots,1$,
+
+$$
+\begin{aligned}
+\mathbf{J}_t&=\mathbf{C}_t\mathbf{P}_{t+1}^{-1},\\
+\boldsymbol\mu_t&=\mathbf{m}_t+\mathbf{J}_t(\boldsymbol\mu_{t+1}-\mathbf{a}_{t+1}),\\
+\mathbf{V}_t&=\mathbf{C}_t+\mathbf{J}_t(\mathbf{V}_{t+1}-\mathbf{P}_{t+1})\mathbf{J}_t^\top.
+\end{aligned}
+$$ {#eq-joint-smoother}
+
+**$\mathbf{Q}$ describes process innovations; $\mathbf{V}_t$ describes uncertainty in the fitted log states given all surveys.** The total's uncertainty uses $\mathbf{V}_t$, which reflects $\mathbf{Q}$ through filtering and smoothing. Let $S_t=\sum_i B_{i,t}$ and suppress conditioning on the observations and $\widehat{\mathbf{Q}}$. The exact lognormal moments are
+
+$$
+\begin{aligned}
+b_{i,t}&=\operatorname{E}(B_{i,t})=\exp(\mu_{i,t}+V_{ii,t}/2),\\
+\operatorname{Cov}(B_{i,t},B_{j,t})&=b_{i,t}b_{j,t}\{\exp(V_{ij,t})-1\},\\
+\operatorname{E}(S_t)&=\sum_i b_{i,t},\\
+\operatorname{Var}(S_t)&=\sum_i b_{i,t}^2\{\exp(V_{ii,t})-1\}
++2\sum_{i<j}b_{i,t}b_{j,t}\{\exp(V_{ij,t})-1\}.
+\end{aligned}
+$$ {#eq-correlated-total-moments}
+
+The second sum is the cross-region contribution. It can reduce or increase total uncertainty, depending on the fitted state covariances. To retain the point-estimate convention of A and B, C's plotted total is $\widehat S_t=\sum_i\exp(\mu_{i,t})$: the sum of regional conditional medians. It generally differs from both the posterior mean and the median of the total. The sum of correlated lognormals is generally not lognormal. This appendix reports its exact conditional mean and SD; the movement comparison below obtains 90% total intervals by numerical integration of that sum's distribution.
+
+These are **conditional** state uncertainties. Accounting for covariance-parameter estimation would additionally require uncertainty over $\mathbf{Q}$. For example, under a specified Bayesian model,
+$\operatorname{Var}(S_t\mid\mathbf{z})=\operatorname{E}_{\mathbf{Q}\mid\mathbf{z}}\{\operatorname{Var}(S_t\mid\mathbf{z},\mathbf{Q})\}+\operatorname{Var}_{\mathbf{Q}\mid\mathbf{z}}\{\operatorname{E}(S_t\mid\mathbf{z},\mathbf{Q})\}$.
+A bootstrap that refits $\mathbf{Q}$ would provide a frequentist route for further evaluation. Both approaches remain extensions for future evaluation.
+
+### A.4 Exploratory fit to the saved redistribution realization
+
+The three saved regional observations for every year are used directly, with **six covariance parameters and an unpenalized likelihood**. Four deterministic starts (isotropic, native diagonal, and two negative west–east starting correlations) converge to the same objective within `r formatC(diff(range(joint_fit$starts$nll)), format="e", digits=1)`. The minimum negative log likelihood is `r fmt(joint_d$nll,6)`; the selected optimizer returns code `r joint_d$convergence`, with maximum absolute gradient `r formatC(joint_d$max_abs_gradient,format="e",digits=2)`.
+
+```{r}
+#| label: tbl-joint-process
+#| tbl-cap: "Estimated process covariance Q, in squared log-biomass units per annual step. Row and column order is western, central, eastern."
+knitr::kable(joint_fit$Q, digits=7, row.names=TRUE)
+```
+
+The corresponding process SDs are **`r paste(fmt(joint_fit$process_sd,5), collapse=", ")`**. The fitted correlations are approximately $\rho_{WC}=-1$, $\rho_{WE}=-1$, and $\rho_{CE}=+1$. The process covariance has **numerical rank `r joint_d$numerical_process_rank`**, with eigenvalues `r paste(formatC(joint_d$process_eigenvalues,format="e",digits=3),collapse=", ")`. Two Cholesky diagonal entries reach zero. The model has selected one shared stochastic direction, with western changes opposing central and eastern changes.
+
+This boundary estimate is a feature of this noisy realization and the assumed model. Central truth is constant, so its fitted association arises during estimation. The correlations at $\pm1$ describe the fitted stochastic direction; their biological interpretation requires further evidence. The Hessian in Cholesky coordinates is positive definite here, but the rank boundary makes ordinary symmetric Wald uncertainty for covariance parameters inappropriate. Boundary parameters can have nonstandard sampling distributions and require inference that accounts for the boundary [@self1987boundary]. Small Cholesky gradients can also conceal boundary degeneracy; the independent validation checks covariance-space optimality conditions as well. The results therefore describe the fitted covariance structure and this realization's estimator behavior; correlation confidence intervals and general method rankings require further evaluation.
+
+![Covariance extension fitted to the same surveys. Upper-panel curves use orange dashes and triangles for A, blue dot-dashes and squares for B, and a purple solid line and circles for C. The gray dotted reference marks true total 3. The lower panel compares C's exact conditional total SD using all state covariances (purple solid line and circles) with covariance terms omitted while holding its marginal distributions fixed (gray dashes and triangles).](appendix_covariance/output/covariance_comparison.png){#fig-covariance-comparison fig-alt="Upper panel: C is purple and solid with circles; A is orange and dashed with triangles; B is blue and dot-dashed with squares. C varies less than A in this realization. B remains nearly constant beside the gray dotted true-total reference at 3. Lower panel: the purple solid conditional total SD with circles lies below the gray dashed diagnostic with triangles, which omits cross-region covariance terms from the same fitted marginal distributions. Gray shading marks 2000 to 2010. The fitted process covariance is rank one and parameter uncertainty is omitted."}
+
+The upper panel of @fig-covariance-comparison places the joint covariance fit (C) alongside the two native applications shown in @fig-movement. C's native-style total ranges from **`r fmt(min(joint_total$estimate))` to `r fmt(max(joint_total$estimate))`**, a smaller range than A's **`r fmt(min(a$estimate))`–`r fmt(max(a$estimate))`**; B remains essentially constant at **`r fmt(mean(b$estimate))`**. C has mean error **`r fmt(joint_d$mean_relative_error_pct,2)`%** relative to true total 3. Its purple trajectory still varies through time, including during the shaded redistribution window. Estimated negative process covariance therefore moderates apparent total variation in this example while leaving total conservation unconstrained.
+
+```{r}
+#| label: tbl-joint-terminal
+#| tbl-cap: "2026 total under the joint regional model. All uncertainty calculations hold fitted Q fixed."
+knitr::kable(data.frame(
+  Quantity=c("Native-style point: sum of regional medians",
+    "Conditional posterior mean of total", "Conditional SD including regional covariance",
+    "Conditional SD with cross terms omitted, same marginals"),
+  Value=round(c(joint_last$estimate,joint_last$conditional_posterior_mean,
+    joint_last$conditional_posterior_sd,joint_last$same_marginals_zero_covariance_sd),4)),
+  row.names=FALSE)
+```
+
+The lower panel of @fig-covariance-comparison isolates the effect of cross-region state covariance on C's total uncertainty. The purple curve includes those terms; the dashed gray curve omits them while holding the fitted regional marginal distributions fixed. In 2026 the corresponding conditional SDs are **`r fmt(joint_last$conditional_posterior_sd,4)`** and **`r fmt(joint_last$same_marginals_zero_covariance_sd,4)`**. The cross-region terms contribute **`r fmt(joint_last$off_diagonal_variance_contribution,6)` relative-biomass units squared** to total variance, reducing the conditional SD by **`r fmt(100*(1-joint_last$conditional_posterior_sd/joint_last$same_marginals_zero_covariance_sd),1)`%**. Both curves decompose uncertainty within C's fitted distribution; A retains its separate native fit. The completed [30-realization study](../replicated_30/report.html) now evaluates estimation error, conditional-band coverage and boundary behavior across the four patterns, with Monte Carlo uncertainty calculated from independent realizations [@morris2019simulation]. The plotted decomposition remains an illustration from the first realization.
+
+### A.5 Comparing recovery of the imposed redistribution
+
+@fig-movement-recovery uses the layout of @fig-movement to compare the **independent regional fits (A)** with the **joint covariance fit (C)**. Its three upper panels overlay fitted regional trajectories and conditional bands on the shared observations and known truth; the lower panel shows the corresponding summed estimates and total-biomass bands. This regional detail exposes both improved recovery of western and eastern changes and a spurious change in the central region. These separate regional contributions combine into the total trajectories shown in @fig-covariance-comparison.
+
+```{r}
+movement_metrics <- read.csv("appendix_covariance/output/movement_recovery_metrics.csv")
+movement_a <- movement_metrics[grepl("^A", movement_metrics$method), ]
+movement_c <- movement_metrics[grepl("^C", movement_metrics$method), ]
+movement_c_bands <- read.csv("appendix_covariance/output/joint_total_intervals90.csv")
+```
+
+![Regional redistribution recovery under independent and covariance REMA, using the Figure 1 layout. Upper panels show the same surveys, true regional biomass, both fitted trajectories, and conditional 90% pointwise bands. Lower panel shows their estimated totals and conditional 90% pointwise bands. Gray shading marks the known 2000–2010 transfer window.](appendix_covariance/output/movement_recovery_comparison.png){#fig-movement-recovery fig-alt="Three upper panels compare independent REMA in orange and covariance REMA in purple against black dashed regional truth and gray survey points. From 2000 to 2010, western losses are 0.399 and 0.483, and eastern gains are 0.377 and 0.504, compared with true transfer 0.500. The covariance fit creates a central increase of 0.065 where truth is constant. The lower panel compares summed regional estimates and conditional 90 percent bands against true total 3. All bands hold estimated process parameters fixed; covariance parameter uncertainty is omitted."}
+
+In the western panel of @fig-movement-recovery, the estimated 2000–2010 loss is **`r fmt(movement_a$western_loss,4)` for A** and **`r fmt(movement_c$western_loss,4)` for C**, compared with a true loss of 0.500. In the eastern panel, the corresponding gains are **`r fmt(movement_a$eastern_gain,4)`** and **`r fmt(movement_c$eastern_gain,4)`**, compared with a true gain of 0.500. C therefore recovers both imposed endpoint changes more closely in this realization. The central panel shows the tradeoff: A remains essentially constant, whereas C introduces an increase of **`r fmt(movement_c$central_change,4)`** despite constant true biomass. The gray observations are identical for the two methods, so these differences arise from fitting the same data under different process assumptions.
+
+For the regional endpoint changes displayed in @fig-movement-recovery, define the recovered-transfer statistic as the average of western loss and eastern gain over the **known** transfer window:
+
+$$
+\widehat M=\tfrac12\left[(\widehat B_{W,2000}-\widehat B_{W,2010})
++(\widehat B_{E,2010}-\widehat B_{E,2000})\right].
+$$ {#eq-recovered-transfer}
+
+The true value is 0.500. The recovery summaries in the heading of @fig-movement-recovery are **`r fmt(movement_a$average_recovered_transfer,4)` (`r fmt(movement_a$transfer_recovered_pct,1)`%) for A** and **`r fmt(movement_c$average_recovered_transfer,4)` (`r fmt(movement_c$transfer_recovered_pct,1)`%) for C**. For the regional trajectories plotted in its upper panels, pooled biomass RMSE during 2000–2010 falls from **`r fmt(movement_a$movement_years_regional_rmse,4)`** to **`r fmt(movement_c$movement_years_regional_rmse,4)`**, a **`r fmt(100*(1-movement_c$movement_years_regional_rmse/movement_a$movement_years_regional_rmse),1)`%** reduction. Across all years, RMSE changes from **`r fmt(movement_a$all_years_regional_rmse,4)`** to **`r fmt(movement_c$all_years_regional_rmse,4)`**, showing that the improvement is concentrated in the imposed movement period.
+
+The lower panel of @fig-movement-recovery repeats A's and C's total trajectories from @fig-covariance-comparison and adds their conditional 90% bands. During 2000–2010, A's estimated total changes by **`r fmt(movement_a$total_change,4)`** and C's by **`r fmt(movement_c$total_change,4)`**, compared with a true change of zero. C recovers western loss and eastern gain more closely, while A gives the closer estimate of total change over this transfer window.
+
+These results evaluate regional trajectories and **net redistribution**. Estimating directional migration rates or gross fluxes would require an explicit movement model and supporting information. The transfer interpretation relies on this simulation's known movement-only construction. **The statistic responds to depletion and growth as well as movement:** a Western loss of 0.500 with zero Eastern gain gives $\widehat M=0.250$; a constant Western biomass with an Eastern gain of 0.500 gives the same value. Both can occur with zero movement. Comparisons across the four operating hypotheses therefore retain Western, Central, Eastern and total changes separately. The growth scenario provides a direct check of apparent redistribution arising from increased production and reduced fishing. The robustness question concerns whether these regional and total estimates stay accurate across such unknown causes. A causal interpretation requires additional demographic or movement information. The endpoint statistic uses the prescribed dates; evaluating whether either method discovers movement timing requires a separate analysis. The displayed bands describe biomass in individual years. Intervals for the recovered-transfer statistic would require propagation of uncertainty across regions and endpoint years.
+
+The upper-panel bands in @fig-movement-recovery exponentiate the conditional Gaussian 5th and 95th percentiles for each region. Its lower-panel bands use the 5th and 95th percentiles of the appropriate independent or correlated lognormal sum. The [joint-band calculation and validation](appendix_covariance/output/joint_interval_validation.txt) retains all cross-region state covariances and checks numerical integration accuracy. All bands hold each model's estimated process parameters fixed. C's total band in @fig-movement-recovery contains true total 3 in **`r sum(movement_c_bands$truth_inside90)`/47 years**, compared with **`r sum(a$truth_inside90)`/47** for A. These counts describe correlated years in this realization. Across the 30 paired redistribution realizations, C improves mean total percentage RMSE over A by 0.72 percentage points, while conditional 90% coverage falls from 81.8% for A to 62.6% for C. The repeated evidence therefore distinguishes an improvement in point accuracy from weaker interval calibration; the figures here retain the original illustrative realization.
+
+[Download figure PNG](appendix_covariance/output/movement_recovery_comparison.png), [vector PDF](appendix_covariance/output/movement_recovery_comparison.pdf), [figure source](appendix_covariance/make_movement_figure.R), and [comparison metrics](appendix_covariance/output/movement_recovery_metrics.csv).
+
+### A.6 Readable RTMB implementation and verification
+
+The [complete R model and smoother](appendix_covariance/correlated_rema_rtmb.R) use [RTMB's R objective interface](https://kaskr.r-universe.dev/RTMB/doc/RTMB-introduction.html) [@kristensen2026rtmb]. Installed **RTMB `r joint_d$RTMB_version`** differentiates the exact marginal likelihood; `nlminb` optimizes the Cholesky parameters with nonnegative diagonal bounds. The filter integrates the states analytically, and RTMB differentiates the resulting marginal likelihood directly. The example covers complete, positive regional indices on an annual grid with known, independent observation variances. Missing surveys, extra survey types, estimated catchability, and alternative observation distributions would require explicit extensions.
+
+```{r}
+#| results: asis
+cat("<details><summary>Show the complete RTMB model and conditional smoother</summary>\n\n```r\n",
+    paste(readLines("appendix_covariance/correlated_rema_rtmb.R"), collapse="\n"),
+    "\n```\n\n</details>\n", sep="")
+```
+
+As a bridge to the original implementation, setting $\mathbf{Q}$ to the three saved native process variances gives the sum of their marginal negative log likelihoods to **`r formatC(abs(joint_d$diagonal_native_nll_difference),format="e",digits=2)`**, and reproduces all regional log-state means to **`r formatC(joint_d$diagonal_native_log_mean_max_error,format="e",digits=2)`**. The [independent numerical validation](appendix_covariance/output/independent_validation.txt) checks the joint likelihood, smoothed cross-region covariances, automatic derivatives, total moments, boundary conditions, and preservation of the existing observations and native fit files. These checks establish numerical agreement for this example. The completed repeated study compares all three methods across 30 realizations of each prescribed pattern, assessing regional and total accuracy, conditional interval calibration and numerical stability together. Varying change severity, survey CV and combinations of biological processes remains the next test of how widely these findings apply.
+
+Run the appendix from this scenario directory:
+
+```bash
+Rscript appendix_covariance/fit_example.R
+Rscript appendix_covariance/validate_covariance.R
+Rscript appendix_covariance/make_figure.R
+Rscript appendix_covariance/compute_joint_intervals.R
+Rscript appendix_covariance/make_movement_figure.R
+quarto render report.qmd
+```
+
+Saved files include the [fitting script](appendix_covariance/fit_example.R), [validation script](appendix_covariance/validate_covariance.R), [all fitted parameters and state covariances](appendix_covariance/output/correlated_rema_fit.rds), [yearly total moments](appendix_covariance/output/total_estimates.csv), [optimizer starts](appendix_covariance/output/optimizer_starts.csv), [diagnostics](appendix_covariance/output/fit_diagnostics.txt), and the new figure as [PNG](appendix_covariance/output/covariance_comparison.png) or [vector PDF](appendix_covariance/output/covariance_comparison.pdf).

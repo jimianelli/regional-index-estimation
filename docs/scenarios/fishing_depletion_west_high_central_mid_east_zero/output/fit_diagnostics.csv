@@ -1,0 +1,5 @@
+"fit_id","replicate","series","convergence","optimizer_message","objective","max_abs_gradient","hessian_min_eigenvalue","sdreport_pdHess","log_process_sd","process_sd","process_variance","near_boundary","weak_hessian","numerical_ok","uncertainty_regular","status","warnings"
+"rep01_western",1,"western",0,"relative convergence (4)",26.0565595879709,3.33486001431421e-08,16.3530237939972,TRUE,-1.88968597754528,0.151119256226004,0.0228370296023005,FALSE,FALSE,TRUE,TRUE,"regular fit",""
+"rep01_central",1,"central",0,"relative convergence (4)",17.9591897602019,1.82191178256129e-10,9.00863517596978,TRUE,-2.62411320379806,0.0725040248276644,0.00525683361621058,FALSE,FALSE,TRUE,TRUE,"regular fit",""
+"rep01_eastern",1,"eastern",0,"relative convergence (4)",20.3599298514379,3.68239980237858e-08,5.09624484688573e-05,TRUE,-11.2502221927744,1.30044078475739e-05,1.69114623466042e-10,TRUE,FALSE,TRUE,FALSE,"near-zero / weak process variance",""
+"rep01_combined",1,"combined",0,"relative convergence (4)",1.97689519882316,1.2035983928305e-10,10.003831762813,TRUE,-2.97636864739254,0.0509776158558209,0.00259871731834364,FALSE,FALSE,TRUE,TRUE,"regular fit",""

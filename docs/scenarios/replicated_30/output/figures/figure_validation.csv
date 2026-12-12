@@ -1,0 +1,4 @@
+"figure","data_rows","replicates_per_group","numeric_and_symbol_encoding"
+"replicated_robustness",12,30,TRUE
+"paired_performance",12,30,TRUE
+"stable_region_changes",360,30,TRUE

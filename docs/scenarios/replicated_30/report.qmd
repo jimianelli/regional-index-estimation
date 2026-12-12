@@ -1,0 +1,317 @@
+---
+title: "Robust regional biomass estimation"
+subtitle: "Thirty paired simulations under each of four biological patterns"
+date: "2026-09-19"
+lang: en
+bibliography: references.bib
+link-citations: true
+format:
+  html:
+    theme: cosmo
+    toc: true
+    embed-resources: true
+    lightbox: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+source("config.R")
+total <- read.csv("output/total_summary.csv")
+regional <- read.csv("output/regional_summary.csv")
+paired <- read.csv("output/paired_differences.csv")
+robust <- read.csv("output/robustness_summary.csv")
+native_diag <- read.csv("output/native_diagnostic_summary.csv")
+joint_diag <- read.csv("output/covariance_diagnostic_summary.csv")
+labels <- c("Constant biomass","Redistribution","Fishing depletion","Regional growth")
+fmt <- function(x,digits=2) formatC(x,format="f",digits=digits)
+get_metric <- function(s,m,key,column="mean",data=total) {
+  z <- data[data$scenario_id==s & data$method==m & data$metric==key,column]
+  stopifnot(length(z)==1L);z
+}
+score_cell <- function(s,m,key="rmspe_pct",data=total) {
+  paste0(fmt(get_metric(s,m,key,data=data))," (",
+    fmt(get_metric(s,m,key,"lower",data))," to ",
+    fmt(get_metric(s,m,key,"upper",data)),")")
+}
+```
+
+[Scenario overview](../index.html) · [Concise robustness comparison](../robustness/report.html) · [Original covariance equations](../west_to_east_50pct_2000_2010/report.html#sec-covariance-appendix)
+
+## Abstract
+
+This research seeks estimation assumptions that remain reliable when regional biomass changes could arise from redistribution, local depletion or local growth. We fitted independent regional REMA models (A), REMA applied to summed surveys (B), and a joint regional covariance extension (C) to 30 paired survey-error realizations under each of four prescribed biological patterns. Annual surveys span 1980–2026 with regional CV 0.30. Mean total-biomass percentage RMSE, averaged equally across patterns, was 6.24% for A, 4.96% for B and 6.36% for C. B performed best for constant totals; A and B had similar accuracy under depletion and growth. Covariance reduced total error under redistribution by 0.72 percentage points relative to A and improved regional accuracy under all three changing patterns, while increasing apparent changes in truly stable regions. Under depletion, the stable East showed an absolute endpoint change averaging 11.04% of initial biomass with C and 3.73% with A. All methods underestimated final biomass in the growth scenario by approximately 13–15% on average. Conditional nominal 90% intervals showed substantial undercoverage in several cases, including 62.6% coverage for C under redistribution. These results favor direct aggregation for estimating totals under the tested conventions and identify stability costs of unrestricted process covariance. Observation centering, oracle aggregate CVs, fixed biological trajectories and omitted process-parameter uncertainty limit broader conclusions. Matched observation centering and regularized covariance are priorities for subsequent tests.
+
+## Research question and design
+
+**Which estimation assumptions give dependable regional and total biomass estimates when the true biological pattern is unknown?** Total accuracy, recovery of regional changes, stability in unchanged regions and interval calibration are separate requirements. A close estimate of total biomass can coexist with misleading regional changes.
+
+The experiment expands the earlier illustrations to **30 independent observation-error realizations for each of four fixed truths**. Each realization is fitted with all three methods. The same normal-error array is reused across biological patterns, and methods within a pattern receive identical observations. The first five constant-biomass realizations reproduce the earlier baseline; the next 25 extend the same random-number stream. Realization 1 in every scenario reproduces the original illustrative data.
+
+The 120 scenario-realization combinations yield **360 method-realization results**, implemented through 480 native single-series fits and 120 joint covariance fits. Thirty realizations quantify sensitivity to survey noise under prescribed truths; variation in biological trajectories remains a separate dimension. Monte Carlo uncertainty expresses the precision of this finite experiment [@morris2019simulation].
+
+Biomass uses relative units, with each region initially equal to 1. Surveys occur annually from 1980 through 2026. In @tbl-truth, regional order is West, Central, East, $a_t=\max(0,t-2000)$, and $h_t=\min\{1,\max[0,(t-2000)/10]\}$.
+
+| Pattern | Regional truth | Interpretation and final total |
+|---|---|---|
+| **1. Constant biomass** | $\mathbf B_t=(1,1,1)^\top$ | All regions remain constant; $S_{2026}=3$. |
+| **2. Redistribution** | $\mathbf B_t=(1-0.5h_t,\ 1,\ 1+0.5h_t)^\top$ | Half of initial Western biomass shifts to East during 2000–2010; Central and total remain constant; $S_{2026}=3$. |
+| **3. Fishing depletion** | $B_{i,t}=\exp(-F_i a_t)$; $\mathbf F=(\log(2)/10,\log(2)/20,0)^\top$ | Zero movement, balanced background production and losses, strongest fishing in West and zero fishing in East; $S_{2026}=1.571$. |
+| **4. Regional growth** | $B_{i,t}=\exp(g_i a_t)$; $\mathbf g=(0,\log(2)/20,\log(2)/10)^\top$ | Zero movement, stable West, increased recruitment and reduced fishing in Central and East; $S_{2026}=9.525$. |
+
+: The four prescribed truths. Growth retains the earlier decomposition $F_i=f_0-g_i/2$ and $r_i=f_0+g_i/2$, where $f_0=\log(2)/10$. Reduced fishing and increased recruitment each contribute half of the change in net growth rate. Recruitment is a stylized biomass addition per unit current biomass. {#tbl-truth}
+
+## Estimation assumptions
+
+The simulated survey is arithmetic-mean unbiased:
+
+$$
+I_{s,r,i,t}=B_{s,i,t}\exp(\sigma z_{r,i,t}-\sigma^2/2),
+\qquad \sigma^2=\log(1+0.30^2),\qquad z_{r,i,t}\overset{\mathrm{iid}}{\sim}N(0,1).
+$$ {#eq-observations}
+
+Here $s$ indexes scenarios, $r$ realizations, $i$ regions and $t$ years. The absence of $s$ from $z_{r,i,t}$ expresses pairing across scenarios. Survey errors are independent across regions and years.
+
+All methods retain the REMA log-state random-walk framework [@sullivan2022rema]:
+
+$$
+\mathbf y_t=\mathbf x_t+\boldsymbol\epsilon_t,\quad
+\boldsymbol\epsilon_t\sim N(\mathbf0,\mathbf R_t),\qquad
+\mathbf x_t=\mathbf x_{t-1}+\boldsymbol\eta_t,\quad
+\boldsymbol\eta_t\sim N(\mathbf0,\mathbf Q).
+$$ {#eq-fitted-model}
+
+For the regional models, $\mathbf y_t=\log\mathbf I_t$ and
+$\mathbf R_t=\operatorname{diag}\{\log[1+(\mathrm{CV}_{i,t}+10^{-7})^2]\}$.
+The initial log-state prior is $N(10\mathbf 1,10^6\mathbf I)$; process increments have zero drift. Point estimates are exponentiated smoothed log-state means, summed across regions for A and C.
+
+| Method | Assumption varied | Estimated quantity |
+|---|---|---|
+| **A. Independent regional fits** | $\mathbf Q$ is diagonal, with three estimated process variances. | Three regional trajectories and their summed total. |
+| **B. Fit summed surveys** | A scalar random walk describes the aggregate index $\sum_i I_{i,t}$. | Total biomass. |
+| **C. Regional covariance** | $\mathbf Q=\mathbf L\mathbf L^\top$ is a positive-semidefinite $3\times3$ matrix with six parameters and a nonnegative Cholesky diagonal. | Joint regional trajectories and their summed total, retaining state covariance. |
+
+: Structural assumptions compared in the repeated experiment. The covariance parameter space permits zero process variance and reduced rank. {#tbl-methods}
+
+@tbl-methods separates changes in spatial assumptions from conventions shared by all methods. B uses an approximate lognormal likelihood for summed lognormal observations and receives the **oracle aggregate CV**:
+
+$$
+\mathrm{CV}_{S,t}=\frac{\sqrt{\sum_i(0.30 B_{i,t})^2}}{\sum_iB_{i,t}}.
+$$ {#eq-oracle-cv}
+
+“Oracle” means that true biomass and generating variances determine this CV; operational applications would supply estimated survey uncertainty. Methods A and B use rema 1.2.0. C uses RTMB 1.9 and exact Gaussian state integration. Its readable [model implementation](R/correlated_rema_rtmb.R) retains the earlier covariance equations; the [batch fitting wrapper](R/fit_covariance.R) adds numerical safeguards. Covariance describes associations among net log-biomass changes. Attributing those changes to movement, fishing or recruitment requires additional biological information.
+
+## Performance and Monte Carlo precision
+
+The primary score is total-biomass root mean squared percentage error (RMSPE) for each realization:
+
+$$
+E_{m,s,r}=100\sqrt{\frac{1}{47}\sum_{t=1980}^{2026}
+\left(\frac{\widehat S_{m,s,r,t}-S_{s,t}}{S_{s,t}}\right)^2},\qquad
+\overline E_{m,s}=\frac{1}{30}\sum_{r=1}^{30}E_{m,s,r}.
+$$ {#eq-rmspe}
+
+Every year has equal weight within its trajectory, and every realization has equal weight in the scenario mean. The score averages 30 trajectory-specific RMSPEs. Regional RMSPE similarly weights all three regions and all 47 years equally, using each region's own biomass in the denominator.
+
+Method comparisons use paired differences:
+
+$$
+D_{s,r}=E_{m_1,s,r}-E_{m_2,s,r},\qquad
+\mathrm{MCSE}(\overline D_s)=\frac{\operatorname{sd}(D_{s,1},\ldots,D_{s,30})}{\sqrt{30}},
+\qquad
+\overline D_s\ \pm\ t_{0.975,29}\,\mathrm{MCSE}(\overline D_s).
+$$ {#eq-paired}
+
+This approximate 95% **Monte Carlo interval** describes uncertainty in average performance estimated from 30 realizations. It differs from an interval for biomass in one fitted dataset. Years within a realization remain together in all calculations. These are descriptive comparisons without multiplicity adjustment.
+
+## Total biomass: clear advantages and unresolved contrasts
+
+![Mean total-biomass percentage RMSE for each method and biological pattern, with approximate 95% Monte Carlo intervals from 30 realizations. Numerical labels supplement shading; smaller values indicate greater accuracy.](output/figures/replicated_robustness.png){#fig-robustness fig-alt="Four by three matrix of mean total-biomass percentage RMSE. Rows are constant biomass, redistribution, depletion and growth; columns are independent regional A, summed-survey B and covariance C. B has the smallest mean in the first three rows; A and B are very close for depletion and growth. Each cell prints the mean and Monte Carlo interval."}
+
+The strongest separation in @fig-robustness occurs when the true total stays constant. B averages **2.91% error under constant regional biomass** and **3.29% under redistribution**. A averages 4.82% and 6.42%, and C averages 5.11% and 5.70%. Once total biomass changes, the A–B difference becomes small relative to its Monte Carlo uncertainty.
+
+```{r}
+#| label: tbl-total-scores
+#| tbl-cap: "Mean total percentage RMSE, with approximate 95% Monte Carlo intervals. Each entry summarizes 30 realizations."
+knitr::kable(data.frame(Pattern=labels,
+  A=vapply(1:4,score_cell,character(1),m="A"),
+  B=vapply(1:4,score_cell,character(1),m="B"),
+  C=vapply(1:4,score_cell,character(1),m="C")),row.names=FALSE)
+```
+
+@tbl-total-scores provides the numerical values in @fig-robustness. The paired comparisons in @fig-paired assess differences more precisely than comparisons of separate method intervals:
+
+- **Constant totals favor B.** Its total RMSPE is lower than A in 29 of 30 constant-biomass realizations and all 30 redistribution realizations.
+- **Covariance helps total reconstruction under redistribution.** C reduces RMSPE relative to A by **0.72 percentage points**; the 95% Monte Carlo interval for C minus A is **−0.96 to −0.49**. C has the lower score in 26 of 30 realizations.
+- **Depletion and growth leave the A–B ranking unresolved.** A minus B is **0.12 points (−0.34 to 0.58)** for depletion and **−0.03 points (−0.42 to 0.35)** for growth.
+- **C's additional flexibility has a cost in the other patterns.** C minus A is **0.29 points (0.04 to 0.55)** for constant biomass, **0.62 (0.33 to 0.90)** for depletion and **0.30 (0.17 to 0.44)** for growth.
+
+![Paired differences in total percentage RMSE. Points give mean within-realization differences; horizontal intervals are approximate 95% Monte Carlo intervals. Negative values favor the first method in each labeled contrast. All panels share a horizontal scale.](output/figures/paired_performance.png){#fig-paired fig-alt="Forest plots of A minus B, C minus A and C minus B total RMSPE differences for four scenarios. A minus B intervals exclude zero for constant biomass and redistribution and cross zero for depletion and growth. C minus A is negative for redistribution and positive for the other three patterns."}
+
+### Average and adverse performance across patterns
+
+The equal-weight average and the largest scenario-specific mean answer different robustness questions:
+
+$$
+\overline E_m^{\mathrm{equal}}=\frac14\sum_{s=1}^4\overline E_{m,s},
+\qquad E_m^{\mathrm{adverse}}=\max_{s\in\{1,2,3,4\}}\overline E_{m,s}.
+$$ {#eq-robustness}
+
+The adverse score summarizes a method's weakest **average** performance among these four truths. Individual realizations can have larger errors. Equal weights are a reporting choice, rather than estimated probabilities of the biological explanations.
+
+```{r}
+#| label: tbl-robustness
+#| tbl-cap: "Cross-pattern total RMSPE summaries (%), with 95% percentile bootstrap Monte Carlo intervals. The 5,000 resamples retain whole replicate vectors, preserving pairing among methods and scenarios."
+knitr::kable(data.frame(Method=robust$method,
+  Average=sprintf("%.2f (%.2f to %.2f)",robust$average_score,robust$average_lower,robust$average_upper),
+  Adverse=sprintf("%.2f (%.2f to %.2f)",robust$worst_mean_score,robust$worst_lower,robust$worst_upper),
+  Pattern=rep("Regional growth",3)),row.names=FALSE,
+  col.names=c("Method","Equal-weight mean","Largest scenario mean","Adverse pattern"))
+```
+
+B has the smallest equal-weight mean in @tbl-robustness: **4.96%**, versus **6.24% for A** and **6.36% for C**. The paired bootstrap interval for A minus B is **0.91 to 1.61 percentage points**. All three have their largest scenario mean under growth. The A-minus-B adverse-performance difference is **−0.03 points (−0.40 to 0.32)**, leaving their ranking unresolved. C's adverse score exceeds A's by **0.30 points (0.18 to 0.43)**.
+
+### A shared difficulty: final biomass during growth
+
+```{r}
+#| label: tbl-terminal
+#| tbl-cap: "Mean signed percentage error in 2026, with approximate 95% Monte Carlo intervals. Negative values indicate underestimation; closeness to zero is desirable."
+knitr::kable(data.frame(Pattern=labels,
+  A=vapply(1:4,score_cell,character(1),m="A",key="terminal_error_pct"),
+  B=vapply(1:4,score_cell,character(1),m="B",key="terminal_error_pct"),
+  C=vapply(1:4,score_cell,character(1),m="C",key="terminal_error_pct")),row.names=FALSE)
+```
+
+The growth experiment reveals a shortfall hidden by the first illustrative realization. Mean final errors are **−14.74% for A, −12.74% for B and −12.98% for C** (@tbl-terminal). Covariance reduces A's shortfall by about 1.76 percentage points, while all methods retain substantial underestimation. Persistent growth challenges the shared zero-drift smoothing model, and observation centering also shifts fitted levels. Their separate contributions require a factorial sensitivity experiment.
+
+## Regional changes and stability
+
+```{r}
+#| label: tbl-regional
+#| tbl-cap: "Mean regional percentage RMSE and endpoint-change error across 30 realizations, with approximate 95% Monte Carlo intervals. The endpoint score is the RMS error across three regional changes divided by their initial true biomass, expressed as a percentage. Endpoints are 2000–2010 for redistribution and 2000–2026 for the other patterns."
+regional_cell <- function(s,m,key) score_cell(s,m,key,data=regional)
+knitr::kable(data.frame(Pattern=rep(labels,each=2),Method=rep(c("A","C"),4),
+  Regional=mapply(regional_cell,rep(1:4,each=2),rep(c("A","C"),4),
+    MoreArgs=list(key="regional_rmspe_pct")),
+  Endpoint=mapply(regional_cell,rep(1:4,each=2),rep(c("A","C"),4),
+    MoreArgs=list(key="endpoint_rmspe_initial"))),row.names=FALSE,
+  col.names=c("Pattern","Method","Regional RMSPE (%)","Endpoint RMS error (% initial biomass)"))
+```
+
+C has a smaller mean regional RMSPE in all three changing patterns (@tbl-regional). Under redistribution, endpoint-change RMS error falls from **16.44% to 14.04% of initial regional biomass**; under growth it falls from **70.60% to 63.71%**. The growth endpoint score uses *initial* biomass as its denominator, while Eastern truth has grown sixfold by 2026.
+
+```{r}
+#| label: tbl-regional-pairs
+#| tbl-cap: "Paired C-minus-A differences in regional performance, with approximate 95% Monte Carlo intervals. Negative values favor C; positive values favor A."
+rp <- read.csv("output/paired_regional_differences.csv")
+metric_label <- c(regional_rmspe_pct="Regional RMSPE",
+  endpoint_rmspe_initial="Endpoint RMS error",
+  stable_mean_abs_change_pct="Stable-region absolute change")
+knitr::kable(data.frame(Pattern=labels[rp$scenario_id],
+  Measure=unname(metric_label[rp$metric]),
+  Difference=sprintf("%.2f (%.2f to %.2f)",rp$mean_difference,rp$lower,rp$upper)),
+  row.names=FALSE,col.names=c("Pattern","Measure","C minus A (percentage points)"))
+```
+
+The regional RMSPE reductions are modest but consistent with the paired intervals: **0.24 points for redistribution, 0.39 for depletion and 0.29 for growth** (@tbl-regional-pairs). Covariance raises baseline regional RMSPE by 0.58 points. Its effect on stable-region endpoint changes is larger and adverse in every scenario.
+
+@fig-stable shows all 360 endpoint estimates in truly stable regions. Mean absolute apparent change is **11.04% in the stable East during depletion with C**, compared with **3.73% for A**, and **9.48% in the stable West during growth**, compared with **2.74% for A**. The increase is primarily greater variability across realizations; mean signed stable-region changes remain close to zero. Lower error averaged across all regions therefore coexists with a less stable estimate in the region whose biomass should remain constant.
+
+![Estimated endpoint changes in truly stable regions. Every point represents one realization; triangles identify A and circles identify C. Zero marks true change. Dashed lines mark a descriptive tolerance of plus or minus 10% of initial biomass.](output/figures/stable_region_changes.png){#fig-stable fig-alt="Six panels display all stable-region endpoint changes for independent regional A and covariance C. Baseline contributes West, Central and East; redistribution contributes Central, depletion East, and growth West. Triangles and circles supplement colors. Covariance has wider apparent changes, especially in stable regions during depletion and growth."}
+
+```{r}
+#| label: tbl-stable
+#| tbl-cap: "Realizations with absolute apparent change exceeding 10% of initial biomass in at least one stable region. Counts are out of 30; parentheses give 95% Wilson intervals for the event probability. Baseline checks three stable regions, whereas each other pattern checks one. The threshold is a descriptive tolerance, separate from a significance test."
+stable_cell <- function(s,m) {
+  p <- get_metric(s,m,"stable_any_change_over10pct",data=regional)
+  lo <- get_metric(s,m,"stable_any_change_over10pct","lower",regional)
+  hi <- get_metric(s,m,"stable_any_change_over10pct","upper",regional)
+  sprintf("%d/30 (%.0f%% to %.0f%%)",round(30*p),100*lo,100*hi)
+}
+knitr::kable(data.frame(Pattern=labels,
+  Regions=c("West, Central, East","Central","East","West"),
+  A=vapply(1:4,stable_cell,character(1),m="A"),
+  C=vapply(1:4,stable_cell,character(1),m="C")),row.names=FALSE,
+  col.names=c("Pattern","Stable regions checked","A","C"))
+```
+
+Under depletion, the 10% tolerance is exceeded in **18 of 30 C fits versus 6 of 30 A fits**; under growth the counts are **14 versus 2** (@tbl-stable). Their finite-simulation intervals are wide, while the observed direction agrees with @fig-stable. Baseline event probabilities involve three opportunities for a large change, so their comparison with the other rows requires care.
+
+### Redistribution recovery
+
+```{r}
+#| label: tbl-movement
+#| tbl-cap: "Mean reconstructed 2000–2010 regional change under redistribution, with approximate 95% Monte Carlo intervals for the mean. Relative biomass units; true West loss and East gain are each 0.5. These are net changes reconstructed from surveys."
+es <- subset(read.csv("output/endpoint_summary.csv"),scenario_id==2)
+knitr::kable(data.frame(Region=es$area,Method=es$method,Truth=es$true_change,
+  Estimated=sprintf("%.3f (%.3f to %.3f)",
+    es$estimated_change_mean,es$estimated_change_lower,es$estimated_change_upper)),row.names=FALSE,
+  col.names=c("Region","Method","True change","Mean estimated change"))
+```
+
+Mean recovery of the imposed Eastern gain rises from **57.6% with A to 74.3% with C** (@tbl-movement). Recovery of the Western loss changes from **79.4% to 80.9%**, a much smaller gain whose paired interval includes zero. Thus the replicated experiment qualifies the near-complete recovery seen in the original covariance illustration. The estimators reconstruct net regional changes; the operating scenario supplies movement as their cause. Distinguishing movement, fishing and recruitment in real data remains a separate inferential task.
+
+## Conditional interval calibration
+
+At fitted process covariance $\widehat{\mathbf Q}$, the smoothed log state has distribution $\mathbf x_t\mid\mathbf I,\widehat{\mathbf Q}\sim N(\mathbf m_t,\mathbf V_t)$. A and C use numerical quantiles of $\sum_i\exp(x_{i,t})$, retaining all entries of $\mathbf V_t$; B uses scalar lognormal quantiles. Bands hold fitted process parameters fixed. Their nominal level is 90%, pointwise in year.
+
+For each realization, coverage is the fraction of 47 years whose interval contains the true total. Empirical coverage averages those 30 fractions, with Monte Carlo SE computed from the 30 independent realization summaries.
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Empirical coverage of conditional nominal 90% total-biomass intervals, with Monte Carlo SE in percentage points. Width is averaged as a percentage of annual true total. Coverage SE retains serial dependence among years."
+rows <- expand.grid(method=c("A","B","C"),scenario_id=1:4,stringsAsFactors=FALSE)
+knitr::kable(data.frame(Pattern=labels[rows$scenario_id],Method=rows$method,
+  Coverage=mapply(function(s,m) sprintf("%.1f (%.1f)",
+    100*get_metric(s,m,"coverage"),100*get_metric(s,m,"coverage","mcse")),
+    rows$scenario_id,rows$method),
+  Width=mapply(function(s,m) fmt(get_metric(s,m,"mean_relative_width_pct"),1),
+    rows$scenario_id,rows$method)),row.names=FALSE,
+  col.names=c("Pattern","Method","Coverage % (MCSE)","Mean width (% truth)"))
+```
+
+@tbl-coverage shows why a point-estimate improvement alone is insufficient. Under redistribution, C's narrower bands accompany **62.6% coverage**, compared with **81.8% for A** and **85.0% for B**. Under constant biomass, A and C cover about **60–61%**, compared with **91.7% for B**. Growth coverage is closer to nominal for A and C, while B reaches 93.9%. Full process-parameter uncertainty, centering and boundary estimation warrant explicit investigation. Successful numerical integration establishes calculation accuracy; the repeated simulations assess statistical calibration.
+
+## Numerical checks and reproducibility
+
+All 600 production fits supplied finite, numerically validated results. Initial optimizer flags are retained separately from final checks. Twelve native fits required a deterministic rescue that maximizes the same exact scalar Gaussian marginal likelihood over nonnegative process variance, including zero. Every rescued fit selected zero variance. C uses deterministic starts, full-parameter refinement and covariance-space boundary checks; three fits needed an alternative regional Cholesky ordering for numerical conditioning.
+
+```{r}
+#| label: tbl-diagnostics
+#| tbl-cap: "Numerical diagnostics by pattern. Each pattern has 120 native single-series fits and 30 covariance fits. Initial optimizer and non-positive-definite Hessian flags may overlap. Rescues retain the same likelihood and are followed by final checks."
+knitr::kable(data.frame(Pattern=labels,
+  Flags=native_diag$initial_optimizer_flags,Hessian=native_diag$initial_nonPD_Hessian,
+  Rescue=native_diag$exact_likelihood_rescues,Order=joint_diag$alternate_region_order,
+  Ranks=paste(joint_diag$rank0,joint_diag$rank1,joint_diag$rank2,joint_diag$rank3,sep=" / ")),
+  row.names=FALSE,col.names=c("Pattern","Native optimizer flags","Native non-PD Hessians",
+    "Native exact rescues","C alternate ordering","C ranks 0 / 1 / 2 / 3"))
+```
+
+Every fitted process covariance has rank below three (@tbl-diagnostics). Reduced rank is permitted by the model and differs from a failed optimizer. It also calls for careful treatment of parameter uncertainty at the boundary [@self1987boundary]. The maximum discrepancy between C's filtered marginal likelihood and an independent batch Gaussian calculation is $8.2\times10^{-11}$. All **16,920** conditional interval evaluations passed their numerical tolerances. Independent validation reproduced annual errors, replicate summaries, paired intervals and all 5,000 bootstrap resamples.
+
+The [reproduction guide](README.md) records run order, seeds and validation files. [Annual total estimates](output/total_annual.csv), [regional estimates](output/regional_annual.csv), [paired total differences](output/paired_differences.csv), [paired regional differences](output/paired_regional_differences.csv) and [replicate scores](output/replicate_total.csv) retain the calculation trail. Earlier scenario results remain available as illustrative examples.
+
+## Conclusions and next tests
+
+**Direct aggregation gives the strongest average total-biomass performance under these four tested patterns and conventions.** Its advantage is largest for constant totals, including redistribution among regions. A and B perform similarly under depletion and growth, and their adverse-performance ranking remains unresolved at 30 realizations. Regional estimation is a separate requirement because B supplies the total alone.
+
+**Unrestricted covariance provides regional gains together with a measurable stability cost.** C improves regional RMSPE in all three changing patterns and reduces redistribution total RMSPE by 0.72 percentage points. It increases apparent change in stable regions, performs worse than A for total RMSPE in the other three patterns, and gives poor conditional coverage under redistribution. These findings support testing regularized or biologically structured covariance before adopting an unrestricted matrix as a broadly robust default.
+
+**Sustained growth challenges all three current estimators.** Mean terminal underestimation of 13–15% persists across realizations. A trend or explicit production formulation deserves comparison with the shared zero-drift random walk.
+
+**Observation centering is central to the ranking.** The generator in @eq-observations has $E[\log I]=\log B-\sigma^2/2$, whereas @eq-fitted-model centers $\log I$ at the fitted log state. With regional CV 0.30, the reference multiplicative shift is
+
+$$
+\exp(-\sigma^2/2)-1=(1+0.30^2)^{-1/2}-1=-0.04217.
+$$ {#eq-centering}
+
+That approximately −4.2% shift is consistent with observed mean regional errors. Aggregation reduces effective CV and the corresponding centering shift, so B's advantage combines aggregation and smoothing with a smaller centering mismatch. The sum-of-lognormals approximation adds another difference. A matched-centering comparison is required to isolate spatial process assumptions.
+
+The next experiment should cross matched observation centering with covariance structure, trend assumptions and realistic survey uncertainty. It should also vary biological trajectories, movement timing, regional survey precision and correlated observation errors. Full-uncertainty intervals need evaluation alongside point accuracy. These extensions follow directly from the current findings and retain the research focus: identifying estimation assumptions that remain reliable across plausible, unknown biological patterns.
+
+## References
+
+::: {#refs}
+:::

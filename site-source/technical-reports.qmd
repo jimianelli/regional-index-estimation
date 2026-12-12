@@ -1,0 +1,35 @@
+---
+title: "Supporting technical reports"
+lang: en
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+lightbox: true
+---
+
+[Return to the management report](management_report/report.html)
+
+## Repeated comparisons
+
+- [Full 30-simulation report](scenarios/replicated_30/report.html): equations, paired comparisons, uncertainty checks and numerical diagnostics across four biological patterns.
+- [Concise robustness comparison](scenarios/robustness/report.html): accuracy across patterns and uncertainty in the rankings.
+- [Reproduction guide](scenarios/replicated_30/README.html): inputs, scripts, saved results and validation records.
+
+## Biological scenarios
+
+- [Stable biomass](report.html): the original baseline illustration.
+- [Redistribution and covariance appendix](scenarios/west_to_east_50pct_2000_2010/report.html): Western-to-Eastern transfer, equations and readable RTMB code.
+- [Regional fishing depletion](scenarios/fishing_depletion_west_high_central_mid_east_zero/report.html): declining West and Central, with stable East.
+- [Regional growth](scenarios/recruitment_growth_west_constant_central_east_increasing/report.html): stable West, with growing Central and East.
+- [Scenario overview](scenarios/index.html): assumptions and connections among the four patterns.
+
+The individual scenario plots retain their original illustrative realization. The repeated comparison supplies the 30-history performance results.
+
+## Stock-based examples
+
+- **Longnose skate:** [management interpretation](management_report/report.html#sec-longnose) and [technical reproduction guide](scenarios/longnose_skate_irregular/README.html). Unequal regional biomass scales and irregular survey years.
+- **Sablefish:** [management interpretation](management_report/report.html#sec-sablefish) and [technical reproduction guide](scenarios/sablefish_ai_ebs_goa/README.html). Staggered AI, EBS and GOA longline surveys, with relative population numbers as the estimated quantity.
+
+Both examples treat source-model predictions as fixed test histories. Their biological interpretation and limits are explained in the management report.

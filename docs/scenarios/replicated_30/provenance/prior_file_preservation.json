@@ -1,0 +1,27 @@
+{
+  "checked": 316,
+  "unchanged": 297,
+  "authorized_document_changes": [
+    "README.md",
+    "report.html",
+    "report.qmd",
+    "scenarios/fishing_depletion_west_high_central_mid_east_zero/README.md",
+    "scenarios/fishing_depletion_west_high_central_mid_east_zero/report.html",
+    "scenarios/fishing_depletion_west_high_central_mid_east_zero/report.qmd",
+    "scenarios/index.html",
+    "scenarios/index.qmd",
+    "scenarios/recruitment_growth_west_constant_central_east_increasing/README.md",
+    "scenarios/recruitment_growth_west_constant_central_east_increasing/report.html",
+    "scenarios/recruitment_growth_west_constant_central_east_increasing/report.qmd",
+    "scenarios/robustness/README.md",
+    "scenarios/robustness/report.html",
+    "scenarios/robustness/report.qmd",
+    "scenarios/west_to_east_50pct_2000_2010/README.md",
+    "scenarios/west_to_east_50pct_2000_2010/appendix_covariance/appendix.qmd",
+    "scenarios/west_to_east_50pct_2000_2010/report.html",
+    "scenarios/west_to_east_50pct_2000_2010/report.qmd",
+    "study-outline.md"
+  ],
+  "protected_numerical_files_unchanged": 297,
+  "passed": true
+}

@@ -1,0 +1,25 @@
+---
+lang: en
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+lightbox: true
+---
+
+# Native REMA simulation provenance: scenario 4
+
+This isolated scenario uses one realization of three annual regional biomass indices (1980–2026), with common random numbers taken exactly from baseline replicate 1, seed 20260918. The original prior-file snapshot is retained in `prior_scenario_hashes.csv`. Numerical files and model-fitting code remain protected; authorized suite-wide edits to `.qmd`, `.html`, `README.md`, and `study-outline.md` are excluded from the preservation test. Explicitly listed historical validation scripts and outputs are also allowed to change so their checks recognize the authorized prose revisions.
+
+Each region begins at relative biomass 1. Before and through the 2000 survey, gross recruitment biomass input and fishing mortality both have rate log(2)/10 per year. Somatic growth and natural losses balance, and movement is zero. After the 2000 survey, Western biomass retains that balance, Central biomass doubles every 20 years, and Eastern biomass doubles every 10 years. The configured net growth rates g are zero, log(2)/20, and log(2)/10, respectively. Relative to the common baseline f0, changed fishing mortality F = f0 − g/2 and recruitment rate r = f0 + g/2 assign half of positive net growth to reduced fishing and half to increased recruitment input. Rates are stylized instantaneous biomass rates; recruitment is a gross addition per unit current biomass, rather than an age-structured recruitment process.
+
+The truth is B(t) = exp(g * max(0, min(t,2026) − 2000)). Annual surveys represent the endpoints of the preceding intervals, so 2001 is the first changed observation. Integrated biomass over each interval is J = B_previous * expm1(g)/g, with its continuous limit J = B_previous when g is zero. Catch equals F*J, recruitment input equals r*J, and B_current − B_previous equals recruitment input minus catch. The first year uses a balanced one-year prehistory. Before 2001 all regions have positive, equal catch and recruitment amounts; after 2000 the Western amounts remain balanced. Catch and recruitment columns describe the interval ending in each row's year. The configured rate columns give post-change rates, and `_active` columns give interval-specific rates. `growth_exposure_years` is the number of changed-rate intervals; `fishing_exposure_years` is retained as its legacy compatibility alias. F and recruitment are operating-model truth; REMA fits use survey indices and supplied CVs.
+
+Regional observations use mean-unbiased lognormal sampling with CV 0.30 and exact baseline normal deviates matched by year and area. For summed observations, generating variances are added before computing the annual aggregate CV as sqrt(sum(variance))/sum(true biomass). This oracle moment CV supports a controlled comparison. Generating standard error and observed-index-times-CV reporting standard error remain separate columns.
+
+Installed rema 1.2.0 supplies exactly four fits: three independent regional fits (method A, subsequently summed) and one fit to annual summed observations (method B). They retain process starting SD 0.10, zero drift, no process penalty, fixed extra CV 1e-7, and n.newton = 0. The package's log-centered observation likelihood is retained, including the documented mismatch with arithmetic-mean-unbiased lognormal generation. Annual errors use that year's true total. RTMB 1.9 is available for the separately fitted covariance method C.
+
+Conditional 90% state intervals hold each fitted process SD fixed. Regional states are reconstructed by exact linear-Gaussian filtering and smoothing. Method A uses equal-tailed quantiles of the sum of three independent conditional lognormals; method B exponentiates scalar conditional Gaussian quantiles. The retained positive Western process SD is near its boundary. Intervals quantify conditional state uncertainty; repeated simulations and process-parameter uncertainty calculations are needed for coverage assessment.
+
+Reproduce native results from this scenario directory with `Rscript R/run_simulation.R`, then `Rscript R/compute_intervals.R`, then `Rscript R/verify_scenario.R`. Validation independently checks recursive recruitment/catch balance, constant Western biomass, increasing Central/Eastern and total biomass, paired observation noise, exact fit inputs, year-specific errors, diagnostic flags, Gaussian states in a cosine precision basis, and interval endpoints by an independent 80-node quadrature. It verifies all prior-study file hashes outside the explicitly scoped editorial and validation-maintenance paths. Saved logs record all completed checks and fitted diagnostics.

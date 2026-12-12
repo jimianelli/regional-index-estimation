@@ -1,0 +1,5 @@
+"start","nll","convergence","message","max_abs_gradient","selected"
+"isotropic",56.4633812737725,0,"relative convergence (4)",4.00176354844461e-05,TRUE
+"native_diagonal",56.4633812737829,0,"relative convergence (4)",0.000175424837218774,FALSE
+"west_east_-0.5",56.4633812737736,0,"relative convergence (4)",5.41969104397038e-05,FALSE
+"west_east_-0.9",56.4633812737727,0,"relative convergence (4)",3.30484978719663e-05,FALSE

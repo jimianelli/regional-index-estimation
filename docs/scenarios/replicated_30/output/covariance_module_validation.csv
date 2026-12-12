@@ -1,0 +1,31 @@
+"check","value","tolerance","passed"
+"west_to_east_50pct_2000_2010 valid fit failure",0,0,TRUE
+"west_to_east_50pct_2000_2010 previous example nll difference",7.17648163117701e-13,1e-07,TRUE
+"west_to_east_50pct_2000_2010 previous example smoothed state difference",6.79541081460844e-08,1e-06,TRUE
+"west_to_east_50pct_2000_2010 previous example covariance difference",7.01951424417202e-09,1e-07,TRUE
+"west_to_east_50pct_2000_2010 native diagonal likelihood difference",1.42720750773151e-08,1e-06,TRUE
+"west_to_east_50pct_2000_2010 native diagonal smoothed state difference",8.52096171399808e-15,1e-08,TRUE
+"fishing_depletion_west_high_central_mid_east_zero valid fit failure",0,0,TRUE
+"fishing_depletion_west_high_central_mid_east_zero previous example nll difference",6.03961325396085e-13,1e-07,TRUE
+"fishing_depletion_west_high_central_mid_east_zero previous example smoothed state difference",1.30118666924472e-07,1e-06,TRUE
+"fishing_depletion_west_high_central_mid_east_zero previous example covariance difference",2.14749701701877e-09,1e-07,TRUE
+"fishing_depletion_west_high_central_mid_east_zero native diagonal likelihood difference",5.99887357566331e-08,1e-06,TRUE
+"fishing_depletion_west_high_central_mid_east_zero native diagonal smoothed state difference",5.30825383648903e-15,1e-08,TRUE
+"recruitment_growth_west_constant_central_east_increasing valid fit failure",0,0,TRUE
+"recruitment_growth_west_constant_central_east_increasing previous example nll difference",1.4210854715202e-14,1e-07,TRUE
+"recruitment_growth_west_constant_central_east_increasing previous example smoothed state difference",9.95318411023405e-13,1e-06,TRUE
+"recruitment_growth_west_constant_central_east_increasing previous example covariance difference",7.15330572553796e-14,1e-07,TRUE
+"recruitment_growth_west_constant_central_east_increasing native diagonal likelihood difference",2.07024470455508e-07,1e-06,TRUE
+"recruitment_growth_west_constant_central_east_increasing native diagonal smoothed state difference",6.7237881928861e-15,1e-08,TRUE
+"independent covariance score directional derivative relative error",4.31797317844717e-09,1e-05,TRUE
+"zero covariance constant-state mean analytic difference",1.39194211712379e-14,1e-08,TRUE
+"zero covariance constant-state variance analytic difference",1.82145964977565e-17,1e-10,TRUE
+"120-case optimizer stress invalid fits",0,0,TRUE
+"120-case independent batch nll maximum error",8.04121214059705e-11,1e-06,TRUE
+"120-case independent batch state maximum error",4.34097202628436e-14,1e-07,TRUE
+"120-case independent batch covariance maximum error",5.23886489744996e-16,1e-09,TRUE
+"120-case projected Cholesky gradient maximum",5.84674120923667e-08,1e-04,TRUE
+"120-case covariance null-space score violation",0,0.001,TRUE
+"120-case full covariance score negative eigenvalue",2.53758985617725e-07,0.001,TRUE
+"120-case covariance score times Q maximum norm",6.94091205540176e-09,1e-04,TRUE
+"unchanged core hash mismatch",0,0,TRUE

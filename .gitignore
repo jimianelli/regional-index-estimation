@@ -1,0 +1,14 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
+.build/
+__pycache__/
+*.log
+# Full model caches and original source binaries stay in the study archive.
+*.rds
+*.RDS
+# Small, explicitly linked result downloads in the reading package.
+!docs/scenarios/west_to_east_50pct_2000_2010/appendix_covariance/output/correlated_rema_fit.rds
+!docs/scenarios/replicated_30/output/robustness_bootstrap.rds

@@ -1,0 +1,20 @@
+Conditional 90% pointwise joint total-biomass intervals: PASS
+No simulations, optimization, or model refitting.
+Fitted process covariance Q is held fixed; all posterior state covariance terms are retained.
+Equal-tailed quantiles of the sum of three correlated conditional lognormals.
+Intervals are pointwise state intervals, not movement contrasts or simultaneous bands.
+Process-covariance estimation uncertainty is omitted, including uncertainty at a covariance boundary.
+Truth containment in this single realization is not empirical coverage.
+Maximum 40-vs-60-node endpoint difference: 1.24906928356e-07
+Maximum 60-vs-100-node endpoint difference: 1.00206065667e-10
+Maximum alternative-conditioning endpoint difference: 2.27390964946e-07
+Maximum CDF residual at 5th/95th percentiles: 2.21830193103e-12
+Maximum mean error against analytic correlated-lognormal moment: 2.53130849615e-14
+Maximum SD error against analytic correlated-lognormal moment: 2.91100477057e-13
+Truth enclosed in 43 of 47 displayed years.
+All input data, saved fits, native totals and native interval files have unchanged hashes.
+Terminal year:
+ year                   method estimate  lower90 upper90    truth
+ 2026 C: joint covariance REMA 1.645149 1.477058 1.84311 1.571065
+ truth_inside90
+           TRUE

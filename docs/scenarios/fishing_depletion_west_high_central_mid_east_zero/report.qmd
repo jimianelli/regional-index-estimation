@@ -1,0 +1,211 @@
+---
+title: "Scenario 3: regional fishing depletion"
+subtitle: "Western fishing highest · Central intermediate · Eastern fishing zero"
+date: "2026-09-19"
+language:
+  title-block-published: "Run date"
+bibliography: references.bib
+link-citations: true
+format:
+  html:
+    embed-resources: true
+    lightbox: true
+    theme: cosmo
+    toc: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+source("config.R")
+truth <- read.csv("data/truth.csv")
+combined <- read.csv("data/combined_observations.csv")
+tp <- read.csv("output/total_performance.csv")
+rp <- read.csv("output/regional_performance.csv")
+ro <- read.csv("output/regional_overall_performance.csv")
+changes <- read.csv("output/endpoint_changes.csv")
+native <- readRDS("output/results.rds")
+joint <- readRDS("appendix_covariance/output/correlated_rema_fit.rds")
+joint_bands <- read.csv("appendix_covariance/output/joint_total_intervals90.csv")
+native_bands <- read.csv("output/replicate_01_intervals90.csv")
+checks <- read.csv("appendix_covariance/output/independent_validation.csv")
+fmt <- function(x,digits=3) formatC(x,format="f",digits=digits)
+tv <- function(id,col) tp[match(id,tp$method_id),col]
+rv <- function(id,area_name,col) rp[rp$method_id==id & rp$area==area_name,col]
+ev <- function(id,area_name,col) changes[changes$method_id==id & changes$area==area_name,col]
+total_truth <- aggregate(biomass~year,truth,sum)
+last_truth <- tail(total_truth$biomass,1)
+total_changes <- subset(changes,area=="total")
+```
+
+[Estimation robustness across scenarios](../robustness/report.html) · [All four operating scenarios](../index.html) · [Constant-biomass baseline](../../report.html) · [West-to-east movement](../west_to_east_50pct_2000_2010/report.html) · [Recruitment and reduced-fishing growth](../recruitment_growth_west_constant_central_east_increasing/report.html)
+
+## Replicated evidence: 30 realizations per pattern {#sec-replicated-evidence}
+
+The current comparison uses **30 independent survey-error realizations for each of the four operating patterns**, with A, B and C fitted to every realization, including the constant-biomass baseline. Methods share observations within a realization, and scenarios share the same multiplicative error draws. The [replicated study](../replicated_30/report.html) supplies the current comparative conclusions; the figures and original numerical tables below retain the first illustrative realization.
+
+```{r}
+rep30_total <- subset(read.csv("../replicated_30/output/total_summary.csv"),scenario_id==3)
+rep30_regional <- subset(read.csv("../replicated_30/output/regional_summary.csv"),scenario_id==3)
+rep30_value <- function(method_id,metric_name,column="mean") {
+  rep30_total[rep30_total$method==method_id & rep30_total$metric==metric_name,column]
+}
+rep30_regional_value <- function(method_id,metric_name) {
+  rep30_regional$mean[rep30_regional$method==method_id & rep30_regional$metric==metric_name]
+}
+rep30_score <- subset(rep30_total,metric=="rmspe_pct")
+rep30_best <- rep30_score$method[which.min(rep30_score$mean)]
+```
+
+```{r}
+#| label: tbl-replicated-evidence
+#| tbl-cap: "Thirty-realization results for this operating pattern. Total percentage RMSE is calculated over 1980–2026 within each realization and then averaged. Monte Carlo intervals describe precision of the estimated mean across realizations. Coverage averages pointwise 90% conditional-band coverage over years within each realization; the independent unit is the realization."
+knitr::kable(data.frame(
+  Method=c("A: independent regional fits","B: summed-survey fit","C: covariance fit"),
+  `Mean total percentage RMSE`=sprintf("%.2f",vapply(c("A","B","C"),rep30_value,numeric(1),metric_name="rmspe_pct")),
+  `95% Monte Carlo interval`=vapply(c("A","B","C"),function(m) sprintf("%.2f–%.2f",rep30_value(m,"rmspe_pct","lower"),rep30_value(m,"rmspe_pct","upper")),character(1)),
+  `Mean terminal error (%)`=sprintf("%.2f",vapply(c("A","B","C"),rep30_value,numeric(1),metric_name="terminal_error_pct")),
+  `Conditional coverage (%)`=sprintf("%.1f",100*vapply(c("A","B","C"),rep30_value,numeric(1),metric_name="coverage")),
+  check.names=FALSE),row.names=FALSE)
+```
+
+Method **`r rep30_best`** has the lowest mean total percentage RMSE for this pattern (@tbl-replicated-evidence). The [paired method comparisons](../replicated_30/report.html) quantify uncertainty in the differences and compare adverse performance across all four truths. Regional percentage RMSE averages **`r sprintf("%.2f",rep30_regional_value("A","regional_rmspe_pct"))`% for A** and **`r sprintf("%.2f",rep30_regional_value("C","regional_rmspe_pct"))`% for C**; B estimates the total alone. These complementary measures keep regional reconstruction separate from total accuracy.
+
+**The depletion experiment leaves A and B closely matched on total reconstruction, while C has larger total error.** Mean total percentage RMSE is 6.27% for A, 6.15% for B and 6.89% for C. The paired A-minus-B difference is 0.12 percentage points (95% Monte Carlo interval −0.34–0.58), so these simulations give limited separation between A and B. C exceeds A by 0.62 points (0.33–0.90). C has a slightly smaller sample mean regional RMSE, but its mean absolute estimated change in the stable East is 11.04% of initial biomass, compared with 3.73% for A. The main tradeoff is modest regional improvement alongside poorer total reconstruction and more spurious change in the stable region.
+
+The replicated analysis retains the original likelihood and applies an exact Gaussian numerical rescue when native calculations become inaccurate near zero process variance. Original optimizer flags remain available. Conditional bands hold fitted process parameters fixed, so the empirical coverage above measures the performance of that conditional procedure. Conclusions apply to these four fixed truths, regional CV 0.30 and the stated observation conventions. Broader biological and survey conditions remain future tests.
+
+## Abstract of the original illustrative realization
+
+*The 30-realization comparison above supplies the current evidence about estimator performance. This abstract describes the original illustration retained below.*
+
+The research seeks estimation assumptions that remain reliable when the true regional biomass pattern is unknown. This scenario tests how regional-index methods reconstruct fishing-induced depletion. Western fishing mortality is twice the Central rate, Eastern fishing mortality is zero, and movement is zero. Fishing operates between annual surveys after 2000 through 2026, while recruitment, growth and natural losses balance. True total biomass falls from 3 to `r fmt(last_truth)`, a `r fmt(100*(1-last_truth/3),1)`% decline. The same saved survey-noise realization is used for independent regional REMA fits summed afterward (A), REMA fitted to summed observations (B), and a joint covariance extension in RTMB (C). All three estimates show declining total biomass. Across 1980–2026, total-biomass RMSE is `r fmt(tv("A","rmse"),4)`, `r fmt(tv("B","rmse"),4)` and `r fmt(tv("C","rmse"),4)` for A, B and C, respectively. Terminal relative errors are `r fmt(tv("A","terminal_error_pct"),1)`%, `r fmt(tv("B","terminal_error_pct"),1)`% and `r fmt(tv("C","terminal_error_pct"),1)`%. C recovers Central depletion more closely than A, while introducing an Eastern increase of `r fmt(rv("C","eastern","estimated_change"))` against constant truth. Its process covariance has rank `r joint$diagnostics$numerical_process_rank`. These results show a tradeoff between recovering regional declines and introducing apparent compensation elsewhere. A gives the smallest total-biomass RMSE and absolute terminal error in this realization. The cross-scenario comparison provides exploratory evidence about sensitivity to the underlying truth. The 30-realization comparison above now evaluates estimation error and conditional-band calibration within each fixed pattern. Further work will vary change severity, survey CV and mixed processes and include process-parameter uncertainty.
+
+## Operating hypothesis: fishing-driven depletion
+
+The central objective is to **identify estimation assumptions that remain reliable when the underlying biomass pattern is unknown**. This case compares estimator behavior under **regional depletion** with the constant-biomass baseline, **redistribution with conserved total biomass**, and **regional growth from reduced fishing and increased recruitment**. The [robustness comparison](../robustness/report.html) brings together the performance of independent regional fitting, survey aggregation and joint covariance fitting. The companion growth scenario holds Western biomass constant while Central and Eastern biomass increase, providing the increasing-total counterpart to this declining-total case. The rates below are explicit working assumptions for a stylized experiment. They describe relative biomass and hypothetical fishing intensity, with interpretation limited to this design.
+
+Let $B_{i,t}$ be regional biomass, initially 1, and $F_i$ the annual instantaneous fishing mortality rate. Define elapsed fishing exposure as
+
+$$
+a_t=\max\{0,\min(t,t_1)-t_0\},\qquad
+B_{i,t}=B_{i,0}\exp(-F_i a_t),\qquad
+S_t=\sum_i B_{i,t},
+$$ {#eq-fishing-truth}
+
+where $t_0=`r config$fishing_start`$ and $t_1=`r config$fishing_end`$. The 2000 survey precedes fishing, and the first affected observation is in 2001. Fishing is continuous within each annual interval. Its annual removal fraction is $1-\exp(-F_i)$, and catch between successive surveys is
+
+$$
+H_{i,t}=B_{i,t-1}\{1-\exp[-F_i(a_t-a_{t-1})]\}
+=B_{i,t-1}-B_{i,t}.
+$$ {#eq-fishing-catch}
+
+Movement is fixed at zero. Recruitment and somatic growth exactly balance natural mortality and other losses, leaving zero net non-fishing production. Under these assumptions, Eastern biomass stays at 1. **Highest fishing intensity refers to the mortality rate $F$; absolute catch also depends on the biomass remaining in each region.**
+
+```{r}
+#| label: tbl-design
+#| tbl-cap: "Editable fishing assumptions and resulting true regional biomass. Fishing mortality has units per year; biomass uses relative units."
+knitr::kable(data.frame(
+  Region=c("Western","Central","Eastern"),
+  `Fishing mortality F`=round(config$fishing_mortality,5),
+  `Annual removal (%)`=round(100*(-expm1(-config$fishing_mortality)),2),
+  `Biomass 2000`=rep(config$biomass_per_area,3),
+  `Biomass 2010`=vapply(config$areas,function(a) truth$biomass[truth$area==a & truth$year==2010],numeric(1)),
+  `Biomass 2026`=vapply(config$areas,function(a) truth$biomass[truth$area==a & truth$year==2026],numeric(1)),
+  check.names=FALSE),digits=4,row.names=FALSE)
+```
+
+Western and Central biomass have fishing-only half-lives of 10 and 20 years, respectively. The upper panels of @fig-depletion-estimates show the regional declines and constant Eastern truth; the lower panel shows their declining sum. The entire design is editable in [config.R](config.R), including rates and fishing years. These assumptions define the operating hypothesis; the estimation models receive the survey indices and their CVs.
+
+## Shared observations and estimation methods
+
+This run reuses baseline replicate 1's standard-normal observation errors, aligned by region and year, as in the movement scenario. There are **141 regional observations and 47 annual sums**, with regional CV 0.30 over 1980–2026. Surveys are independent and arithmetic-mean-unbiased lognormal:
+
+$$
+I_{i,t}=B_{i,t}\exp(\sigma z_{i,t}-\sigma^2/2),\qquad
+\sigma^2=\log(1+0.30^2),\qquad z_{i,t}\sim N(0,1).
+$$ {#eq-survey-generation}
+
+Method A fits the three regional indices independently using native REMA and sums their biomass estimates. Method B sums the same observations first and fits one native REMA series. Method C fits the regional indices jointly and estimates the covariance of annual log-biomass increments. Native **rema 1.2.0** uses the REMA framework [@sullivan2022rema] and TMB [@kristensen2016tmb]; the covariance extension uses **RTMB `r joint$diagnostics$RTMB_version`** [@kristensen2026rtmb].
+
+All three approaches use random-walk log biomass with zero expected annual increment. Under C, $\mathbf{x}_t=\mathbf{x}_{t-1}+\boldsymbol\eta_t$, with $\boldsymbol\eta_t\sim N(\mathbf{0},\mathbf{Q})$ and $\mathbf{Q}=\mathbf{L}\mathbf{L}^\top$. Thus the fitted process model represents the deterministic fishing declines through estimated state changes and process variability. The fitted covariance describes shared net changes; interpreting their biological cause requires the operating hypotheses. The [full covariance equations and explanatory appendix](../west_to_east_50pct_2000_2010/report.html#sec-covariance-appendix) and the [local RTMB model](appendix_covariance/correlated_rema_rtmb.R) specify the same likelihood, filtering and smoothing used here.
+
+The observation conventions also match the earlier examples. Native REMA and C center survey errors on the log scale; generation in @eq-survey-generation centers them on the arithmetic scale. This difference can affect biomass levels. B fits a lognormal approximation to the sum of lognormal observations, using the known generating variance
+
+$$
+\operatorname{Var}\!\left(\sum_i I_{i,t}\right)=\sum_i(0.30B_{i,t})^2,\qquad
+\mathrm{CV}_{\mathrm{sum},t}=\frac{\sqrt{\sum_i(0.30B_{i,t})^2}}{S_t}.
+$$ {#eq-sum-cv}
+
+This is an **oracle CV** based on the simulated truth. It rises from `r fmt(min(combined$rema_cv)*100,2)`% to `r fmt(max(combined$rema_cv)*100,2)`% as Eastern biomass becomes a larger share of the total. All fits retain the original unpenalized process likelihood and point convention: exponentiated regional log-state means, summed for A and C.
+
+## Regional and total reconstruction
+
+![Fishing-depletion scenario fitted to identical survey observations. Upper panels show Western, Central and Eastern biomass, their known truth and the independent regional (A) and joint covariance (C) fits. The lower panel compares total truth with A, summed-survey REMA (B), and C. Orange dashes and triangles identify A, blue dot-dashes and squares identify B, and purple solid lines and circles identify C. Shaded bands show conditional 90% pointwise intervals.](output/figures/depletion_estimation_comparison.png){#fig-depletion-estimates fig-alt="Three regional panels show Western and Central true biomass declining after 2000 while Eastern true biomass stays at one. Independent and joint covariance fits follow the declines, but the covariance fit introduces an Eastern increase. A lower panel compares all three fitted totals with true total declining from three to about 1.571 by 2026. Curves use distinct line patterns and marker shapes. Bands hold fitted process parameters fixed."}
+
+The Western panel of @fig-depletion-estimates shows both regional approaches following the steep decline. In the Central panel, A spreads the decline across time more strongly; C recovers more of the prescribed endpoint change. The Eastern panel exposes the tradeoff: A remains essentially flat, whereas C increases by **`r fmt(rv("C","eastern","estimated_change"),4)` from 2000 to 2026**, despite constant Eastern truth and zero movement. This false Eastern gain could be read as regional compensation if the operating hypothesis were unknown.
+
+The lower panel of @fig-depletion-estimates shows all three methods recovering a declining total. Their terminal estimates are **`r fmt(tv("A","terminal_estimate"),4)` for A**, **`r fmt(tv("B","terminal_estimate"),4)` for B**, and **`r fmt(tv("C","terminal_estimate"),4)` for C**, compared with truth **`r fmt(last_truth,4)`**. A has the smallest absolute terminal error and total RMSE in this realization (@tbl-total-performance).
+
+```{r}
+#| label: tbl-total-performance
+#| tbl-cap: "Total-biomass performance in the single saved realization. All-year RMSE covers 1980–2026; fishing-period RMSE covers 2001–2026. Containment counts use conditional 90% pointwise bands."
+knitr::kable(data.frame(
+  Method=tp$method_id,
+  `Mean relative error (%)`=round(tp$mean_relative_error_pct,2),
+  `All-year RMSE`=round(tp$rmse,4),
+  `Fishing-period RMSE`=round(tp$fishing_period_rmse,4),
+  `2026 estimate`=round(tp$terminal_estimate,4),
+  `2026 error (%)`=round(tp$terminal_error_pct,2),
+  `Truth inside band`=paste0(tp$years_containing_truth,"/",tp$years_evaluated),check.names=FALSE),row.names=FALSE)
+```
+
+## Does each method recover the depletion?
+
+![Endpoint changes and total-biomass errors. The upper panels compare true 2000–2026 changes with estimates for each region and for total biomass. B estimates the total only. The lower panel shows annual relative errors in total biomass, with zero marking agreement with truth. Colors, line patterns and marker shapes match Figure 1. Endpoint changes are point estimates.](output/figures/depletion_performance.png){#fig-depletion-performance fig-alt="Upper panels compare true and estimated changes from 2000 to 2026. Both regional methods recover most Western depletion; Central depletion is underestimated, more strongly by A. C introduces an Eastern increase of about 0.175 against zero true change. All three methods underestimate the total decline. The lower panel shows time-varying total relative error and distinguishes the methods with line patterns and shapes."}
+
+The upper panels of @fig-depletion-performance separate four checks. Western losses are **`r fmt(-ev("A","western","estimated_change"))` for A** and **`r fmt(-ev("C","western","estimated_change"))` for C**, against truth **`r fmt(-ev("A","western","true_change"))`**. Central losses are **`r fmt(-ev("A","central","estimated_change"))`** and **`r fmt(-ev("C","central","estimated_change"))`**, against truth **`r fmt(-ev("A","central","true_change"))`**. Eastern truth is constant; C's positive change is a reconstruction error. In the total panel, estimated losses are **`r paste(fmt(-total_changes$estimated_change),collapse=", ")` for A, B and C**, compared with a true loss of **`r fmt(-total_changes$true_change[1])`**. They recover **`r paste(fmt(100*total_changes$estimated_change/total_changes$true_change,1),collapse="%, ")`%** of the imposed total decline, respectively.
+
+The lower panel of @fig-depletion-performance shows why terminal agreement and whole-trajectory accuracy should be evaluated separately. The fits already place total biomass below truth at the onset of fishing: their 2000 estimates are `r paste(fmt(total_changes$estimate_start),collapse=", ")`, against truth 3. Smoothing uses surveys from both earlier and later years, so it can spread the estimated decline across the onset. A's close terminal estimate therefore coexists with an underestimated 2000–2026 decline.
+
+Across all region–year biomass estimates, pooled RMSE is `r fmt(ro$rmse[ro$method_id=="A"],4)` for A and `r fmt(ro$rmse[ro$method_id=="C"],4)` for C. During the fishing period it is `r fmt(ro$fishing_period_rmse[ro$method_id=="A"],4)` and `r fmt(ro$fishing_period_rmse[ro$method_id=="C"],4)`, respectively. C's small all-year regional improvement occurs alongside larger total error and the false Eastern increase shown in @fig-depletion-estimates and @fig-depletion-performance. Tracking each regional change makes that tradeoff visible.
+
+These are descriptive errors in one realization. The displayed bands describe biomass in individual years with fitted process parameters held fixed. Intervals for endpoint changes would additionally require cross-year covariance. The 30-realization study now estimates bias, RMSE distributions and conditional-band coverage with Monte Carlo uncertainty across independent realizations [@morris2019simulation].
+
+## Estimated covariance and diagnostics
+
+```{r}
+#| label: tbl-process-correlation
+#| tbl-cap: "Estimated correlations among annual log-biomass process increments under C, in Western, Central, Eastern order."
+knitr::kable(joint$correlation,digits=3,row.names=TRUE)
+```
+
+C estimates a Western–Central process correlation of **`r fmt(joint$correlation[1,2],3)`**, consistent with their shared direction of decline. Estimated Western–Eastern and Central–Eastern correlations are **`r fmt(joint$correlation[1,3],3)`** and **`r fmt(joint$correlation[2,3],3)`**, even though movement is zero by construction. In this zero-drift fitting model, covariance absorbs directional fishing trends and features of the noisy series. The results illustrate why process correlation and apparent regional compensation require evaluation against explicit movement, depletion and recruitment-growth hypotheses. Similar regional patterns can arise from different combinations of those processes; the operating scenarios provide known causes against which to evaluate reconstruction.
+
+The process covariance has numerical rank **`r joint$diagnostics$numerical_process_rank`**. Six predetermined covariance starts, including positive Western–Central and negative Western–Eastern associations, reach objective values within `r formatC(diff(range(joint$starts$nll)),format="e",digits=1)`. The selected fit has optimizer code `r joint$diagnostics$convergence` and maximum projected gradient `r formatC(joint$diagnostics$max_abs_projected_gradient,format="e",digits=2)`. A rank-deficient covariance lies on the parameter boundary, where inference requires special care [@self1987boundary].
+
+```{r}
+#| label: tbl-native-diagnostics
+#| tbl-cap: "Native REMA fit diagnostics. Boundary and weak-variance flags are retained alongside optimizer status."
+d <- native$diagnostics
+knitr::kable(data.frame(Series=d$series,`Process SD`=formatC(d$process_sd,format="g",digits=5),
+  `Optimizer code`=d$convergence,`Max gradient`=formatC(d$max_abs_gradient,format="e",digits=1),
+  `PD Hessian`=d$sdreport_pdHess,Status=d$status,check.names=FALSE),row.names=FALSE)
+```
+
+All four native optimizers return code zero. The Eastern process SD is close to zero and receives a near-boundary flag. The bands in @fig-depletion-estimates retain exact conditional Gaussian state uncertainty at the saved process estimates. A and C propagate those states through their independent or correlated lognormal sums; B exponentiates Gaussian limits. Their total bands contain the year-specific truth in **`r tv("A","years_containing_truth")`**, **`r tv("B","years_containing_truth")`** and **`r tv("C","years_containing_truth")` of 47 years**, respectively. These counts summarize correlated annual estimates within this run. Process-parameter uncertainty remains an additional component for later evaluation.
+
+## Reproduction and the four-scenario comparison
+
+This is the third of four operating scenarios. It adds fishing-driven depletion to the constant-biomass baseline and west-to-east redistribution example while retaining the survey years, regional CV, saved observation errors, REMA conventions and joint-covariance model. [Scenario 4](../recruitment_growth_west_constant_central_east_increasing/report.html) supplies the increasing-total counterpart: Western biomass remains constant, while reduced fishing and increased recruitment raise Central and Eastern biomass. The existing numerical inputs, fitted results and figures are retained; report text and navigation now describe the full study. The original preservation manifests document earlier file versions. Current checks explicitly allow the named prose and validator revisions and verify the protected numerical assets against their original hashes. The native and covariance checks have been rerun successfully. The [cross-scenario comparison](../robustness/report.html) assesses total and regional accuracy and conditional uncertainty using 30 paired realizations for each operating pattern. Future experiments will vary change severity, survey CV and mixtures of movement, depletion and recruitment to assess wider robustness. Identifying biological causes is a separate task requiring process information.
+
+The [README](README.md) gives the complete execution order. The [simulation and native fitting script](R/run_simulation.R), [native validation](output/scenario_validation.txt), [covariance validation](appendix_covariance/output/independent_validation.txt), and [joint-interval validation](appendix_covariance/output/joint_interval_validation.txt) document the calculations. All `r sum(checks$passed)` independent covariance checks passed. The model, data, tables and figures are saved separately; rendering this report reads those products.
+
+Download [Figure 1 PNG](output/figures/depletion_estimation_comparison.png), [Figure 1 PDF](output/figures/depletion_estimation_comparison.pdf), [Figure 2 PNG](output/figures/depletion_performance.png), and [Figure 2 PDF](output/figures/depletion_performance.pdf). Editable plotting and summaries are in [make_figures.R](R/make_figures.R) and [summarize_results.R](R/summarize_results.R). The [total performance](output/total_performance.csv), [regional performance](output/regional_performance.csv), and [endpoint changes](output/endpoint_changes.csv) tables retain full numerical precision.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,14 @@
+name: Validate publication
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  links-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published links, references and file scope
+        run: python3 scripts/validate_site.py

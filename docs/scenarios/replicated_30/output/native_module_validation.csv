@@ -1,0 +1,13 @@
+"scenario","series","point_max_error","objective_error","conditional_state_max_error","zero_process_closed_form_max_error","convergence_same","pd_hessian_same","passed"
+"baseline","western",0,0,7.63278329429795e-17,6.2450045135165e-17,TRUE,TRUE,TRUE
+"baseline","central",0,0,4.85722573273506e-17,4.85722573273506e-17,TRUE,TRUE,TRUE
+"baseline","eastern",0,0,4.85722573273506e-17,5.55111512312578e-17,TRUE,TRUE,TRUE
+"baseline","combined",0,0,2.22044604925031e-16,6.66133814775094e-16,TRUE,TRUE,TRUE
+"depletion","western",0,0,6.38378239159465e-16,3.33066907387547e-16,TRUE,TRUE,TRUE
+"depletion","central",0,0,2.18575157973078e-16,2.77555756156289e-16,TRUE,TRUE,TRUE
+"depletion","eastern",0,0,4.85722573273506e-17,5.55111512312578e-17,TRUE,TRUE,TRUE
+"depletion","combined",0,0,6.66133814775094e-16,1.11022302462516e-16,TRUE,TRUE,TRUE
+"growth","western",0,0,7.63278329429795e-17,6.2450045135165e-17,TRUE,TRUE,TRUE
+"growth","central",0,0,2.4980018054066e-16,1.11022302462516e-16,TRUE,TRUE,TRUE
+"growth","eastern",0,0,2.22044604925031e-16,4.44089209850063e-16,TRUE,TRUE,TRUE
+"growth","combined",0,0,6.66133814775094e-16,4.44089209850063e-16,TRUE,TRUE,TRUE

@@ -1,0 +1,28 @@
+---
+title: "Regional index estimation"
+subtitle: "Evidence for robust spatial estimation in fisheries management"
+lang: en
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+lightbox: true
+---
+
+## Start with the management report
+
+[**Read: When regional biomass changes**](management_report/report.html){.btn .btn-primary .btn-lg}
+
+The report compares separate regional fits, combined survey fits and a covariance extension of REMA. It brings together four biological scenarios, a Longnose skate example and an AI–EBS–GOA sablefish example, with 30 simulated survey histories per test.
+
+The question is which estimation assumptions remain reliable when movement, local depletion, recruitment and survey timing produce different regional trends.
+
+## Supporting material
+
+- [Technical reports and reproduction guides](technical-reports.html)
+- [Thirty-simulation comparison across four biological patterns](scenarios/replicated_30/report.html)
+- [Covariance equations and RTMB implementation](scenarios/west_to_east_50pct_2000_2010/report.html#sec-covariance-appendix)
+- [Longnose skate results](management_report/report.html#sec-longnose) and [sablefish results](management_report/report.html#sec-sablefish)
+- [Source documents](management_report/sources/index.html)
+
+*Working paper for discussion. Scientific content is dated September 2026; this sharing edition was published December 11, 2026. The simulations evaluate estimation under specified histories. Management consequences require further evaluation.*

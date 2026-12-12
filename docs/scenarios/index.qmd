@@ -1,0 +1,32 @@
+---
+title: "Regional-index simulation scenarios"
+subtitle: "Which estimation assumptions remain reliable when the true biomass pattern is unknown?"
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    lightbox: true
+---
+
+The central research objective is to **identify estimation assumptions that remain reliable when the true regional biomass pattern is unknown**. The completed comparison uses **30 independent realizations per pattern**, paired across constant biomass, redistribution, depletion and growth, and fits all three methods in every case. Start with the [30-realization results and conclusions](replicated_30/report.html). The original scenario pages retain their equations and illustrative figures. The [cross-scenario robustness comparison](robustness/report.html) brings the methods together to show where each set of assumptions performs well or poorly. The **operating scenario** specifies the true regional changes. The **estimation method** specifies how the shared survey observations are fitted. Their separation allows errors in regional and total biomass to be evaluated against known truth.
+
+Across the 30-realization experiment, summed-survey fitting (B) has the smallest equal-weight mean total percentage RMSE: **4.96%**, compared with **6.24% for A** and **6.36% for C**. A and B remain closely matched for the largest scenario-specific mean error. Covariance fitting improves redistribution relative to A, while stable-region errors and conditional undercoverage limit its broader advantage. These conclusions retain the current log-centering convention and oracle aggregate CV; matched-centering and estimated-CV sensitivities are priorities.
+
+| Operating scenario | True regional and total biomass | Replication and display | Report |
+|---|---|---|---|
+| 1. Constant biomass baseline | Western, Central, and Eastern biomass each remain at 1; total remains at 3. | 30 in the repeated comparison; this page retains the original five A/B fits and replicate-1 figure. | [Baseline report](../report.html) |
+| 2. West-to-east redistribution | During 2000–2010, Western biomass falls from 1 to 0.5 and Eastern biomass rises from 1 to 1.5; Central biomass remains at 1 and total remains at 3. | 30 in the repeated comparison; the scenario figure retains realization 1. | [Movement report](west_to_east_50pct_2000_2010/report.html) |
+| 3. Regional fishing depletion | Fishing after the 2000 survey reduces Western biomass fastest and Central biomass more slowly. Eastern biomass remains at 1; total declines from 3 to approximately 1.571 by 2026. Movement is zero. | 30 in the repeated comparison; the scenario figure retains realization 1. | [Fishing-depletion report](fishing_depletion_west_high_central_mid_east_zero/report.html) |
+| 4. Regional growth from reduced fishing and increased recruitment | After the 2000 survey, Western biomass remains at 1, Central biomass doubles every 20 years, and Eastern biomass doubles every 10 years. By 2026, biomass is approximately 1, 2.462 and 6.063, respectively, for a total of 9.525. Movement is zero. | 30 in the repeated comparison; the scenario figure retains realization 1. | [Regional-growth report](recruitment_growth_west_constant_central_east_increasing/report.html) |
+
+The study uses annual observations from 1980 through 2026 with regional sampling CV 0.30. Each case starts from the same regional biomass. Thirty independent normal-error vectors are paired across the four truths; the first five extend the original baseline draws exactly. Thus each estimator sees identical observations within a scenario, and the scenarios share their multiplicative survey noise.
+
+In scenario 3, recruitment, somatic growth and natural losses balance, so fishing determines the decline. Western and Central instantaneous fishing mortalities are log(2)/10 and log(2)/20 per year, respectively; Eastern fishing mortality is zero.
+
+Scenario 4 prescribes net annual growth rates of 0, log(2)/20 and log(2)/10 for Western, Central and Eastern biomass. Before the change, an effective recruitment biomass-input rate and fishing mortality both equal log(2)/10 per year in each region. After 2000, half of each positive net growth rate comes from lower fishing mortality and half from a higher recruitment biomass-input rate. Western rates retain their initial balance, and other background gains and losses balance throughout. This effective recruitment formulation represents biomass added per unit existing biomass, with the detailed age structure left for later experiments. The [growth report](recruitment_growth_west_constant_central_east_increasing/report.html) gives the equations and editable rates.
+
+The estimation methods are **A: fit regional indices separately, then sum estimates**, **B: sum regional observations, then fit the aggregate index**, and **C: joint covariance REMA**, which estimates covariance among annual regional log-biomass changes. The repeated study compares A, B and C under all four truths; the original baseline illustration retains its A/B fits. The covariance represents shared net changes. Distinguishing movement, fishing and recruitment as biological causes requires demographic or movement information in addition to the biomass trajectories.
+
+Robustness is evaluated across plausible truths and across the quantities needed from the estimates. Performance checks retain Western, Central, Eastern and total changes separately, together with whole-trajectory error, terminal error and conditional uncertainty. That separation exposes compensating regional errors that can disappear in a total. The cross-scenario display now summarizes 30 paired realizations per operating hypothesis. It reports expected proportional error, Monte Carlo uncertainty, empirical coverage of conditional bands and numerical diagnostics. Equal scenario weighting and the largest scenario-specific mean error provide distinct summaries of average and adverse performance. Varying change severity, survey CV and mixed biological processes remains necessary to assess robustness beyond this finite test set. Biomass reconstruction and identifying its biological cause remain separate inference goals.
+
+Editable source and reproduction instructions accompany the [baseline](../README.md), [redistribution](west_to_east_50pct_2000_2010/README.md), [depletion](fishing_depletion_west_high_central_mid_east_zero/README.md), and [growth](recruitment_growth_west_constant_central_east_increasing/README.md) reports.

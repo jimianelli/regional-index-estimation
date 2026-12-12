@@ -1,0 +1,438 @@
+{
+  "status": "passed",
+  "replicates": 30,
+  "historical_score_years": "1997-2025",
+  "reference_change_2022_2025_pct": [-38.040028118689, -51.933015114194, 18.01301929624],
+  "total_history": [
+    {
+      "method": "A",
+      "area": "total",
+      "period": "history",
+      "metric": "rmspe_pct",
+      "mean": 6.795583523349,
+      "mcse": 0.181748204655,
+      "lower": 6.423866707784,
+      "upper": 7.167300338914,
+      "n": 30,
+      "_row": "A.total.history.history.1.A.total"
+    },
+    {
+      "method": "A",
+      "area": "total",
+      "period": "history",
+      "metric": "bias_pct",
+      "mean": 1.35065901275,
+      "mcse": 0.1898179287423,
+      "lower": 0.9624377582778,
+      "upper": 1.738880267222,
+      "n": 30,
+      "_row": "A.total.history.history.1.A.total1"
+    },
+    {
+      "method": "B",
+      "area": "total",
+      "period": "history",
+      "metric": "rmspe_pct",
+      "mean": 7.870014957354,
+      "mcse": 0.1696394752258,
+      "lower": 7.523063274147,
+      "upper": 8.216966640562,
+      "n": 30,
+      "_row": "B.total.history.history.1.B.total"
+    },
+    {
+      "method": "B",
+      "area": "total",
+      "period": "history",
+      "metric": "bias_pct",
+      "mean": 0.2545874912322,
+      "mcse": 0.1928761710184,
+      "lower": -0.1398885709957,
+      "upper": 0.64906355346,
+      "n": 30,
+      "_row": "B.total.history.history.1.B.total1"
+    },
+    {
+      "method": "C",
+      "area": "total",
+      "period": "history",
+      "metric": "rmspe_pct",
+      "mean": 9.587301829046,
+      "mcse": 0.3881728451335,
+      "lower": 8.793399219908,
+      "upper": 10.381204438184,
+      "n": 30,
+      "_row": "C.total.history.history.1.C.total"
+    },
+    {
+      "method": "C",
+      "area": "total",
+      "period": "history",
+      "metric": "bias_pct",
+      "mean": 1.919843843746,
+      "mcse": 0.2102325428478,
+      "lower": 1.489870015373,
+      "upper": 2.34981767212,
+      "n": 30,
+      "_row": "C.total.history.history.1.C.total1"
+    }
+  ],
+  "total_terminal": [
+    {
+      "method": "A",
+      "area": "total",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 25.654475128259,
+      "mcse": 0.8288039708477,
+      "lower": 23.959380679564,
+      "upper": 27.349569576954,
+      "n": 30,
+      "_row": "A.total.terminal.terminal.1.A.total"
+    },
+    {
+      "method": "A",
+      "area": "total",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": 25.654475128259,
+      "mcse": 0.8288039708477,
+      "lower": 23.959380679564,
+      "upper": 27.349569576954,
+      "n": 30,
+      "_row": "A.total.terminal.terminal.1.A.total1"
+    },
+    {
+      "method": "B",
+      "area": "total",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 25.898284158507,
+      "mcse": 0.8572511284175,
+      "lower": 24.145008739916,
+      "upper": 27.651559577098,
+      "n": 30,
+      "_row": "B.total.terminal.terminal.1.B.total"
+    },
+    {
+      "method": "B",
+      "area": "total",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": 25.898284158507,
+      "mcse": 0.8572511284175,
+      "lower": 24.145008739916,
+      "upper": 27.651559577098,
+      "n": 30,
+      "_row": "B.total.terminal.terminal.1.B.total1"
+    },
+    {
+      "method": "C",
+      "area": "total",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 40.296506433979,
+      "mcse": 1.972605481055,
+      "lower": 36.262075231891,
+      "upper": 44.330937636067,
+      "n": 30,
+      "_row": "C.total.terminal.terminal.1.C.total"
+    },
+    {
+      "method": "C",
+      "area": "total",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": 40.296506433979,
+      "mcse": 1.972605481055,
+      "lower": 36.262075231891,
+      "upper": 44.330937636067,
+      "n": 30,
+      "_row": "C.total.terminal.terminal.1.C.total1"
+    }
+  ],
+  "regional_terminal": [
+    {
+      "method": "A",
+      "area": "AI",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 60.237991663107,
+      "mcse": 1.39837533597,
+      "lower": 57.377992975153,
+      "upper": 63.09799035106,
+      "n": 30,
+      "_row": "A.AI.terminal.terminal.1.A.AI"
+    },
+    {
+      "method": "A",
+      "area": "AI",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": 60.237991663107,
+      "mcse": 1.39837533597,
+      "lower": 57.377992975153,
+      "upper": 63.09799035106,
+      "n": 30,
+      "_row": "A.AI.terminal.terminal.1.A.AI1"
+    },
+    {
+      "method": "C",
+      "area": "AI",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 93.070460104158,
+      "mcse": 4.86440860513,
+      "lower": 83.1216274335,
+      "upper": 103.019292774816,
+      "n": 30,
+      "_row": "C.AI.terminal.terminal.1.C.AI"
+    },
+    {
+      "method": "C",
+      "area": "AI",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": 93.070460104158,
+      "mcse": 4.86440860513,
+      "lower": 83.1216274335,
+      "upper": 103.019292774816,
+      "n": 30,
+      "_row": "C.AI.terminal.terminal.1.C.AI1"
+    },
+    {
+      "method": "A",
+      "area": "EBS",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 85.356170593236,
+      "mcse": 3.158557395851,
+      "lower": 78.896195380865,
+      "upper": 91.816145805608,
+      "n": 30,
+      "_row": "A.EBS.terminal.terminal.1.A.EBS"
+    },
+    {
+      "method": "A",
+      "area": "EBS",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": 85.356170593236,
+      "mcse": 3.158557395851,
+      "lower": 78.896195380865,
+      "upper": 91.816145805608,
+      "n": 30,
+      "_row": "A.EBS.terminal.terminal.1.A.EBS1"
+    },
+    {
+      "method": "C",
+      "area": "EBS",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 133.932877994004,
+      "mcse": 4.767814546114,
+      "lower": 124.181602356101,
+      "upper": 143.684153631907,
+      "n": 30,
+      "_row": "C.EBS.terminal.terminal.1.C.EBS"
+    },
+    {
+      "method": "C",
+      "area": "EBS",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": 133.932877994004,
+      "mcse": 4.767814546114,
+      "lower": 124.181602356101,
+      "upper": 143.684153631907,
+      "n": 30,
+      "_row": "C.EBS.terminal.terminal.1.C.EBS1"
+    },
+    {
+      "method": "A",
+      "area": "GOA",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 4.323335540861,
+      "mcse": 0.475905950272,
+      "lower": 3.349998584497,
+      "upper": 5.296672497225,
+      "n": 30,
+      "_row": "A.GOA.terminal.terminal.1.A.GOA"
+    },
+    {
+      "method": "A",
+      "area": "GOA",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": -1.271493184589,
+      "mcse": 0.9029194604943,
+      "lower": -3.11817082965,
+      "upper": 0.5751844604727,
+      "n": 30,
+      "_row": "A.GOA.terminal.terminal.1.A.GOA1"
+    },
+    {
+      "method": "C",
+      "area": "GOA",
+      "period": "terminal",
+      "metric": "rmspe_pct",
+      "mean": 4.374693167596,
+      "mcse": 0.4813481932669,
+      "lower": 3.39022557454,
+      "upper": 5.359160760653,
+      "n": 30,
+      "_row": "C.GOA.terminal.terminal.1.C.GOA"
+    },
+    {
+      "method": "C",
+      "area": "GOA",
+      "period": "terminal",
+      "metric": "bias_pct",
+      "mean": -1.44188793366,
+      "mcse": 0.9055020689452,
+      "lower": -3.29384760608,
+      "upper": 0.4100717387587,
+      "n": 30,
+      "_row": "C.GOA.terminal.terminal.1.C.GOA1"
+    }
+  ],
+  "paired_history": [
+    {
+      "area": "AI",
+      "period": "history",
+      "contrast": "C minus A RMSPE (percentage points)",
+      "C_lower_count": 5,
+      "mean": 5.242620507197,
+      "mcse": 0.9761903957851,
+      "lower": 3.246086973372,
+      "upper": 7.239154041022,
+      "n": 30,
+      "_row": "AI.history"
+    },
+    {
+      "area": "EBS",
+      "period": "history",
+      "contrast": "C minus A RMSPE (percentage points)",
+      "C_lower_count": 1,
+      "mean": 7.391550830893,
+      "mcse": 0.792320384684,
+      "lower": 5.771073694071,
+      "upper": 9.012027967715,
+      "n": 30,
+      "_row": "EBS.history"
+    },
+    {
+      "area": "GOA",
+      "period": "history",
+      "contrast": "C minus A RMSPE (percentage points)",
+      "C_lower_count": 24,
+      "mean": -0.1553136033504,
+      "mcse": 0.05833033429757,
+      "lower": -0.2746125320913,
+      "upper": -0.0360146746095,
+      "n": 30,
+      "_row": "GOA.history"
+    },
+    {
+      "area": "total",
+      "period": "history",
+      "contrast": "C minus A RMSPE (percentage points)",
+      "C_lower_count": 1,
+      "mean": 2.791718305697,
+      "mcse": 0.2887136195894,
+      "lower": 2.201232652826,
+      "upper": 3.382203958569,
+      "n": 30,
+      "_row": "total.history"
+    }
+  ],
+  "coverage": [
+    {
+      "method": "A",
+      "period": "history",
+      "mean": 95.747126436782,
+      "mcse": 0.7874279226002,
+      "lower": 94.136655508437,
+      "upper": 97.357597365127,
+      "n": 30,
+      "_row": "A"
+    },
+    {
+      "method": "C",
+      "period": "history",
+      "mean": 89.080459770115,
+      "mcse": 0.8443819079454,
+      "lower": 87.353504862704,
+      "upper": 90.807414677526,
+      "n": 30,
+      "_row": "C"
+    },
+    {
+      "method": "A",
+      "period": "recent",
+      "mean": 93.030303030303,
+      "mcse": 1.489862092123,
+      "lower": 89.983192916803,
+      "upper": 96.077413143803,
+      "n": 30,
+      "_row": "A1"
+    },
+    {
+      "method": "C",
+      "period": "recent",
+      "mean": 83.333333333333,
+      "mcse": 1.313667066443,
+      "lower": 80.64658250915,
+      "upper": 86.020084157517,
+      "n": 30,
+      "_row": "C1"
+    },
+    {
+      "method": "A",
+      "period": "terminal",
+      "mean": 60,
+      "mcse": 9.097176522947,
+      "lower": 41.394184915555,
+      "upper": 78.605815084445,
+      "n": 30,
+      "_row": "A2"
+    },
+    {
+      "method": "C",
+      "period": "terminal",
+      "mean": 3.333333333333,
+      "mcse": 3.333333333333,
+      "lower": -3.484098807109,
+      "upper": 10.150765473776,
+      "n": 30,
+      "_row": "C2"
+    }
+  ],
+  "covariance_rank_counts": {
+    "2": 29,
+    "3": 1
+  },
+  "max_independent_nll_error": 2.84217094304e-14,
+  "max_terminal_filter_error": 0,
+  "max_optimized_start_spread": 2.159071208968,
+  "all_start_spread_explanation": "Includes the explicitly fixed Q=0 candidate, strongly rejected by the likelihood.",
+  "positive_GOA_gains": true,
+  "positive_terminal_updates": true,
+  "mean_terminal_update_pct": [
+    {
+      "area": "AI",
+      "update_pct": 20.651216069006
+    },
+    {
+      "area": "EBS",
+      "update_pct": 22.237787601185
+    },
+    {
+      "area": "GOA",
+      "update_pct": 12.53409209706
+    }
+  ],
+  "maximum_production_summary_difference": 8.526512829121e-14,
+  "caveats": ["Thirty paired replicates conditional on one source-model reference trajectory.", "Confidence limits above describe Monte Carlo precision, not real-world stock uncertainty.", "A and C interval coverage fixes fitted process parameters; B has point comparisons only.", "The illustrative trajectory is replicate 1, with aggregate conclusions based on all 30 replicates."]
+}

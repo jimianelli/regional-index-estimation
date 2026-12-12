@@ -1,0 +1,76 @@
+Independent covariance-aware REMA numerical validation
+
+Original manifests retained; 14 scenario and 126 prior files protected after explicit document/validator exceptions.
+                                                                   check
+                                    independent batch marginal nll error
+                           independent batch smoothed mean maximum error
+                  independent batch within-year covariance maximum error
+                        interior RTMB versus independent batch nll error
+                    interior RTMB gradient relative scaled maximum error
+                                               diagonal native nll error
+                             diagonal native smoothed mean maximum error
+                      diagonal posterior cross-region covariance maximum
+            correlated lognormal posterior mean quadrature maximum error
+        correlated lognormal posterior variance quadrature maximum error
+ correlated lognormal off-diagonal contribution quadrature maximum error
+                          boundary null-space negative directional score
+                                   boundary score times Q Frobenius norm
+           boundary smallest null-space perturbation negative nll change
+                       existing protected numerical file hash mismatches
+                          prior protected numerical file hash mismatches
+           value tolerance passed
+ 3.183231456e-12     1e-07   TRUE
+ 6.432354649e-15     1e-08   TRUE
+ 7.632783294e-17     1e-10   TRUE
+ 2.842170943e-14     1e-07   TRUE
+ 1.310131292e-09     1e-05   TRUE
+ 5.998873576e-08     1e-06   TRUE
+ 5.308253836e-15     1e-08   TRUE
+ 0.000000000e+00     1e-12   TRUE
+ 1.687538997e-14     1e-10   TRUE
+ 3.330669074e-16     1e-10   TRUE
+ 9.194034423e-17     1e-10   TRUE
+ 0.000000000e+00     1e-03   TRUE
+ 9.865918391e-07     1e-04   TRUE
+ 0.000000000e+00     1e-08   TRUE
+ 0.000000000e+00     0e+00   TRUE
+ 0.000000000e+00     0e+00   TRUE
+
+Covariance-space score G, with d nll = trace(G dQ):
+             [,1]         [,2]         [,3]
+[1,]  254.7712447 -527.0211020  269.0382899
+[2,] -527.0211020 1090.1984410 -556.5338232
+[3,]  269.0382899 -556.5338232  284.1047651
+Eigenvalues of G:
+[1]  1.629073978e+03  4.980097192e-04 -2.492839317e-05
+Null-space score eigenvalues (must be >= 0 at a PSD minimum):
+[1] 1629.073978
+Deterministic PSD covariance perturbations:
+ direction added_variance predicted_derivative    nll_increase
+    null_1          1e-07      1.629073978e+03 1.628912022e-04
+    null_1          1e-06      1.629073978e+03 1.627456406e-03
+    null_1          1e-05      1.629073978e+03 1.613140480e-02
+  active_1          1e-07     -2.410264672e-05 3.338129773e-11
+  active_1          1e-06     -2.410264672e-05 3.144315031e-09
+  active_1          1e-05     -2.410264672e-05 3.162487943e-07
+  active_2          1e-07      4.971839796e-04 2.207443117e-09
+  active_2          1e-06      4.971839796e-04 2.161417356e-07
+  active_2          1e-05      4.971839796e-04 2.141883375e-05
+ finite_difference_derivative
+              1.628912022e+03
+              1.627456406e+03
+              1.613140480e+03
+              3.338129773e-04
+              3.144315031e-03
+              3.162487943e-02
+              2.207443117e-02
+              2.161417356e-01
+              2.141883375e+00
+
+Protected scenario files: 14
+Protected baseline files: 126
+
+Fitted process covariance rank: 2
+Covariance-space scores and perturbations assess local first-order conditions.
+The fit is exploratory; boundary estimates require specialized parameter inference.
+State and total moments condition on fitted Q and known observation variances.

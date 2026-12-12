@@ -1,0 +1,23 @@
+"test","error","tolerance","pass"
+"All 16,920 total annual rows",0,0,TRUE
+"All 33,840 regional annual rows",0,0,TRUE
+"Unique total annual keys",0,0,TRUE
+"Unique regional annual keys",0,0,TRUE
+"All interval integrations valid",0,0,TRUE
+"Intervals condition on fitted process parameters",0,0,TRUE
+"Interval containment agrees with endpoints",0,0,TRUE
+"Total relative errors use annual truth",5.86197757002083e-13,1e-09,TRUE
+"Regional relative errors use annual regional truth",5.40012479177676e-13,1e-09,TRUE
+"A and C total points equal sums of regional points",3.90798504668055e-14,1e-09,TRUE
+"All replicate total metrics recomputed from annual rows",1.66089364483923e-13,1e-09,TRUE
+"All replicate regional and stable-region metrics recomputed",7.99360581541761e-13,1e-09,TRUE
+"total summary averages 30 replicate scores",4.9737991503207e-14,1e-09,TRUE
+"total MCSE uses 30 replicates, excluding serial-year pseudo-replication",3.5527136788005e-15,1e-09,TRUE
+"total Monte Carlo t or binary Wilson intervals",5.32907051820075e-14,1e-09,TRUE
+"regional summary averages 30 replicate scores",3.5527136788005e-14,1e-09,TRUE
+"regional MCSE uses 30 replicates, excluding serial-year pseudo-replication",1.86517468137026e-14,1e-09,TRUE
+"regional Monte Carlo t or binary Wilson intervals",8.5265128291212e-14,1e-09,TRUE
+"Paired mean differences, MCSE and lower-score counts",1.31006316905768e-14,1e-09,TRUE
+"Robustness scores average hypotheses or take maximum scenario mean",6.21724893790088e-15,1e-09,TRUE
+"All 5,000 paired whole-replicate bootstrap scores and percentile intervals",1.15463194561016e-14,1e-09,TRUE
+"Robustness contrast bounds retain pairing",4.2188474935756e-15,1e-09,TRUE

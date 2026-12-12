@@ -1,0 +1,6 @@
+PASS: 30 independent normal-error realizations, paired over all four scenarios.
+Original 5 baseline realizations reproduced exactly; 25 additional realizations extend the same RNG stream.
+First realization reproduces all four earlier observation datasets.
+Each saved biological truth checked against its defining equation.
+16920 regional observations,5640 annual sums,120 scenario-realization combinations.
+Oracle total CVs, lognormal centering and all biological assumptions retained.

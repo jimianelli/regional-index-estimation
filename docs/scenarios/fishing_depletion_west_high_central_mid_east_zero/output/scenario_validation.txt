@@ -1,0 +1,58 @@
+PASS: saved scenario inputs, four native fits, and conditional intervals validated.
+No additional data generation, fitting, or native point-estimate changes.
+141 area observations, 47 yearly sums, one realization, four paired native REMA fits.
+Truth: total 3 before fishing and 1.57106468702 in 2026; zero movement.
+Fishing F: western log(2)/10, central log(2)/20, eastern zero; 26 annual intervals after the 2000 survey.
+Regional truth and interval catches verified by recursive survival; biomass plus cumulative catch equals initial biomass.
+Exact reuse of baseline replicate-1 normal deviates by year/area; mean-unbiased lognormal generation.
+Known generating sum variance range 0.107292887455 to 0.27; sum CV range 0.173205080757 to 0.208492962114.
+Known generating SE and observation-times-CV reporting SE are separately retained.
+Conditional Gaussian means/variances independently verified in cosine precision basis.
+Saved positive fitted process SDs retained; no substitution of true zero process variance.
+A: independent sum-lognormal equal-tail quantiles; B: exponentiated Gaussian equal-tail quantiles.
+Maximum absolute 80-node CDF probability error at method-A interval endpoints: 2.02031447127e-12
+All 126 protected prior-file hashes unchanged; 14 explicitly authorized document/validation revisions excluded; original 140-file manifest retained.
+Truth containment describes this realization; repeated simulations are required to estimate coverage. Intervals condition on fitted process variance.
+                   method        mean_error mean_relative_error_pct
+   A: fit areas, then sum -0.07359573720746         -2.787098395694
+ B: sum surveys, then fit -0.00558175482961          0.285933903515
+           rmse minimum_estimate minimum_year maximum_estimate maximum_year
+ 0.152986853300    1.56549265155         2026    3.18725837344         1987
+ 0.156401866042    1.73248269385         2024    3.21909717792         1987
+  estimate2000  estimate2010 change2000to2010 change2000to2010_pct
+ 2.75110727301 2.14420728392  -0.606899989086       -22.0602080857
+ 2.67439783927 2.25849314159  -0.415904697681       -15.5513398782
+ terminal_truth terminal_estimate terminal_lower90 terminal_upper90
+  1.57106468702     1.56549265155    1.44638913441    1.71139861258
+  1.57106468702     1.73858971651    1.48558855767    2.03467789702
+ decline2000to2026 true_decline2000to2026 years_containing_truth
+    1.185614621463          1.42893531298                     46
+    0.935808122758          1.42893531298                     44
+ denominator_years   excluded_years
+                47             1999
+                47 1998, 1999, 2000
+   series        process_sd independent_gaussian_mean_max_error
+  central 7.25040248277e-02                   8.88178419700e-16
+ combined 5.09776158558e-02                   5.10702591328e-15
+  eastern 1.30044078476e-05                   8.32667268469e-17
+  western 1.51119256226e-01                   3.99680288865e-15
+ independent_gaussian_variance_max_error native_conditional_se_ratio_min
+                       4.85722573274e-17                   1.00001622985
+                       1.21430643318e-17                   1.00000032918
+                       6.50521303491e-18                   1.00000005280
+                       6.93889390391e-17                   1.00000020817
+ native_conditional_se_ratio_max
+                   1.08299119429
+                   1.05262457155
+                   1.00000006164
+                   1.04971930624
+   series convergence  max_abs_gradient sdreport_pdHess        process_sd
+  western           0 3.33486001431e-08            TRUE 1.51119256226e-01
+  central           0 1.82191178256e-10            TRUE 7.25040248277e-02
+  eastern           0 3.68239980238e-08            TRUE 1.30044078476e-05
+ combined           0 1.20359839283e-10            TRUE 5.09776158558e-02
+                            status
+                       regular fit
+                       regular fit
+ near-zero / weak process variance
+                       regular fit

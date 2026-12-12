@@ -1,0 +1,27 @@
+{
+  "verified_date": "2026-09-21",
+  "citation": "Cronin-Fine, L. 2026. Assessment of the Skates Stock Complex in the Gulf of Alaska. North Pacific Fishery Management Council, Anchorage, AK.",
+  "document_date": "September 2026",
+  "direct_source_url": "https://drive.google.com/file/d/1xF0wwPH9QOCBplQA2VrFb6wNGKh-PxZ0/view",
+  "catalog_url": "https://www.npfmc.org/library/safe-reports/",
+  "pdf_path": "management_report/sources/cronin_fine_2026_goa_skates.pdf",
+  "pdf_sha256": "9807890fe41252eccbc12f36126d2e91fb8f8a28a8a500168c3cae0b19f44908",
+  "transcription_path": "scenarios/longnose_skate_irregular/data/source_longnose.csv",
+  "transcription_sha256": "8af4f3e6e5c81021df13f48fa32aacd39dae68f6c0c216eabe140a22d0b494c4",
+  "table": "18-6",
+  "pdf_page": 18,
+  "units": "biomass (t)",
+  "verification_method": "Independent pdftotext -layout extraction of all table rows, with blank observed/CV cells restored, compared numerically to the previously transcribed source CSV.",
+  "region_year_rows": 117,
+  "fields_compared": 585,
+  "differing_fields": 0,
+  "differences": [],
+  "passed": true,
+  "source_nuances": [
+    "The table caption states 1990\u20132026, while its rows extend through 2028; simulation uses all 1990\u20132028 rows and separates 2026\u20132028 carry-forward years.",
+    "The Analytical approach describes region-specific REMA biomass shares multiplied by a separate GOA-wide REMA total to obtain regional predicted biomass.",
+    "Predicted source values are fixed simulation reference trajectories, rather than established biological truth.",
+    "Original source transcription and numerical model outputs were preserved."
+  ],
+  "document_status": "Pre-dissemination peer-review report, as stated on the title page; it is not an agency determination or policy."
+}

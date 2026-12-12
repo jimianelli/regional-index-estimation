@@ -1,0 +1,31 @@
+---
+title: "Source documents"
+lang: en
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+lightbox: true
+---
+
+These links lead to the original source documents. Citations and source status are described in the [management report](../report.html).
+
+## Council context
+
+- [October 7, 2025 spatial-apportionment motion](https://meetings.npfmc.org/CommentReview/DownloadFile?p=5c22a943-5e87-4fae-b02f-f41485b9a6ef.pdf&fileName=MOTION%20C5c%20Spatial%20Apportionment.pdf)
+- [October 2025 staff presentation](https://meetings.npfmc.org/CommentReview/DownloadFile?p=566b0428-cd22-4958-af37-c14c972e0ad1.pdf&fileName=PPT%20C5c%20Spatial%20Apportionments_AP.pdf)
+- [Illustrative Plan Team/SSC table for BRDs](https://meetings.npfmc.org/CommentReview/DownloadFile?p=9edee08d-706d-4170-b83a-843633ccb7fa.pdf&fileName=EXAMPLE%20BRD%20BSAI%20Final%20Table%201%20PT%20SSC%20.pdf)
+- [December 2025 SSC final report](https://meetings.npfmc.org/CommentReview/DownloadFile?fileName=SSC%20Report%20Dec%202025_FINAL.pdf&p=baa66237-f488-4187-8214-2a91fac7a6a1.pdf)
+
+## Longnose skate
+
+- [Cronin-Fine (2026), Assessment of the Skates Stock Complex in the Gulf of Alaska](https://drive.google.com/file/d/1xF0wwPH9QOCBplQA2VrFb6wNGKh-PxZ0/view): the supplied September 2026 peer-review assessment, including Table 18-6.
+- [NPFMC SAFE report library](https://www.npfmc.org/library/safe-reports/)
+
+## Sablefish
+
+- [Goethel and Cheng (2026), Appendix 3C: Fleets-as-Areas model development](https://drive.google.com/file/d/169QMsGIHThz0045pwlDTw0Ui8i4KQWC1/view)
+- [Cheng and Goethel (2026), Appendix 3D: Spatial stock assessment models](https://drive.google.com/file/d/1THLx-2Fz4Kec5p-IruDkmpc2GLh4CsgR/view)
+- [Archived source-model repository](https://github.com/dgoethel-noaa/2026_Sablefish_CIE/tree/53b7a353fcb618a87e2a31cba93e2ff64e5fab5c)
+
+The sablefish appendices are research models prepared for the 2026 Center for Independent Experts review. The simulation uses exact values from the three-region spatial model and retains its survey footprint.

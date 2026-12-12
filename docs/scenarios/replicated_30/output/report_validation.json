@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "errors": [],
+  "pages": [
+    {
+      "file": "scenarios/replicated_30/report.html",
+      "tables": 11,
+      "images": 3,
+      "lightboxes": 3,
+      "checked_local_links": 48
+    },
+    {
+      "file": "report.html",
+      "tables": 4,
+      "images": 1,
+      "lightboxes": 1,
+      "checked_local_links": 29
+    },
+    {
+      "file": "scenarios/index.html",
+      "tables": 1,
+      "images": 0,
+      "lightboxes": 0,
+      "checked_local_links": 11
+    },
+    {
+      "file": "scenarios/west_to_east_50pct_2000_2010/report.html",
+      "tables": 5,
+      "images": 3,
+      "lightboxes": 3,
+      "checked_local_links": 175
+    },
+    {
+      "file": "scenarios/fishing_depletion_west_high_central_mid_east_zero/report.html",
+      "tables": 5,
+      "images": 2,
+      "lightboxes": 2,
+      "checked_local_links": 54
+    },
+    {
+      "file": "scenarios/recruitment_growth_west_constant_central_east_increasing/report.html",
+      "tables": 5,
+      "images": 2,
+      "lightboxes": 2,
+      "checked_local_links": 54
+    },
+    {
+      "file": "scenarios/robustness/report.html",
+      "tables": 5,
+      "images": 1,
+      "lightboxes": 1,
+      "checked_local_links": 32
+    }
+  ],
+  "new_report_tables": 11,
+  "new_report_figures": 3,
+  "embedded_figures_match": true,
+  "prior_files_checked": 316,
+  "prior_files_unchanged": 297,
+  "authorized_prior_document_changes": 19
+}

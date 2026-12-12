@@ -1,0 +1,22 @@
+"test","error","tolerance","pass"
+"west_to_east_50pct_2000_2010 C versus saved regional conditioning",1.32795454632628e-08,1e-06,TRUE
+"west_to_east_50pct_2000_2010 all C integration flags",0,0,TRUE
+"west_to_east_50pct_2000_2010 A versus saved independent integration",7.0681238639736e-12,1e-06,TRUE
+"west_to_east_50pct_2000_2010 all A integration flags",0,0,TRUE
+"west_to_east_50pct_2000_2010 B versus exact saved lognormal",1.95399252334028e-14,1e-10,TRUE
+"fishing_depletion_west_high_central_mid_east_zero C versus saved regional conditioning",5.76649838990306e-12,1e-06,TRUE
+"fishing_depletion_west_high_central_mid_east_zero all C integration flags",0,0,TRUE
+"fishing_depletion_west_high_central_mid_east_zero A versus saved independent integration",6.49302833721777e-12,1e-06,TRUE
+"fishing_depletion_west_high_central_mid_east_zero all A integration flags",0,0,TRUE
+"fishing_depletion_west_high_central_mid_east_zero B versus exact saved lognormal",1.95399252334028e-14,1e-10,TRUE
+"recruitment_growth_west_constant_central_east_increasing C versus saved regional conditioning",1.41202605163926e-11,1e-06,TRUE
+"recruitment_growth_west_constant_central_east_increasing all C integration flags",0,0,TRUE
+"recruitment_growth_west_constant_central_east_increasing A versus saved independent integration",1.71720415664822e-11,1e-06,TRUE
+"recruitment_growth_west_constant_central_east_increasing all A integration flags",0,0,TRUE
+"recruitment_growth_west_constant_central_east_increasing B versus exact saved lognormal",7.105427357601e-14,1e-10,TRUE
+"Perfect positive correlation limit",1.58801860550284e-09,1e-07,TRUE
+"Opposing correlation convex-factor quantiles",2.12844852853777e-09,1e-07,TRUE
+"Opposing correlation CDF",4.18948209457426e-11,1e-07,TRUE
+"Adaptive fallback versus tighter independent integration",1.00715910056337e-08,2e-06,TRUE
+"Adaptive fallback flag",0,0,TRUE
+"Invalid covariance is flagged",0,0,TRUE

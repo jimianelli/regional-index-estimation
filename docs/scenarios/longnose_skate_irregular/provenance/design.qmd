@@ -1,0 +1,29 @@
+---
+lang: en
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+lightbox: true
+---
+
+# Longnose skate irregular-survey experiment
+
+This is a simulation calibrated to the table supplied by Jim Ianelli on 21 September 2026. The source screenshot and a readable transcription are retained in `data/`. Bibliographic metadata and units were absent from the initial excerpt, so the first report used **index units**.
+
+**Source identification, 21 September 2026:** the user subsequently supplied the citation and full assessment: Cronin-Fine, L. (2026), *Assessment of the Skates Stock Complex in the Gulf of Alaska*, North Pacific Fishery Management Council, Anchorage, AK; https://www.npfmc.org/library/safe-reports/. The September 2026 peer-review PDF at https://drive.google.com/file/d/1xF0wwPH9QOCBplQA2VrFb6wNGKh-PxZ0/view confirms Table 18-6 (PDF page 18) and biomass units of tonnes (t). All 585 numeric or missing fields match the supplied transcription. Active report and figure labels now use the confirmed units. The numerical inputs, simulations and fits are unchanged. The assessment's analytical approach uses regional REMA proportions scaled by a separate Gulf-wide REMA total for regional biomass and BRDs. The source table contains rows through 2028 despite its caption's 1990–2026 date range; the simulation retains all rows with explicit forecast labeling.
+
+The 39 annual predicted indices (1990–2028) define fixed generating trajectories for Western, Central and Eastern regions. These are estimates from the supplied table, rather than established biological truth. The 2026–2028 values repeat 2025 and define a flat projection benchmark. The source's 95% bounds are preserved for reference; they contribute neither additional observations nor another layer of simulation error.
+
+Thirty independent survey histories use seed 20260921. All regions are observed together in 1990, 1993, 1996, 1999, and every second year from 2003 through 2025. Each regional observation is independently lognormal with arithmetic mean equal to the supplied prediction and CV equal to that region's supplied observed CV for that year. Missing observations remain missing. There are 48 regional observations per history and 1,440 in the experiment.
+
+Separate regional fits (A), a fit to summed surveys (B), and covariance-linked regional fits (C) receive the same simulated observations. Annual zero-drift log random walks advance through every year; likelihood updates occur only at survey years. Three years after the final survey are forecasts. All annual process variances and the full covariance matrix are estimated from the 16 survey occasions. The diffuse initial prior is N(10, 10^6) for each log index. The earlier numerical extra CV of 10^-7 is retained.
+
+To maintain comparability with the earlier study, the fitted observation models center log observations on the log state. The generating surveys instead target the arithmetic mean. This mismatch can shift regional estimates downward, particularly where CVs are high. The implied lognormal median/mean ratio is 1/sqrt(1+CV^2), ranging approximately 0.81–0.96 in West, 0.96–1.00 in Central and 0.97–0.99 in East. Model ranking is conditional on this convention. A fully aligned-centering comparison remains a priority.
+
+The combined-survey CV uses the exact generating variance sqrt(sum((CV*true_index)^2))/sum(true_index), assuming independent regional sampling errors. It is therefore an oracle precision, as in the prior study; the distribution of the sum is approximated by a lognormal in fitting. The model-based generating trajectory is withheld from all likelihoods except this precision calculation. Native starting values for C may use fitted A process variances.
+
+Scores are computed separately for the 16 historical survey years, 20 historical gap years, the entire 1990–2025 history and three forecast years. Historical estimates use retrospective smoothing with all 16 surveys. Forecasts use data through 2025. Regional and total RMSPE are evaluated per replicate and averaged; paired differences use the same histories. Monte Carlo intervals describe finite-replication error, separate from conditional model intervals. Regional share errors are in percentage points and address estimation only, without specifying a BRD or fishing rule.
+
+Conditional 90% total intervals retain regional covariance and fix fitted process parameters, using the previously validated lognormal-sum integration code. Source-table bounds have a different level (95%) and interpretation. The fixed trajectory and observation design make this an additional case, without isolating the causal effect of survey gaps from different regional scales, trends or precision. No biological cause (movement, fishing or recruitment) is assigned to the supplied trends.

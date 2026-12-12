@@ -1,0 +1,12 @@
+"check","maximum_error","tolerance","passed"
+"Displayed actual regional survey cells: 57",0,0,TRUE
+"No displayed fabricated total-survey observations",0,0,TRUE
+"No simulated survey observations in unsurveyed 2024",0,0,TRUE
+"Carry-forward model appears in total panel only",0,0,TRUE
+"Exact illustrated observation calendar: AI",0,0,TRUE
+"Exact illustrated observation values: AI",0,1e-10,TRUE
+"Exact illustrated observation calendar: EBS",0,0,TRUE
+"Exact illustrated observation values: EBS",0,1e-10,TRUE
+"Exact illustrated observation calendar: GOA",0,0,TRUE
+"Exact illustrated observation values: GOA",0,1e-10,TRUE
+"Accuracy means and 95 percent Monte Carlo intervals match replicate scores",2.8421709430404e-13,1e-10,TRUE

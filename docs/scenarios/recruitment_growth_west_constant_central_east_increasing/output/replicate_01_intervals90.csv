@@ -1,0 +1,95 @@
+"replicate","year","method","estimate","lower90","upper90","truth","truth_inside90","interval_level","pointwise","process_variance_uncertainty","method_detail","quadrature_40_vs_60_max_difference"
+1,1980,"A: fit areas, then sum",3.17592475896344,2.79907170452248,3.67223751160858,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.54987134237672e-13
+1,1980,"B: sum surveys, then fit",3.03071300396733,2.52738569846644,3.63427763241284,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1981,"A: fit areas, then sum",3.20123707584459,2.85655098118413,3.64047731177805,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-15
+1,1981,"B: sum surveys, then fit",3.04981303858657,2.60386594811465,3.57213457054782,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1982,"A: fit areas, then sum",3.19014179015187,2.86447280069674,3.59920467751909,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",2.22044604925031e-15
+1,1982,"B: sum surveys, then fit",3.00761335297885,2.59100768151398,3.49120465583917,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1983,"A: fit areas, then sum",3.24320222391914,2.91799810270639,3.64939358917358,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.77635683940025e-15
+1,1983,"B: sum surveys, then fit",3.16396301732643,2.73451770361468,3.6608510384762,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1984,"A: fit areas, then sum",3.1200364031597,2.82086863329067,3.49096218552686,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-16
+1,1984,"B: sum surveys, then fit",3.16019508483408,2.73435406715123,3.65235544810559,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1985,"A: fit areas, then sum",3.03957497504492,2.75662884993912,3.38860227170315,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",3.5527136788005e-15
+1,1985,"B: sum surveys, then fit",3.28591383204607,2.84424899161134,3.79616191953531,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1986,"A: fit areas, then sum",2.99959559274815,2.72371956218009,3.33932297651853,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",2.66453525910038e-15
+1,1986,"B: sum surveys, then fit",3.29892114231993,2.85589592802422,3.81067131909617,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1987,"A: fit areas, then sum",2.98947074734098,2.71474449449959,3.32793206544094,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",4.44089209850063e-15
+1,1987,"B: sum surveys, then fit",3.35092961402119,2.90105612463615,3.87056602689218,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1988,"A: fit areas, then sum",2.89050360074966,2.63080200070302,3.20948151108471,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.33226762955019e-15
+1,1988,"B: sum surveys, then fit",3.17866206741749,2.75196067000336,3.6715250508382,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1989,"A: fit areas, then sum",2.85885962604603,2.60248563840995,3.17400075201738,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.33226762955019e-15
+1,1989,"B: sum surveys, then fit",3.16608443347381,2.74108678623156,3.6569767474113,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1990,"A: fit areas, then sum",2.85674591816202,2.60068924794124,3.17149399637246,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.77635683940025e-15
+1,1990,"B: sum surveys, then fit",3.16791202428884,2.74267434869912,3.65908063361364,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1991,"A: fit areas, then sum",2.84333484389065,2.58947716922959,3.1551773822043,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",4.88498130835069e-15
+1,1991,"B: sum surveys, then fit",3.18568936444557,2.75806722328499,3.67961180969843,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1992,"A: fit areas, then sum",2.86945163272591,2.61141608239997,3.18680880087832,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-16
+1,1992,"B: sum surveys, then fit",3.08205426818211,2.66834390142222,3.55990789154149,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1993,"A: fit areas, then sum",2.85548998971627,2.60033478987789,3.16886335828221,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",2.22044604925031e-15
+1,1993,"B: sum surveys, then fit",3.01072159655007,2.60658654125322,3.47751528233353,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1994,"A: fit areas, then sum",2.81698103543923,2.56757949715663,3.1228727472937,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",3.99680288865056e-15
+1,1994,"B: sum surveys, then fit",2.92424142390407,2.53171477271773,3.37762689439816,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1995,"A: fit areas, then sum",2.7800690545802,2.53605695202627,3.07897828114683,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",3.10862446895044e-15
+1,1995,"B: sum surveys, then fit",2.81297070551919,2.43537997350933,3.24910456527527,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1996,"A: fit areas, then sum",2.78599453733114,2.54056223905634,3.0869359241449,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.77635683940025e-15
+1,1996,"B: sum surveys, then fit",2.8514215722485,2.46866895226943,3.29351773764956,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1997,"A: fit areas, then sum",2.77355858087204,2.52793129462165,3.07540135834253,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.33226762955019e-15
+1,1997,"B: sum surveys, then fit",2.72227824999054,2.35685928142064,3.14435355932856,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1998,"A: fit areas, then sum",2.73694310722324,2.49730287492488,3.03083618823432,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.77635683940025e-15
+1,1998,"B: sum surveys, then fit",2.62675856728296,2.27415715421118,3.03402979781657,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,1999,"A: fit areas, then sum",2.7895619609286,2.5423735071238,3.09317976212315,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-16
+1,1999,"B: sum surveys, then fit",2.67243498630072,2.31368950262736,3.0868051862162,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2000,"A: fit areas, then sum",2.90693385648736,2.64289601167072,3.23219499692783,3,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",4.44089209850063e-15
+1,2000,"B: sum surveys, then fit",2.95057600855147,2.55445241627422,3.40812720831082,3,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2001,"A: fit areas, then sum",2.97161173951117,2.70037135329775,3.30545232449297,3.10703838637767,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",4.44089209850063e-16
+1,2001,"B: sum surveys, then fit",3.00312981096283,2.59983079735233,3.46899062457388,3.10703838637767,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2002,"A: fit areas, then sum",3.05556232761183,2.77244219887749,3.40456151151863,3.22047181753333,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",4.44089209850063e-16
+1,2002,"B: sum surveys, then fit",3.0468369950455,2.63741556667681,3.51981530391696,3.22047181753333,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2003,"A: fit areas, then sum",3.15934359848276,2.86166087316896,3.52684803513098,3.34071388541276,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.77635683940025e-15
+1,2003,"B: sum surveys, then fit",3.06021116777568,2.64859057967351,3.53580219730805,3.34071388541276,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2004,"A: fit areas, then sum",3.35187606461374,3.02573680155507,3.75588185236575,3.46820626576993,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",2.22044604925031e-15
+1,2004,"B: sum surveys, then fit",3.24526089742471,2.80816304092345,3.75039416831387,3.46820626576993,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2005,"A: fit areas, then sum",3.466046409387,3.12495686323903,3.8886405965976,3.60342067737582,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.33226762955019e-15
+1,2005,"B: sum surveys, then fit",3.39718084304211,2.93884118857676,3.92700283540035,3.60342067737582,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2006,"A: fit areas, then sum",3.54958294323188,3.19890437729712,3.98364316522943,3.74686097985531,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",3.10862446895044e-15
+1,2006,"B: sum surveys, then fit",3.52228366290868,3.04608984924776,4.07292063464812,3.74686097985531,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2007,"A: fit areas, then sum",3.66945745428633,3.30425559029105,4.12113190379808,3.89906542003173,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.77635683940025e-15
+1,2007,"B: sum surveys, then fit",3.76785310038402,3.25724465405445,4.35850496167126,3.89906542003173,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2008,"A: fit areas, then sum",3.76674305916491,3.38795319397755,4.23554872330192,4.06060903736514,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",4.44089209850063e-15
+1,2008,"B: sum surveys, then fit",3.84180829507642,3.31977260526233,4.44593432475526,4.06060903736514,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2009,"A: fit areas, then sum",4.15099567233497,3.70943831753134,4.70141174006911,4.23210623982801,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",6.21724893790088e-15
+1,2009,"B: sum surveys, then fit",4.18697754076062,3.61633709230487,4.84766228351258,4.23210623982801,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2010,"A: fit areas, then sum",4.54611080689236,4.04046276363102,5.17921361606962,4.4142135623731,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",3.5527136788005e-15
+1,2010,"B: sum surveys, then fit",4.64702764955352,4.0116206330755,5.38307780094331,4.4142135623731,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2011,"A: fit areas, then sum",4.73518237739345,4.20227171431567,5.40266763181446,4.60763262101821,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",7.99360577730113e-15
+1,2011,"B: sum surveys, then fit",4.89629669016327,4.22445527957405,5.67498522093978,4.60763262101821,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2012,"A: fit areas, then sum",4.95668480888664,4.38997546024112,5.66719702774512,4.81311327650447,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-16
+1,2012,"B: sum surveys, then fit",5.28255628445537,4.55500643069603,6.12631427046631,4.81311327650447,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2013,"A: fit areas, then sum",4.97245873538922,4.40128897233979,5.68907898669673,5.03145702248333,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",3.5527136788005e-15
+1,2013,"B: sum surveys, then fit",5.24719053304569,4.52166594394933,6.08912927920464,5.03145702248333,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2014,"A: fit areas, then sum",5.20051238298898,4.58845710380458,5.97032779724681,5.26352061425826,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",7.99360577730113e-15
+1,2014,"B: sum surveys, then fit",5.48573360170486,4.72410390043125,6.37015480250692,5.26352061425826,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2015,"A: fit areas, then sum",5.34728025490974,4.71405875034404,6.14374379238122,5.51021995525362,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",7.99360577730113e-15
+1,2015,"B: sum surveys, then fit",5.65737228777552,4.86855605635913,6.57399459551986,5.51021995525362,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2016,"A: fit areas, then sum",5.56048347200979,4.88802178093881,6.40800799787439,5.77253425961304,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-16
+1,2016,"B: sum surveys, then fit",5.80198437534732,4.989433715753,6.74686239151571,5.77253425961304,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2017,"A: fit areas, then sum",5.59379088806241,4.91856493950776,6.4443929185375,6.0515105106466,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.15463194561016e-14
+1,2017,"B: sum surveys, then fit",5.76633910865093,4.95510669871983,6.71038359770287,6.0515105106466,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2018,"A: fit areas, then sum",5.99490094063596,5.24820919467087,6.93792828200753,6.34826823625811,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-15
+1,2018,"B: sum surveys, then fit",6.20232924869993,5.32565425469293,7.22331684888858,6.34826823625811,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2019,"A: fit areas, then sum",6.2415685381234,5.45113541869691,7.24101874286852,6.66400462399692,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",6.21724893790088e-15
+1,2019,"B: sum surveys, then fit",6.4347489767191,5.52072141022143,7.50010575007928,6.66400462399692,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2020,"A: fit areas, then sum",6.81826656573573,5.92239388152299,7.9539100764135,7,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",7.99360577730113e-15
+1,2020,"B: sum surveys, then fit",6.97892563450777,5.98220305213092,8.1417167868684,7,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2021,"A: fit areas, then sum",7.33623565967075,6.34686985206623,8.59242090913188,7.35762369782793,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.95399252334028e-14
+1,2021,"B: sum surveys, then fit",7.50352910054164,6.42481108313273,8.76336256959979,7.35762369782793,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2022,"A: fit areas, then sum",7.8025020007969,6.71947868279262,9.18078482652538,7.73834034506073,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",1.95399252334028e-14
+1,2022,"B: sum surveys, then fit",7.934691292913,6.78326521836813,9.28156630870695,7.73834034506073,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2023,"A: fit areas, then sum",7.9029973492783,6.79218110662126,9.32012032327382,8.14371659751536,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",8.88178419700125e-15
+1,2023,"B: sum surveys, then fit",8.08327794374572,6.89132783158873,9.48139225307798,8.14371659751536,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2024,"A: fit areas, then sum",8.30430739542363,7.09130548324732,9.8624563681819,8.57542835308564,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",2.48689957516035e-14
+1,2024,"B: sum surveys, then fit",8.4281173595801,7.14560274325554,9.94082161842833,8.57542835308564,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2025,"A: fit areas, then sum",8.94102983844957,7.52965363385807,10.7848310040596,9.03526847949782,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",3.5527136788005e-15
+1,2025,"B: sum surveys, then fit",8.98651229012373,7.52858840710267,10.7267655998243,9.03526847949782,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
+1,2026,"A: fit areas, then sum",9.07880345148308,7.47174632626245,11.2598634860015,9.52515509273142,TRUE,0.9,TRUE,FALSE,"Sum of independent conditional lognormals; 60-node quadrature",5.32907051820075e-15
+1,2026,"B: sum surveys, then fit",9.18392801716648,7.50058188861187,11.2450653932005,9.52515509273142,TRUE,0.9,TRUE,FALSE,"Exponentiated exact conditional Gaussian log-state quantiles",0
